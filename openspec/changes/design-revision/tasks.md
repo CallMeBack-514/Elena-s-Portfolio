@@ -187,9 +187,13 @@
 
   The existing redirect scenarios stay. Verify: `npm run test:e2e` passes.
 
+  **Deviation:** Astro inlines the small redirect module into the page, so there is no
+  script URL to abort. The test serves `/` with its `<script type="module">` removed
+  instead, which is the same failure from the Visitor's side.
+
 ## 8. Visual identity checks and invariants
 
-- [ ] 8.1 Add `tests/e2e/visual-identity.spec.ts`:
+- [x] 8.1 Add `tests/e2e/visual-identity.spec.ts`:
   - the computed `color` of a nav link and a block label is `rgb(31, 102, 186)` in
     light and `rgb(107, 163, 232)` in dark;
   - the `font-family` of a Card title, a block heading and `.chooser h1` starts with
@@ -204,7 +208,7 @@
 
   Verify: `npm run test:e2e` passes.
 
-- [ ] 8.2 Promote the invariants marked in the specs:
+- [x] 8.2 Promote the invariants marked in the specs:
   - `tests/invariants/navigation.spec.ts`: the "every nav link reaches its page" loop
     now covers the home link and About;
   - `tests/invariants/languages.spec.ts`: the no-flash check (with JS on and the
@@ -218,6 +222,14 @@
   Update "What's here now" in `tests/invariants/README.md`. Verify:
   `npm run test:invariants` passes, and the new-tab invariant fails if `rel` is removed
   from `EntryCard` (check once by hand, then restore).
+
+  **Deviation:** the new-tab invariant is `tests/invariants/new-tab-links.spec.ts`
+  (Playwright reading `dist/`, no browser), not a Vitest `.test.ts`: `test:invariants`
+  runs Vitest before Playwright builds the site, so a Vitest test over `dist/` would read
+  a missing or stale build. Checked by hand: it fails when `rel` is removed from
+  `EntryCard`. The no-flash invariant checks every painted frame and the end of parsing,
+  and fails 10/10 when the inline `js-loading` mark is removed. Accessibility now covers
+  34 pages (was 25).
 
 ## 9. Integration check
 
