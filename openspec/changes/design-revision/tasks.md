@@ -81,10 +81,12 @@
 
 ## 3. Colour, radius and marker
 
-- [ ] 3.1 Set `--accent` to `#1f66ba` and `#6ba3e8` in all three token blocks. Add
+- [x] 3.1 Set `--accent` to `#1f66ba` and `#6ba3e8` in all three token blocks. Add
       `--accent-soft` for both themes, so that accent text on it stays ≥ 4.5:1 (record the
       ratio here). Verify: `npm run test:invariants` (axe, both themes) passes.
-- [ ] 3.2 Add `--radius-media` (12–16 px, tuned) to `.card-media` and `.portrait-photo`.
+      **Recorded:** `--accent-soft` is `#e8f0fa` (light, accent text 4.98:1) and `#1d2a3b`
+      (dark, 5.55:1). The axe invariant passes in both themes.
+- [x] 3.2 Add `--radius-media` (12–16 px, tuned) to `.card-media` and `.portrait-photo`.
       The portrait photo keeps its natural ratio. Add the 7 px accent-square `::before` to
       `.seghead h1`, `.seghead h2`, `.front .label` and the Collaborations heading only.
       Verify: by eye at `/fr/` and `/fr/articles/`.

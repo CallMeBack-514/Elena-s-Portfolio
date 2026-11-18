@@ -11,8 +11,12 @@
   --muted: #5b5b5b;
   --line: #dcdcdc;
   --rule: #121212;
-  --accent: #2a5a84;
+  --accent: #1f66ba;
+  /* The pill behind the home icon and the current nav link; accent text on
+     it stays above 4.5:1 (4.98 light, 5.55 dark). */
+  --accent-soft: #e8f0fa;
   --tile: #efeeea;
+  --radius-media: 14px;
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --display: var(--font-display);
@@ -28,7 +32,8 @@
     --muted: #a3a19b;
     --line: #34332f;
     --rule: #eceae4;
-    --accent: #8db8dd;
+    --accent: #6ba3e8;
+    --accent-soft: #1d2a3b;
     --tile: #21201e;
   }
 }
@@ -41,7 +46,8 @@
   --muted: #a3a19b;
   --line: #34332f;
   --rule: #eceae4;
-  --accent: #8db8dd;
+  --accent: #6ba3e8;
+  --accent-soft: #1d2a3b;
   --tile: #21201e;
 }
 
@@ -341,7 +347,9 @@ img {
 
 .front .portrait-photo {
   display: block;
+  height: auto;
   margin-bottom: 16px;
+  border-radius: var(--radius-media);
 }
 
 .front .stand {
@@ -418,6 +426,21 @@ img {
     padding-left: 0;
     padding-top: 18px;
   }
+}
+
+/* Block labels carry a small accent square (spec: visual-identity). An
+   empty `content` is not announced, so the headings' names are unchanged. */
+.seghead h1::before,
+.seghead h2::before,
+.front .label::before,
+.front aside h2::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5em;
+  background: var(--accent);
+  vertical-align: 0.18em;
 }
 
 /* Section heads */
@@ -582,6 +605,7 @@ section {
 .card-media {
   aspect-ratio: 3 / 2;
   overflow: hidden;
+  border-radius: var(--radius-media);
   background: var(--paper);
   margin-bottom: 6px;
 }
