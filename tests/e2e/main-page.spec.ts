@@ -13,13 +13,22 @@ test("masthead: Elena's name is the only level-1 heading, with tagline and locat
   await expect(page.getByText("Toronto · Montréal")).toBeVisible();
 });
 
-test("portrait without a photo shows heading, bio and byline, and no image", async ({ page }) => {
+test("the portrait is a Preview: first paragraph, no byline, no image, Read more to About", async ({
+  page,
+}) => {
   await page.goto("/fr/");
+  const portrait = page.locator(".front .lead");
   await expect(
-    page.getByRole("heading", { name: "Journaliste multiplateforme à Radio-Canada, à Toronto" }),
+    portrait.getByRole("heading", {
+      name: "Journaliste multiplateforme à Radio-Canada, à Toronto",
+    }),
   ).toBeVisible();
-  await expect(page.getByText(/^À Radio-Canada depuis 2024\./)).toBeVisible();
-  await expect(page.getByText("Par Elena Meyer · Toronto")).toBeVisible();
+  await expect(portrait.locator(".stand")).toHaveCount(1);
+  await expect(portrait.getByText(/^À Radio-Canada depuis 2024\./)).toBeVisible();
+  await expect(page.getByText("Par Elena Meyer · Toronto")).toHaveCount(0);
+  const more = portrait.getByRole("link", { name: /^Lire la suite/ });
+  await expect(more).toHaveAttribute("href", "/fr/about/");
+  await expect(more).toContainText("→");
   // The portrait part only: Cards further down have their own images.
   await expect(page.locator(".front img")).toHaveCount(0);
 });
@@ -33,6 +42,7 @@ test("Collaborations are listed in Elena's order", async ({ page }) => {
     "ICI RDI",
     "Festival Émergence",
     "CHOQ Radio",
+    "CIBL",
   ]);
   await expect(list.first()).toContainText("Journaliste");
   await expect(list.first()).toContainText("2024");
@@ -43,7 +53,23 @@ test("each Section has a block, in nav order, between the portrait and Contact",
 }) => {
   await page.goto("/fr/");
   const ids = await page.locator("main > section").evaluateAll((els) => els.map((el) => el.id));
-  expect(ids).toEqual(["articles", "tele", "balados", "these", "art", "contact"]);
+  expect(ids).toEqual(["articles", "radio", "tele", "balados", "web", "these", "art", "contact"]);
+});
+
+test("the Radio and Web blocks say coming soon and link to their pages", async ({ page }) => {
+  await page.goto("/fr/");
+  for (const [id, name] of [
+    ["radio", "Radio"],
+    ["web", "Web"],
+  ]) {
+    const block = page.locator(`#${id}`);
+    await expect(block.getByRole("heading", { level: 2 })).toHaveText(name);
+    await expect(block.getByText("En cours d'ajout.")).toBeVisible();
+    await expect(block.getByRole("link", { name: /Tout voir/ })).toHaveAttribute(
+      "href",
+      `/fr/${id}/`,
+    );
+  }
 });
 
 test("the Articles block previews the first three Published Articles and links to all", async ({

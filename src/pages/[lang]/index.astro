@@ -1,10 +1,11 @@
 ---
-// The Main page, one per Language (spec: main-page): Elena's portrait and
-// Collaborations, then one block per Section, in nav order: a Preview of
+// The Main page, one per Language (spec: main-page): the Portrait Preview
+// and Collaborations, then one block per Section, in nav order: a Preview of
 // Cards with "Tout voir →", the Thèse question, or "coming soon". Contact
 // closes the page.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntryCard from "../../components/EntryCard.astro";
+import PortraitBlock from "../../components/PortraitBlock.astro";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
 import { inLang, preview, textBlock } from "../../lib/content";
 import { articleCard } from "../../lib/cards";
@@ -15,12 +16,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [portrait, collaborations, these, contact] = await Promise.all([
-  textBlock("portrait"),
-  textBlock("collaborations"),
-  textBlock("these"),
-  textBlock("contact"),
-]);
+const [these, contact] = await Promise.all([textBlock("these"), textBlock("contact")]);
 
 const blocks = await Promise.all(
   SECTIONS.map(async (section) => ({
@@ -33,37 +29,7 @@ const blocks = await Promise.all(
 ---
 
 <BaseLayout lang={lang} path="" isMain>
-  <div class="wrap front">
-    <div class="lead">
-      <span class="label">{t(lang, "portrait.heading")}</span>
-      <h2>{inLang(portrait.heading, lang)}</h2>
-      {portrait.photo && (
-        <img
-          class="portrait-photo"
-          src={portrait.photo.src}
-          alt={inLang(portrait.photo.alt, lang)}
-        />
-      )}
-      {portrait.bio.map((paragraph) => (
-        <p class="stand">{inLang(paragraph, lang)}</p>
-      ))}
-      <p class="by">{inLang(portrait.byline, lang)}</p>
-    </div>
-    <aside aria-labelledby="collaborations-heading">
-      <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
-      <ul>
-        {collaborations.items.map((item) => (
-          <li>
-            <span class="outlet">{item.outlet}</span>
-            <span class="role">
-              {inLang(item.role, lang)}
-              {item.years && `, ${item.years}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  </div>
+  <PortraitBlock lang={lang} full={false} />
 
   {blocks.map(({ section, name, href, cards }) => (
     <section id={section} aria-labelledby={`${section}-heading`}>

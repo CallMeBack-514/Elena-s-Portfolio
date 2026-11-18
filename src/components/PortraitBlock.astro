@@ -1,0 +1,57 @@
+---
+// Elena's Portrait and the Collaborations list, side by side in the .front
+// grid. The About page shows it in full (spec: section-pages); the Main page
+// shows its Preview (spec: main-page): the first bio paragraph, no byline,
+// and a "Read more →" link to About. One component, so the two cannot drift.
+import type { Language } from "../lib/languages";
+import { inLang, textBlock } from "../lib/content";
+import { sectionName, t } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+  /** Every bio paragraph and the byline (About), or the Preview (Main page). */
+  full: boolean;
+}
+
+const { lang, full } = Astro.props;
+const [portrait, collaborations] = await Promise.all([
+  textBlock("portrait"),
+  textBlock("collaborations"),
+]);
+const bio = full ? portrait.bio : portrait.bio.slice(0, 1);
+---
+
+<div class="wrap front">
+  <div class="lead">
+    <span class="label">{t(lang, "portrait.heading")}</span>
+    <h2>{inLang(portrait.heading, lang)}</h2>
+    {portrait.photo && (
+      <img class="portrait-photo" src={portrait.photo.src} alt={inLang(portrait.photo.alt, lang)} />
+    )}
+    {bio.map((paragraph) => (
+      <p class="stand">{inLang(paragraph, lang)}</p>
+    ))}
+    {full ? (
+      <p class="by">{inLang(portrait.byline, lang)}</p>
+    ) : (
+      <a class="more" href={`/${lang}/about/`}>
+        {t(lang, "readMore")}
+        <span class="visually-hidden"> ({sectionName(lang, "about")})</span> →
+      </a>
+    )}
+  </div>
+  <aside aria-labelledby="collaborations-heading">
+    <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
+    <ul>
+      {collaborations.items.map((item) => (
+        <li>
+          <span class="outlet">{item.outlet}</span>
+          <span class="role">
+            {inLang(item.role, lang)}
+            {item.years && `, ${item.years}`}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</div>

@@ -135,13 +135,13 @@
 
 ## 5. Pages
 
-- [ ] 5.1 Add the `radio` and `web` Sections to the empty list in `[section].astro`. Make
+- [x] 5.1 Add the `radio` and `web` Sections to the empty list in `[section].astro`. Make
       `SectionPage` accept `PageId`. Verify: the build lists `/{fr,en,it}/{radio,web}/`.
-- [ ] 5.2 Extract `PortraitBlock.astro` (`full` prop) from `[lang]/index.astro`. Add
+- [x] 5.2 Extract `PortraitBlock.astro` (`full` prop) from `[lang]/index.astro`. Add
       `src/pages/[lang]/about.astro` with `full`. On Main, use `full={false}` plus the
       "Read more →" link to `/{lang}/about/`. Verify: `npm run build` passes, and
       `/fr/about/` is present in `dist/`.
-- [ ] 5.3 Update `tests/e2e/main-page.spec.ts`:
+- [x] 5.3 Update `tests/e2e/main-page.spec.ts`:
   - the Portrait shows the first paragraph and a "Lire la suite" link to `/fr/about/`,
     and no byline on Main;
   - Collaborations ends with CIBL;
