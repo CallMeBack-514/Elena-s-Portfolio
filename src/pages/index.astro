@@ -24,7 +24,7 @@ import { LANGUAGE_NAMES } from "../i18n/ui";
       <link rel="alternate" hreflang={l} href={`${SITE_ORIGIN}/${l}/`} />
     ))}
     <link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/`} />
-    <Font cssVariable="--font-mast" preload />
+    <Font cssVariable="--font-display" preload={[{ weight: "600", style: "normal" }]} />
     <Font cssVariable="--font-sans" />
   </head>
   <body>

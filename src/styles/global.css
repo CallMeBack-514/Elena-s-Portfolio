@@ -13,9 +13,10 @@
   --rule: #121212;
   --accent: #2a5a84;
   --tile: #efeeea;
-  --mast: var(--font-mast);
   --serif: var(--font-serif);
   --sans: var(--font-sans);
+  --display: var(--font-display);
+  --mast: var(--serif);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -170,23 +171,20 @@ img {
 
 .mast h1 {
   font-family: var(--mast);
-  font-weight: 400;
-  font-size: clamp(3.2rem, 10vw, 6.4rem);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 11vw, 7rem);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
 .mast-name {
   font-family: var(--mast);
-  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 9vw, 5.4rem);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin: 0;
-}
-
-.mast-name a {
-  text-decoration: none;
 }
 
 .mast .motto {
@@ -332,10 +330,11 @@ img {
 }
 
 .front h2 {
+  font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   margin: 10px 0 14px;
   text-wrap: balance;
 }
@@ -438,9 +437,10 @@ section {
 }
 
 .seghead h2 {
-  font-weight: 700;
-  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.1;
 }
@@ -451,9 +451,10 @@ section {
 }
 
 .section-page .seghead h1 {
-  font-weight: 700;
-  font-size: clamp(2rem, 4.4vw, 3rem);
-  letter-spacing: -0.012em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  letter-spacing: -0.022em;
   margin: 0;
   line-height: 1.05;
 }
@@ -597,17 +598,18 @@ section {
   height: 100%;
   display: grid;
   place-items: center;
-  font-family: var(--mast);
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
   color: var(--muted);
 }
 
 .card-title {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
+  font-size: 1.18rem;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
   margin: 0;
   text-wrap: balance;
 }
@@ -800,10 +802,11 @@ footer p {
 }
 
 .chooser h1 {
-  font-family: var(--mast);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
   line-height: 1;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 

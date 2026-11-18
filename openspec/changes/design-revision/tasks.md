@@ -58,7 +58,7 @@
 
 ## 2. Typography
 
-- [ ] 2.1 Add Work Sans:
+- [x] 2.1 Add Work Sans:
   - download weights 500, 600 and 700 (woff2, the same subset and source as the
     existing files) to `src/assets/fonts/work-sans-<w>-normal.woff2`, with
     `LICENSE-work-sans.txt`;
@@ -69,7 +69,7 @@
   Work Sans 600. Verify: `npm run build` passes, and
   `grep -rn "Caslon\|font-mast" src astro.config.mjs` returns nothing.
 
-- [ ] 2.2 In `global.css`:
+- [x] 2.2 In `global.css`:
   - `--mast` becomes `var(--serif)` and `--display` becomes `var(--font-display)`;
   - apply `--display` to `.card-title`, `.seghead h1` and `h2`, `.front h2`,
     `.chooser h1` and `.card-placeholder`;
