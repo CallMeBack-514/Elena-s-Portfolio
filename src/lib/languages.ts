@@ -21,7 +21,15 @@ export function pickLanguage(preferences: readonly string[]): Language {
   return DEFAULT_LANGUAGE;
 }
 
-// The Sections, in nav order. `id` is the anchor and the future URL path,
+// The content Sections, in nav order. `id` is the anchor and the URL path,
 // identical in every Language; the visible names live in src/i18n/ui.ts.
-export const SECTIONS = ["articles", "tele", "balados", "these", "art"] as const;
+// They drive the Main page blocks and the "coming soon" pages.
+export const SECTIONS = ["articles", "radio", "tele", "balados", "web", "these", "art"] as const;
 export type Section = (typeof SECTIONS)[number];
+
+// Every page the nav links to after the home icon. About is a Section in
+// the glossary, but it holds the Portrait rather than Entries and has no
+// Main page block (its Preview is the Portrait block), so it is kept out of
+// SECTIONS instead of being skipped by every loop over them.
+export const PAGES = [...SECTIONS, "about"] as const;
+export type PageId = (typeof PAGES)[number];

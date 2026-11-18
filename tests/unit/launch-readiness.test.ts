@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findBlockers, findEntryBlockers } from "../../src/lib/launch-readiness";
+import { findBlockers, findEntryBlockers, readTextBlocks } from "../../src/lib/launch-readiness";
 
 const reviewed = (value: string) => ({ value, reviewed: true });
 
@@ -45,6 +45,17 @@ describe("findBlockers", () => {
     expect(findBlockers(blocks)).toEqual([
       { block: "contact", path: "email", reason: "placeholder" },
     ]);
+  });
+
+  it("reports the CIBL collaboration as a placeholder until Elena confirms it", () => {
+    const collaborations = readTextBlocks("src/data/text-blocks").filter(
+      (b) => b.block === "collaborations",
+    );
+    expect(findBlockers(collaborations)).toContainEqual({
+      block: "collaborations",
+      path: "items.5",
+      reason: "placeholder",
+    });
   });
 
   it("never flags French, which is Elena's original", () => {

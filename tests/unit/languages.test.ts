@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickLanguage } from "../../src/lib/languages";
+import { PAGES, SECTIONS, pickLanguage } from "../../src/lib/languages";
 
 describe("pickLanguage", () => {
   it("matches on the primary subtag", () => {
@@ -23,5 +23,15 @@ describe("pickLanguage", () => {
 
   it("falls back to French for an empty list", () => {
     expect(pickLanguage([])).toBe("fr");
+  });
+});
+
+describe("SECTIONS and PAGES", () => {
+  it("lists the content Sections in nav order", () => {
+    expect(SECTIONS).toEqual(["articles", "radio", "tele", "balados", "web", "these", "art"]);
+  });
+
+  it("adds About after the content Sections, for the nav and the Section pages", () => {
+    expect(PAGES).toEqual([...SECTIONS, "about"]);
   });
 });

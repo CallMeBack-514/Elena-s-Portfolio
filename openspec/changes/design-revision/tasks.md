@@ -24,14 +24,14 @@
 
 ## 1. Data, types and strings
 
-- [ ] 1.1 In `src/lib/languages.ts`:
+- [x] 1.1 In `src/lib/languages.ts`:
   - `SECTIONS` becomes `["articles", "radio", "tele", "balados", "web", "these", "art"]`;
   - add `PAGES` (`SECTIONS` plus `"about"`) and the `PageId` type.
 
   Update `tests/unit/languages.test.ts` for the order. Verify: `npm run test:unit`
   passes.
 
-- [ ] 1.2 In `src/i18n/ui.ts`, in all three Languages:
+- [x] 1.2 In `src/i18n/ui.ts`, in all three Languages:
   - add `section.radio`, `section.web` and `section.about` (À propos / About / Chi sono)
     with their `.description` keys;
   - add `nav.home` (Accueil / Home / Home);
@@ -40,7 +40,7 @@
   Make `sectionName()` and `sectionDescription()` accept `PageId`. Verify:
   `npm run typecheck` passes.
 
-- [ ] 1.3 Add `placeholder: z.boolean().default(false)` to the Collaborations item in
+- [x] 1.3 Add `placeholder: z.boolean().default(false)` to the Collaborations item in
       `src/lib/text-blocks.ts`. Append the CIBL item to `collaborations.json` (role "Radio",
       with EN and IT `reviewed: false`, `placeholder: true`, no years). Then:
   - add a case to `tests/unit/text-blocks.test.ts` (or wherever the schema is tested)
@@ -51,7 +51,7 @@
   Verify: `npm run test:unit` passes, and `npm run check:launch` lists the CIBL
   placeholder.
 
-- [ ] 1.4 Issue #19: in `src/lib/entries.ts`, preprocess an absent `description` to
+- [x] 1.4 Issue #19: in `src/lib/entries.ts`, preprocess an absent `description` to
       `{}`, so that the fr, en and it paths are each reported. Extend the "Description
       absent" case in `tests/invariants/content-languages.test.ts` to assert all three
       Languages are named. Verify: `npm run test:invariants` (Vitest part) passes.

@@ -28,7 +28,9 @@ export function articleSchema<I extends z.ZodType>(image: I) {
     // https only: rejects http:, javascript: and relative addresses.
     url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }),
     date: z.iso.date(),
-    description: entryLocalized,
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
     image: image.optional(),
     // Sub-categories later (Reportage, Analyse); absent, the Card shows the
     // Section name.

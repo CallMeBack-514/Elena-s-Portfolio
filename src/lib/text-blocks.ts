@@ -38,7 +38,18 @@ const portrait = z.object({
 
 const collaborations = z.object({
   block: z.literal("collaborations"),
-  items: z.array(z.object({ outlet: text, role: localized, years: text.optional() })).min(1),
+  items: z
+    .array(
+      z.object({
+        outlet: text,
+        role: localized,
+        years: text.optional(),
+        // A collaboration we listed from the brief that Elena still has to
+        // confirm; check:launch reports it.
+        placeholder: z.boolean().default(false),
+      }),
+    )
+    .min(1),
 });
 
 const these = z.object({

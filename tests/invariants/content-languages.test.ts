@@ -63,9 +63,11 @@ describe("an Entry Description missing a Language is rejected", () => {
     expect(articleIssues({ ...article, description })).toContain("description.en.value");
   });
 
-  it("when the Description is absent", () => {
+  it("when the Description is absent, naming every Language", () => {
     const noDescription: Record<string, unknown> = { ...article };
     delete noDescription.description;
-    expect(articleIssues(noDescription)).toContain("description");
+    expect(articleIssues(noDescription)).toEqual(
+      expect.arrayContaining(["description.fr", "description.en", "description.it"]),
+    );
   });
 });
