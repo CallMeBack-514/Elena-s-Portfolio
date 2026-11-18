@@ -10,7 +10,7 @@ import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { LAUNCHED, NAME, SITE_ORIGIN } from "../config/site";
-import { LANGUAGES, type Language, type Section } from "../lib/languages";
+import { LANGUAGES, type Language, type PageId } from "../lib/languages";
 import { inLang, textBlock } from "../lib/content";
 
 interface Props {
@@ -20,13 +20,23 @@ interface Props {
   /** Page title; the site name is appended unless this is the Main page. */
   title?: string;
   description?: string;
-  /** The Main page: the masthead name is its level-1 heading. Elsewhere it links home. */
+  /** The Main page: the masthead name is its level-1 heading, and Home is current in the nav. */
   isMain?: boolean;
   /** The Section this page belongs to, marked as current in the nav. */
-  section?: Section;
+  section?: PageId;
+  /** "location" when this page sits inside that Section (an Outlet filter page). */
+  sectionCurrent?: "page" | "location";
 }
 
-const { lang, path, title, description, isMain = false, section } = Astro.props;
+const {
+  lang,
+  path,
+  title,
+  description,
+  isMain = false,
+  section,
+  sectionCurrent = "page",
+} = Astro.props;
 const site = await textBlock("site");
 
 const pageTitle = title ? `${title} · ${NAME}` : `${NAME} · ${inLang(site.tagline, lang)}`;
@@ -80,18 +90,16 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
       </div>
       <div class="mast">
         <div class="wrap">
-          {isMain ? (
-            <h1>{NAME}</h1>
-          ) : (
-            <p class="mast-name">
-              <a href={`/${lang}/`}>{NAME}</a>
-            </p>
-          )}
+          {isMain ? <h1>{NAME}</h1> : <p class="mast-name">{NAME}</p>}
           <p class="motto">{inLang(site.tagline, lang)}</p>
         </div>
       </div>
     </header>
-    <SiteNav lang={lang} current={section} />
+    <SiteNav
+      lang={lang}
+      current={isMain ? "home" : section}
+      currentKind={isMain ? "page" : sectionCurrent}
+    />
     <main>
       <slot />
     </main>

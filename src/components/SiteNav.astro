@@ -1,18 +1,22 @@
 ---
-// The Section nav (spec: site-navigation). It is rendered once: on wide
+// The Section nav (spec: site-navigation): the home icon, then every Section
+// page, About last. It is rendered once: on wide
 // screens, and without JavaScript, it is a plain bar of links. Under 820 px
 // the script below collapses it behind a menu button and opens it as a
 // full-screen menu, with the rest of the page made `inert` while it is open.
-import { SECTIONS, type Language, type Section } from "../lib/languages";
+import { PAGES, type Language, type PageId } from "../lib/languages";
 import { sectionName, t } from "../i18n/ui";
 
 interface Props {
   lang: Language;
-  /** The Section whose page (or Outlet filter page) this is. */
-  current?: Section;
+  /** The page this is: "home" on the Main page, else the Section it belongs to. */
+  current?: PageId | "home";
+  /** "location" on a page inside the current Section (an Outlet filter page). */
+  currentKind?: "page" | "location";
 }
 
-const { lang, current } = Astro.props;
+const { lang, current, currentKind = "page" } = Astro.props;
+const mark = (page: PageId | "home") => (page === current ? currentKind : undefined);
 ---
 
 <nav class="nav" aria-label={t(lang, "nav.label")}>
@@ -34,13 +38,22 @@ const { lang, current } = Astro.props;
         </svg>
       </button>
       <ul id="nav-links">
-        {SECTIONS.map((section) => (
+        <li>
+          <a
+            class="nav-home"
+            href={`/${lang}/`}
+            aria-label={t(lang, "nav.home")}
+            aria-current={mark("home")}
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3 9.2 10 3l7 6.2M5 7.6V17h3.6v-4.6h2.8V17H15V7.6"></path>
+            </svg>
+          </a>
+        </li>
+        {PAGES.map((page) => (
           <li>
-            <a
-              href={`/${lang}/${section}/`}
-              aria-current={section === current ? "page" : undefined}
-            >
-              {sectionName(lang, section)}
+            <a href={`/${lang}/${page}/`} aria-current={mark(page)}>
+              {sectionName(lang, page)}
             </a>
           </li>
         ))}

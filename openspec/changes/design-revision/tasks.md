@@ -93,7 +93,7 @@
 
 ## 4. Navigation
 
-- [ ] 4.1 `SiteNav.astro`:
+- [x] 4.1 `SiteNav.astro`:
   - iterate over `PAGES`, with a first `<li>` holding the home link: the inline house
     SVG with `aria-hidden` and `aria-label={t(lang, "nav.home")}`;
   - add the props `current?: PageId | "home"` and `currentKind?: "page" | "location"`;
@@ -102,7 +102,7 @@
 
   Verify: `npm run typecheck` passes.
 
-- [ ] 4.2 `global.css`:
+- [x] 4.2 `global.css`:
   - remove the nav's top border, box-shadow and the open-menu override for it, keeping
     one `border-bottom: 1px solid var(--line)`;
   - remove the active underline rules;
@@ -112,13 +112,16 @@
 
   Verify: by eye, both themes, at 360 px with the menu open and at 1280 px.
 
-- [ ] 4.3 `BaseLayout.astro`: the masthead is `<h1>` on Main and `<p class="mast-name">`
+- [x] 4.3 `BaseLayout.astro`: the masthead is `<h1>` on Main and `<p class="mast-name">`
       with no link elsewhere. Remove `.mast-name a`. Verify: `npm run build` passes.
-- [ ] 4.4 Measure the nav at 821, 900, 1024 and 1100 px. If it wraps, either shrink the
+- [x] 4.4 Measure the nav at 821, 900, 1024 and 1100 px. If it wraps, either shrink the
       gap or raise the hamburger breakpoint (up to 1024 px) in both the CSS and the
       `matchMedia` in `SiteNav.astro`. Record the choice here. Verify: no wrap, or the
       chosen breakpoint is recorded, with screenshots in the PR.
-- [ ] 4.5 Update `tests/e2e/navigation.spec.ts`:
+      **Recorded:** no wrap. With a 14 px gap plus the 12 px pill padding on each link, the
+      nav uses 755 of 789 px (FR), 727 (EN) and 726 (IT) at 821 px, on one line at 821, 900,
+      1024 and 1100 px in every Language. The 820 px hamburger breakpoint stays.
+- [x] 4.5 Update `tests/e2e/navigation.spec.ts`:
   - replace the masthead-link test: "Home" on `/en/these/` lands on `/en/`, and the
     masthead has no link and no heading on `/it/articles/`;
   - "Accueil" has `aria-current="page"` on `/fr/` and is the only one;

@@ -209,45 +209,57 @@ img {
 }
 
 .nav .wrap > div {
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  box-shadow:
-    inset 0 3px 0 -1px var(--bg),
-    inset 0 4px 0 -1px var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav ul {
   list-style: none;
   margin: 0;
-  padding: 12px 0 10px;
+  padding: 8px 0;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 34px;
+  gap: 4px 14px;
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   text-decoration: none;
-}
-
-.nav a {
   color: var(--accent);
 }
 
 .nav a:hover,
-.nav a:focus-visible,
-.nav a[aria-current="page"] {
+.nav a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 
-.nav a[aria-current="page"] {
-  text-decoration-thickness: 2px;
+/* The current page (or location) and the home icon on hover or focus sit
+   on a light accent pill, with no underline. */
+.nav a[aria-current],
+.nav .nav-home:hover,
+.nav .nav-home:focus-visible {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.nav-home svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Mobile menu (spec: site-navigation). Without JavaScript, data-menu is
@@ -301,11 +313,6 @@ img {
     padding-top: env(safe-area-inset-top, 0px);
   }
 
-  [data-menu="open"] .nav .wrap > div {
-    border: 0;
-    box-shadow: none;
-  }
-
   [data-menu="open"] .nav ul {
     display: flex;
     flex-direction: column;
@@ -316,6 +323,12 @@ img {
 
   [data-menu="open"] .nav a {
     font-size: 18px;
+    padding: 8px 18px;
+  }
+
+  [data-menu="open"] .nav-home svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -438,9 +451,9 @@ img {
   display: inline-block;
   width: 7px;
   height: 7px;
-  margin-right: 0.5em;
+  margin-right: 9px;
   background: var(--accent);
-  vertical-align: 0.18em;
+  vertical-align: middle;
 }
 
 /* Section heads */

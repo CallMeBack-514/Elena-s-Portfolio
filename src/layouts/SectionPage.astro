@@ -2,19 +2,21 @@
 // The frame of every Section page (spec: section-pages): the Section name as
 // the page's only level-1 heading, under the site's BaseLayout.
 import BaseLayout from "./BaseLayout.astro";
-import type { Language, Section } from "../lib/languages";
+import type { Language, PageId } from "../lib/languages";
 import { sectionDescription, sectionName } from "../i18n/ui";
 
 interface Props {
   lang: Language;
-  section: Section;
+  section: PageId;
   /** Path after the Language prefix, e.g. "articles/le-devoir/". */
   path: string;
   /** Page title, when it says more than the Section name (an Outlet filter page). */
   title?: string;
+  /** "location" on an Outlet filter page: inside the Section, not its page. */
+  sectionCurrent?: "page" | "location";
 }
 
-const { lang, section, path, title } = Astro.props;
+const { lang, section, path, title, sectionCurrent } = Astro.props;
 const name = sectionName(lang, section);
 ---
 
@@ -24,6 +26,7 @@ const name = sectionName(lang, section);
   title={title ?? name}
   description={sectionDescription(lang, section)}
   section={section}
+  sectionCurrent={sectionCurrent}
 >
   <div class="wrap section-page">
     <div class="seghead">

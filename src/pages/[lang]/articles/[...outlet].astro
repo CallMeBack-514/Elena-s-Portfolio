@@ -36,6 +36,7 @@ const base = `/${lang}/articles/`;
   section="articles"
   path={current ? `articles/${current}/` : "articles/"}
   title={outletName ? `${t(lang, "section.articles")} · ${outletName}` : undefined}
+  sectionCurrent={current ? "location" : "page"}
 >
   {outlets.length >= 2 && (
     <nav class="filter" aria-label={t(lang, "filter.label")}>
