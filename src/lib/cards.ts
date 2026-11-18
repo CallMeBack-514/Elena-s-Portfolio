@@ -12,6 +12,8 @@ export interface CardView {
   href: string;
   /** Set when the Card leaves the site: the Outlet it leads to. */
   externalOutlet?: string;
+  /** Opens in a new tab, without giving that page access to ours (Article Cards). */
+  newTab: boolean;
   kicker: string;
   title: string;
   titleLang: Language;
@@ -31,6 +33,7 @@ export function articleCard(article: Article, lang: Language): CardView {
   return {
     href: article.url,
     externalOutlet: article.outlet,
+    newTab: true,
     kicker: article.kicker ? inLang(article.kicker, lang) : sectionName(lang, SECTION),
     title: article.workTitle,
     titleLang: article.originalLanguage,
@@ -43,7 +46,7 @@ export function articleCard(article: Article, lang: Language): CardView {
   };
 }
 
-/** The visually hidden text after an external Card's title: "(Le Devoir website)". */
+/** The visually hidden text after an external Card's title: "(Le Devoir website, opens in a new tab)". */
 export function externalSiteText(lang: Language, outlet: string): string {
   return t(lang, "card.externalSite").replace("{outlet}", outlet);
 }

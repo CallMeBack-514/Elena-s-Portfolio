@@ -38,7 +38,11 @@ const Heading = `h${level}` as const;
   </div>
   <p class="kicker">{card.kicker}</p>
   <Heading class="card-title">
-    <a href={card.href}>
+    <a
+      href={card.href}
+      target={card.newTab ? "_blank" : undefined}
+      rel={card.newTab ? "noopener" : undefined}
+    >
       <span class="card-title-text" lang={card.titleLang}>
         {card.title}
       </span>

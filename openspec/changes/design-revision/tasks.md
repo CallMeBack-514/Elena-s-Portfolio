@@ -158,7 +158,7 @@
 
 ## 6. Article Cards in a new tab
 
-- [ ] 6.1 Add `newTab` to `CardView`, set to true in `articleCard`. `EntryCard` renders
+- [x] 6.1 Add `newTab` to `CardView`, set to true in `articleCard`. `EntryCard` renders
       `target="_blank" rel="noopener"` when it is set. Update `tests/e2e/cards.spec.ts` and
       `tests/e2e/articles.spec.ts`:
   - activating a Card opens a new page (`context.waitForEvent("page")`, with the
