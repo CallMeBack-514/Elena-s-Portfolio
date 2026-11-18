@@ -170,7 +170,7 @@
 
 ## 7. Bare address loader
 
-- [ ] 7.1 In `src/pages/index.astro`:
+- [x] 7.1 In `src/pages/index.astro`:
   - an `is:inline` head script adds `js-loading` to `<html>` and removes it after 3 s;
   - add the `.loader` markup (the name plus three dots);
   - add CSS that hides `.chooser` and the footer under `.js-loading` and shows the
@@ -180,7 +180,7 @@
   Verify: by eye in `npm run preview` (no flash), and with JS disabled (the list as
   today).
 
-- [ ] 7.2 Add to `tests/e2e/languages.spec.ts`:
+- [x] 7.2 Add to `tests/e2e/languages.spec.ts`:
   - with the bundled script aborted (`page.route` on its URL): the loader is visible and
     the list hidden at first, then after 3 s the list is visible and a link works;
   - with JS disabled: the list is visible and the loader hidden.
