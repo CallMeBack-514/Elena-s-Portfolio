@@ -39,25 +39,28 @@ import { LANGUAGE_NAMES } from "../i18n/ui";
     <Font cssVariable="--font-sans" />
   </head>
   <body>
-    <div class="loader">
-      <p class="loader-name">{NAME}</p>
-      <span class="loader-dots" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </div>
-    <main class="wrap chooser">
-      <h1>{NAME}</h1>
-      <ul>
-        {LANGUAGES.map((lang) => (
-          <li>
-            <a href={`/${lang}/`} hreflang={lang} lang={lang}>
-              {LANGUAGE_NAMES[lang]}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <main class="wrap">
+      <!-- One of these two shows at a time, each with the page's h1. -->
+      <div class="loader">
+        <h1 class="loader-name">{NAME}</h1>
+        <span class="loader-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </div>
+      <div class="chooser">
+        <h1>{NAME}</h1>
+        <ul>
+          {LANGUAGES.map((lang) => (
+            <li>
+              <a href={`/${lang}/`} hreflang={lang} lang={lang}>
+                {LANGUAGE_NAMES[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
     <SiteFooter />
     <script>

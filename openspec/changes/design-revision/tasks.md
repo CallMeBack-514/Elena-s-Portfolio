@@ -233,7 +233,7 @@
 
 ## 9. Integration check
 
-- [ ] 9.1 Run the full local gate: `format:check`, `lint`, `typecheck`, `test:unit`,
+- [x] 9.1 Run the full local gate: `format:check`, `lint`, `typecheck`, `test:unit`,
       `build`, `test:e2e` and `test:invariants`. Check by hand in `npm run preview`:
   - all three Languages, both themes;
   - 360 px with the menu open;
@@ -243,6 +243,15 @@
   Record the nav-width decision, the `--accent-soft` value and its ratio, the final
   radius, and the Work Sans file sizes, for the PR description. Verify: everything is
   green and the numbers are written down.
+
+  **Recorded:** nav: no wrap at 821–1100 px, breakpoint stays at 820 px (see 4.4).
+  `--accent-soft`: `#e8f0fa` (4.98:1) and `#1d2a3b` (5.55:1). `--radius-media`: 14 px.
+  Work Sans woff2 (latin): 500 = 20.8 kB, 600 = 21.0 kB, 700 = 20.8 kB (62.6 kB in all;
+  Libre Caslon Display's 24.2 kB is gone). The gate found the bare-address loading screen
+  had no `<main>` or visible `<h1>` (axe); fixed by putting the loader and the chooser in
+  one `<main>`, each with its own `<h1>`, only one shown at a time. The accessibility
+  invariant now also audits the bare address as served without scripts (the
+  no-JavaScript chooser), which the loading screen had displaced.
 
 ## Workflow follow-up
 
