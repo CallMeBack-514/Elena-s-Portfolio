@@ -20,7 +20,7 @@ _Avoid_: admin, owner
 ## Site structure
 
 **Section**:
-One of the top-level parts of the site — Articles, Télé, Balados, Thèse, Art — each with its own full page and a Preview on the Main page.
+One of the top-level parts of the site — Articles, Radio, Télé, Balados, Web, Thèse, Art, About — each with its own full page and a Preview on the Main page. Thèse and About hold Text blocks rather than Entries. The Entry kinds of Radio and Web are to be defined when their content arrives.
 _Avoid_: category, page, tab, rubrique
 
 **Subsection**:
@@ -32,7 +32,7 @@ The single page per Language that shows every Section's Preview and Elena's Text
 _Avoid_: home, landing page, index
 
 **Preview**:
-The first Published Entries of a Section shown as Cards on the Main page, in Elena's Order: three per Section, or the first of each Subsection in Art. Thèse has no Entries, so its Preview is the research question from its Text block, linking to its page.
+The first Published Entries of a Section shown as Cards on the Main page, in Elena's Order: three per Section, or the first of each Subsection in Art. Thèse has no Entries, so its Preview is the research question from its Text block, linking to its page. About's Preview is the Portrait block: the first bio paragraph and the photo, linking to the About page.
 _Avoid_: featured, highlights, teaser
 
 **Card**:
@@ -44,7 +44,7 @@ The page of a single Entry. Every Entry has one except an Article, whose text st
 _Avoid_: post page, single, permalink
 
 **Text block**:
-A piece of Elena's own prose that isn't an Entry — her portrait/bio, collaborations, thesis description (the whole Thèse Section, for now), contact.
+A piece of Elena's own prose that isn't an Entry — her portrait/bio and collaborations (the About Section), thesis description (the whole Thèse Section, for now), contact.
 _Avoid_: page content, static text, copy
 
 ## Content

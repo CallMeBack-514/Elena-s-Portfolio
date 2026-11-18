@@ -93,8 +93,9 @@ reset Elena's password from the Supabase dashboard.
   one exists (build step 6). An Episode with no Spotify embed is shown as
   a link to where it is published; how feed Episodes are matched to their
   Spotify embeds is decided in build step 6.
-- **Fonts**: self-hosted through Astro's built-in fonts support; no Google
-  Fonts requests.
+- **Fonts**: Newsreader (body and masthead), Libre Franklin (interface) and
+  Work Sans (titles), all OFL and self-hosted through Astro's built-in fonts
+  support; no Google Fonts requests.
 - **Photos**: resized in the browser to max 2560 px before upload; the
   build generates the smaller sizes with Astro's image tooling (ADR-0008).
 
