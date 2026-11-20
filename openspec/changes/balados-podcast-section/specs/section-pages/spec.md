@@ -20,4 +20,5 @@ of Cards (see `balados-section`).
 
 - **GIVEN** the Published Shows "The Sleepwalker" and "Emergence"
 - **WHEN** a Visitor opens `/fr/balados/`
-- **THEN** neither appears as a Card; each is its own full-width block
+- **THEN** neither appears as a Card; each is its own full-width block listing
+  its Episodes

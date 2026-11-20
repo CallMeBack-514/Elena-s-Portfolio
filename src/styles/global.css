@@ -15,6 +15,11 @@
   /* The pill behind the home icon and the current nav link; accent text on
      it stays above 4.5:1 (4.98 light, 5.55 dark). */
   --accent-soft: #e8f0fa;
+  /* Duotone photo tint (spec: main-page). Deliberately its own token, not
+     --accent: the link color must pale down in dark mode to read on black,
+     but that same pale value reused as a duotone comes out washed rather
+     than rich. This one stays saturated in both modes. */
+  --accent-media: #1f66ba;
   --tile: #efeeea;
   --radius-media: 14px;
   --serif: var(--font-serif);
@@ -34,6 +39,7 @@
     --rule: #eceae4;
     --accent: #6ba3e8;
     --accent-soft: #1d2a3b;
+    --accent-media: #2a5a9e;
     --tile: #21201e;
   }
 }
@@ -48,6 +54,7 @@
   --rule: #eceae4;
   --accent: #6ba3e8;
   --accent-soft: #1d2a3b;
+  --accent-media: #2a5a9e;
   --tile: #21201e;
 }
 
@@ -90,10 +97,17 @@ img {
 }
 
 .wrap {
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px))
-    max(16px, env(safe-area-inset-right, 0px));
+  padding-inline: max(40px, env(safe-area-inset-left, 0px))
+    max(40px, env(safe-area-inset-right, 0px));
+}
+
+@media (max-width: 820px) {
+  .wrap {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px))
+      max(16px, env(safe-area-inset-right, 0px));
+  }
 }
 
 .label {
@@ -111,7 +125,7 @@ img {
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
-  padding-block: 12px;
+  padding-block: 10px;
   font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
@@ -172,22 +186,14 @@ img {
 /* Masthead */
 .mast {
   text-align: center;
-  padding-block: 6px 16px;
+  padding-block: 15px 25px;
 }
 
-.mast h1 {
-  font-family: var(--mast);
-  font-weight: 500;
-  font-size: clamp(3.4rem, 11vw, 7rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
+.mast h1,
 .mast-name {
   font-family: var(--mast);
   font-weight: 500;
-  font-size: clamp(2.8rem, 9vw, 5.4rem);
+  font-size: clamp(3rem, 10vw, 6rem);
   line-height: 1;
   letter-spacing: -0.025em;
   margin: 0;
@@ -197,7 +203,7 @@ img {
   font-style: italic;
   color: var(--muted);
   font-size: 1rem;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
 /* Section nav */
@@ -209,13 +215,14 @@ img {
 }
 
 .nav .wrap > div {
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .nav ul {
   list-style: none;
   margin: 0;
-  padding: 8px 0;
+  padding: 6px 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -223,10 +230,43 @@ img {
   gap: 4px 14px;
 }
 
+/* On wide screens, the home icon sits at the bar's far left and About at
+   its far right; the remaining Section links stay centered as their own
+   group, unaffected by either's presence. Triggers at 1100 px, not 821:
+   the reserved space below needs the room (see 4.4 in design-revision for
+   why 821-1100 px is the range that must never wrap). */
+@media (min-width: 1100px) {
+  .nav ul {
+    position: relative;
+    /* Equal left/right padding, both sized to About's widest Language
+       (French) plus its gap, even though the home icon is narrower: the
+       centered links must align with the masthead above, which cares about
+       true symmetry, not about reclaiming the few spare pixels on the left. */
+    padding-left: 116px;
+    padding-right: 116px;
+  }
+
+  .nav ul li:first-child {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  /* About is always the last Section link (PAGES = SECTIONS + "about"). */
+  .nav ul li:last-child {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+
 .nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-family: var(--sans);
   font-size: 12.5px;
@@ -234,32 +274,41 @@ img {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--accent);
+  color: var(--ink);
+  transition: background-color 150ms ease-out;
 }
 
-.nav a:hover,
+/* A focused link sits on a light accent pill: keyboard focus needs its own
+   strong, distinct indicator. */
 .nav a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-/* The current page (or location) and the home icon on hover or focus sit
-   on a light accent pill, with no underline. */
-.nav a[aria-current],
-.nav .nav-home:hover,
-.nav .nav-home:focus-visible {
   background: var(--accent-soft);
   text-decoration: none;
+}
+
+/* Hover and the current page both mark the link's own stretch of the
+   navbar's bottom rule in accent, instead of the pill fill, and stay that
+   way together: the current page keeps reading as "hovered". Positioned off
+   the link itself, not the rule: -7px is the measured gap between the
+   link's own bottom edge and the navbar's border-bottom line it sits on. */
+.nav a:hover::after,
+.nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.nav a.nav-home {
+  color: var(--accent);
 }
 
 .nav-home svg {
   width: 17px;
   height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: currentColor;
 }
 
 /* Mobile menu (spec: site-navigation). Without JavaScript, data-menu is
@@ -336,7 +385,11 @@ img {
 .front {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  padding-block: 34px 44px;
+  padding-block: 25px 15px;
+}
+
+.front--solo {
+  grid-template-columns: 1fr;
 }
 
 .front .lead {
@@ -377,6 +430,120 @@ img {
   font-size: 12.5px;
   margin-top: 16px;
   color: var(--muted);
+}
+
+/* Main page: the Portrait preview as a full-width duotone photo card
+   (spec: main-page). Tinted with --accent-media, not --accent: the link
+   color pales down in dark mode to stay readable on black, and that same
+   pale value reused as a duotone came out washed rather than rich. */
+.front .lead--duotone {
+  position: relative;
+  overflow: hidden;
+  padding-right: 0;
+  border-right: none;
+  border-radius: var(--radius-media);
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.front .lead--duotone .lead-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--accent-media);
+  transition: transform 220ms ease-out;
+}
+
+.front .lead--duotone:hover .lead-media,
+.front .lead--duotone:focus-within .lead-media {
+  transform: scale(1.02);
+}
+
+.front .lead--duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--accent-media);
+  mix-blend-mode: color;
+  opacity: 0.9;
+}
+
+.front .lead--duotone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.65) 15%,
+    rgba(0, 0, 0, 0.4) 35%,
+    rgba(0, 0, 0, 0.1) 55%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+.front .lead--duotone .lead-content {
+  position: relative;
+  z-index: 3;
+  padding: 60px 38px;
+  max-width: 540px;
+  text-align: right;
+}
+
+.front .lead--duotone .label {
+  color: #fff;
+}
+
+.front .lead--duotone .label::before {
+  background: #fff;
+}
+
+.front .lead--duotone h2 {
+  color: #fff;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.front .lead--duotone .stand {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+}
+
+.front .lead--duotone .more {
+  color: #fff;
+}
+
+/* The whole photo is the link's hit area: an oversized ::after, clipped
+   back down to the card by .lead--duotone's overflow:hidden, since
+   .lead-content (not .lead--duotone) is its nearest positioned ancestor. */
+.front .lead--duotone .more::after {
+  content: "";
+  position: absolute;
+  inset: -1000px;
+}
+
+.front .lead--duotone:hover .more .arrow,
+.front .lead--duotone:focus-within .more .arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 820px) {
+  .front .lead--duotone {
+    min-height: 420px;
+    align-items: flex-end;
+  }
+
+  .front .lead--duotone .lead-content {
+    padding: 24px;
+    max-width: 100%;
+  }
 }
 
 .front aside {
@@ -449,11 +616,12 @@ img {
 .front aside h2::before {
   content: "";
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 9px;
+  width: 0.375em;
+  height: 0.375em;
+  margin-right: 0.375em;
+  border-radius: 25%;
   background: var(--accent);
-  vertical-align: middle;
+  vertical-align: 0.12em;
 }
 
 /* Section heads */
@@ -463,13 +631,17 @@ section {
 }
 
 .seghead {
-  border-top: 4px solid var(--rule);
-  padding-top: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
   margin-bottom: 26px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 18px;
+}
+
+.section-page .seghead {
+  border-bottom: none;
 }
 
 .seghead h2 {
@@ -479,6 +651,13 @@ section {
   letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.1;
+}
+
+/* "Tout voir →" sits at the far right of the heading row, not below it. */
+.seghead .more {
+  margin-top: 0;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 /* A Section page's own heading reads like a block heading, one size up. */
@@ -510,18 +689,30 @@ section {
   display: inline-block;
   margin-top: 26px;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.09em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: var(--accent);
   text-decoration: none;
 }
 
-.more:hover,
-.more:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.more::first-letter {
+  text-transform: uppercase;
+}
+
+.more .arrow {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.more:hover .arrow,
+.more:focus-visible .arrow {
+  transform: translateX(3px);
 }
 
 .thesis-preview blockquote {
@@ -545,23 +736,25 @@ section {
 
 .filter a {
   display: inline-block;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  color: var(--ink);
 }
 
 .filter a:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .filter a[aria-current="page"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--accent);
 }
 
 .seghead .tc {
@@ -609,8 +802,22 @@ section {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 36px 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+}
+
+@media (max-width: 820px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 
 .card {
@@ -621,7 +828,7 @@ section {
 }
 
 .card-media {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius-media);
   background: var(--paper);
@@ -671,13 +878,13 @@ section {
   background-image: linear-gradient(var(--accent), var(--accent));
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 0 1px;
-  transition: background-size 220ms ease-out;
+  background-size: 0 2px;
+  transition: background-size 440ms ease-out;
 }
 
 .card:hover .card-title-text,
 .card:focus-within .card-title-text {
-  background-size: 100% 1px;
+  background-size: 100% 2px;
 }
 
 .card:hover .card-media img,
@@ -686,10 +893,17 @@ section {
 }
 
 .card-arrow {
-  font-family: var(--sans);
-  font-size: 0.8em;
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
   color: var(--accent);
-  margin-left: 0.2em;
+  vertical-align: -0.1em;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .card-arrow,
+.card:focus-within .card-arrow {
+  transform: translateX(3px);
 }
 
 .card-desc {
@@ -726,13 +940,155 @@ section {
 
 @media (prefers-reduced-motion: reduce) {
   .card-title-text,
-  .card-media img {
+  .card-media img,
+  .card-arrow,
+  .more .arrow,
+  .front .lead--duotone .lead-media {
     transition: none;
   }
 
   .card:hover .card-media img,
-  .card:focus-within .card-media img {
+  .card:focus-within .card-media img,
+  .card:hover .card-arrow,
+  .card:focus-within .card-arrow,
+  .more:hover .arrow,
+  .more:focus-visible .arrow,
+  .front .lead--duotone:hover .lead-media,
+  .front .lead--duotone:focus-within .lead-media,
+  .front .lead--duotone:hover .more .arrow,
+  .front .lead--duotone:focus-within .more .arrow {
     transform: none;
+  }
+}
+
+/* Balados Shows (spec: balados-section): one full-width block per Show,
+   Spotify's own embedded player shown directly, no click-to-reveal. */
+.show-block {
+  display: flex;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.show-block:first-child {
+  padding-top: 0;
+}
+
+.show-block:last-child {
+  border-bottom: none;
+}
+
+.show-media {
+  flex: 0 0 240px;
+  margin-bottom: 0;
+}
+
+.show-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.show-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.show-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.episode-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.episode {
+  border-bottom: 1px solid var(--line);
+}
+
+.episode summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.episode summary::-webkit-details-marker {
+  display: none;
+}
+
+.episode summary::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out;
+}
+
+.episode[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.episode-title {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.episode-meta {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.episode-embed {
+  margin: 0 0 12px;
+}
+
+.episode-embed iframe {
+  display: block;
+  width: 100%;
+  min-width: 280px;
+  border-radius: var(--radius-media);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episode summary::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .show-block {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .show-media {
+    flex-basis: auto;
   }
 }
 

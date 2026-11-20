@@ -1,0 +1,79 @@
+---
+// One Show as a full-width block (spec: balados-section, GLOSSARY: Show):
+// cover-or-placeholder, title, Description, and its Episodes as a dérouable
+// list — each row opens to reveal that Episode's own Spotify player,
+// inserted only on first open (never on load: tests/invariants).
+import { Picture } from "astro:assets";
+import type { Language } from "../lib/languages";
+import { inLang, type Show } from "../lib/content";
+import { formatDate } from "../lib/format";
+import { t } from "../i18n/ui";
+
+interface Props {
+  show: Show;
+  lang: Language;
+  /** The title's heading level: 2 under a Section page's h1, 3 under a Main page block's h2. */
+  level: 2 | 3;
+}
+
+const { show, lang, level } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<article class="show-block">
+  <div class="show-media card-media">
+    {show.image ? (
+      <Picture
+        src={show.image}
+        formats={["avif", "webp"]}
+        widths={[300, 600]}
+        sizes="(max-width: 620px) 100vw, 260px"
+        alt=""
+      />
+    ) : (
+      <div class="card-placeholder" aria-hidden="true">
+        <span>{t(lang, "section.balados")}</span>
+      </div>
+    )}
+  </div>
+  <div class="show-content">
+    <Heading class="show-title">{show.title}</Heading>
+    <p class="show-desc">{inLang(show.description, lang)}</p>
+    <ul class="episode-list">
+      {show.episodes.map((episode) => (
+        <li>
+          <details class="episode" data-spotify-episode-id={episode.spotifyEpisodeId}>
+            <summary>
+              <span class="episode-title">{episode.title}</span>
+              <span class="episode-meta">
+                {formatDate(episode.date, lang)} · {episode.durationMinutes} min
+              </span>
+            </summary>
+            <div class="episode-embed"></div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>
+
+<script>
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(".episode")) {
+    details.addEventListener("toggle", () => {
+      if (!details.open) return;
+      const embed = details.querySelector<HTMLDivElement>(".episode-embed");
+      const episodeId = details.dataset.spotifyEpisodeId;
+      if (!embed || !episodeId || embed.hasChildNodes()) return;
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://open.spotify.com/embed/episode/${episodeId}`;
+      iframe.width = "100%";
+      iframe.height = "152";
+      iframe.loading = "lazy";
+      iframe.title = details.querySelector(".episode-title")?.textContent ?? "";
+      iframe.style.border = "0";
+      iframe.allow = "encrypted-media";
+      embed.appendChild(iframe);
+    });
+  }
+</script>

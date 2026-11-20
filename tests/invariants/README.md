@@ -58,6 +58,11 @@ covered with no list to update.
 - `external-resources.spec.ts`: pages load nothing from other origins
   except those on its `ALLOWED_ORIGINS` list, which is empty in 2a. Adding
   an origin is a deliberate, spec-level decision.
+- `balados-lazy-embed.spec.ts`: no request reaches `open.spotify.com` on
+  load, on any page that shows a Balados block; opening one Episode is
+  always followed by one. Verified by hand to fail when an Episode's
+  `<details>` is forced open on load instead of by a Visitor. Added by
+  `balados-podcast-section`.
 - `prelaunch.spec.ts`: while `LAUNCHED` is false, every page carries a
   robots noindex meta and `dist/_headers` sends `X-Robots-Tag: noindex`. It
   flips to asserting their absence once launched.

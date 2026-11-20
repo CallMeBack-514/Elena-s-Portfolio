@@ -1,0 +1,25 @@
+---
+// The Balados Section page (spec: balados-section, section-pages): every
+// Published Show as its own full-width block, not Cards — a Show's embedded
+// Episode list needs the full width a 3-column Card grid cannot give it.
+import SectionPage from "../../layouts/SectionPage.astro";
+import ShowBlock from "../../components/ShowBlock.astro";
+import { LANGUAGES, type Language } from "../../lib/languages";
+import { publishedShows } from "../../lib/content";
+import { t } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const shows = await publishedShows();
+---
+
+<SectionPage lang={lang} section="balados" path="balados/">
+  {shows.length > 0 ? (
+    shows.map((show) => <ShowBlock show={show} lang={lang} level={2} />)
+  ) : (
+    <p class="soon">{t(lang, "comingSoon")}</p>
+  )}
+</SectionPage>

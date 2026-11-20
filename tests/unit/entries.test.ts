@@ -69,6 +69,13 @@ describe("articleSchema", () => {
   });
 });
 
+const episode = {
+  title: "Ep.10 - Mixer pour faire danser... et penser",
+  date: "2024-05-15",
+  durationMinutes: 42,
+  spotifyEpisodeId: "35ruSaqU18xLtJopMmjQh1",
+};
+
 const show = {
   id: "the-sleepwalker",
   status: "published",
@@ -76,6 +83,7 @@ const show = {
   title: "The Sleepwalker",
   spotifyShowId: "7Dx5Ohw7KHnhgQGWOVKqP7",
   description: { fr: tr("Un balado."), en: tr("A podcast."), it: tr("Un podcast.") },
+  episodes: [episode],
 };
 
 describe("showSchema", () => {
@@ -132,6 +140,33 @@ describe("showSchema", () => {
 
   it("rejects an unknown status", () => {
     expect(showIssuePaths({ ...show, status: "hidden" })).toContain("status");
+  });
+
+  it("rejects a Show with no Episodes", () => {
+    expect(showIssuePaths({ ...show, episodes: [] })).toContain("episodes");
+  });
+
+  it("rejects an Episode with a malformed Spotify id", () => {
+    const episodes = [{ ...episode, spotifyEpisodeId: "tooShort" }];
+    expect(showIssuePaths({ ...show, episodes })).toContain("episodes.0.spotifyEpisodeId");
+  });
+
+  it("rejects an Episode with a non-ISO date", () => {
+    const episodes = [{ ...episode, date: "15 mai 2024" }];
+    expect(showIssuePaths({ ...show, episodes })).toContain("episodes.0.date");
+  });
+
+  it("rejects an Episode with a non-positive duration", () => {
+    const episodes = [{ ...episode, durationMinutes: 0 }];
+    expect(showIssuePaths({ ...show, episodes })).toContain("episodes.0.durationMinutes");
+  });
+
+  it("accepts several Episodes, newest first", () => {
+    const episodes = [
+      episode,
+      { ...episode, title: "Ep.9", spotifyEpisodeId: "6rQ6Jvk8HT2AHhOJ29EhP7" },
+    ];
+    expect(schema.safeParse({ ...show, episodes }).success).toBe(true);
   });
 });
 

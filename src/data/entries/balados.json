@@ -6,10 +6,81 @@
     "title": "The Sleepwalker",
     "spotifyShowId": "7Dx5Ohw7KHnhgQGWOVKqP7",
     "description": {
-      "fr": { "value": "Description à venir.", "reviewed": false },
-      "en": { "value": "Description coming soon.", "reviewed": false },
-      "it": { "value": "Descrizione in arrivo.", "reviewed": false }
-    }
+      "fr": {
+        "value": "Description à venir.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Description coming soon.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Descrizione in arrivo.",
+        "reviewed": false
+      }
+    },
+    "episodes": [
+      {
+        "title": "Ep.10 - Mixer pour faire danser... et penser",
+        "date": "2024-05-15",
+        "durationMinutes": 42,
+        "spotifyEpisodeId": "35ruSaqU18xLtJopMmjQh1"
+      },
+      {
+        "title": "Ep.9 - Should we stop partying when the world faces a crisis?",
+        "date": "2024-05-06",
+        "durationMinutes": 27,
+        "spotifyEpisodeId": "6rQ6Jvk8HT2AHhOJ29EhP7"
+      },
+      {
+        "title": "Ep.8 - Raving in the 80s - In Pursuit of repetitive Beats",
+        "date": "2024-03-07",
+        "durationMinutes": 45,
+        "spotifyEpisodeId": "6gvWRggmWpwJVSpRdJORfG"
+      },
+      {
+        "title": "Ep.7 - Nabiha Iqbal",
+        "date": "2024-02-12",
+        "durationMinutes": 31,
+        "spotifyEpisodeId": "5njfueIZfRvUSjmIs8hHbF"
+      },
+      {
+        "title": "Ep.6 - Ferias ft Guthrie",
+        "date": "2023-11-02",
+        "durationMinutes": 52,
+        "spotifyEpisodeId": "1rz0QYOVpDtUAzQzqLGvQa"
+      },
+      {
+        "title": "Ep.5 - The Holy",
+        "date": "2023-10-11",
+        "durationMinutes": 31,
+        "spotifyEpisodeId": "5LMdXZ9eyFrvDzV27d1qOY"
+      },
+      {
+        "title": "Ep.4 - Lia Plutonic",
+        "date": "2023-03-03",
+        "durationMinutes": 42,
+        "spotifyEpisodeId": "1PoivOOA1VMcgq12hnJb4h"
+      },
+      {
+        "title": "Ep.3 - Groovy Castle",
+        "date": "2022-10-21",
+        "durationMinutes": 39,
+        "spotifyEpisodeId": "61nqF7S0eH2Z15Arhryh7u"
+      },
+      {
+        "title": "Ep.2 - Kris Guilty",
+        "date": "2022-09-14",
+        "durationMinutes": 48,
+        "spotifyEpisodeId": "2CPTjLKSy4gDVJH9v3i9uF"
+      },
+      {
+        "title": "Ep.1 - The Fella Q Tips",
+        "date": "2022-07-28",
+        "durationMinutes": 50,
+        "spotifyEpisodeId": "30oZLxbM1pP0vrqYJU0117"
+      }
+    ]
   },
   {
     "id": "emergence",
@@ -18,9 +89,68 @@
     "title": "Emergence",
     "spotifyShowId": "6HNzwnk53rxLqcAIMeuyLA",
     "description": {
-      "fr": { "value": "Description à venir.", "reviewed": false },
-      "en": { "value": "Description coming soon.", "reviewed": false },
-      "it": { "value": "Descrizione in arrivo.", "reviewed": false }
-    }
+      "fr": {
+        "value": "Description à venir.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Description coming soon.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Descrizione in arrivo.",
+        "reviewed": false
+      }
+    },
+    "episodes": [
+      {
+        "title": "S1E8 - Le rêve du capitaine",
+        "date": "2025-03-24",
+        "durationMinutes": 30,
+        "spotifyEpisodeId": "0nE7pxZoT52IMVxOBhNECV"
+      },
+      {
+        "title": "S1E7 - Médium Saignant",
+        "date": "2025-03-24",
+        "durationMinutes": 10,
+        "spotifyEpisodeId": "7so7Qu2zIRAJD2iOebJJmJ"
+      },
+      {
+        "title": "S1E6 - Le monde est à elles",
+        "date": "2025-03-24",
+        "durationMinutes": 20,
+        "spotifyEpisodeId": "1FErzoDkMczlqc5bhlyVEZ"
+      },
+      {
+        "title": "S1E5 - Sentence Vie",
+        "date": "2025-03-24",
+        "durationMinutes": 35,
+        "spotifyEpisodeId": "4LUHlbCgDYSJxbFyAyNs52"
+      },
+      {
+        "title": "S1E4 - Artifice",
+        "date": "2025-03-24",
+        "durationMinutes": 34,
+        "spotifyEpisodeId": "2Z8aYWSzAhBLD5myxvpGo2"
+      },
+      {
+        "title": "S1E3 - D'ici d'ailleurs",
+        "date": "2025-03-24",
+        "durationMinutes": 33,
+        "spotifyEpisodeId": "7vlEEKYrwkfZ7NYB9BOyVE"
+      },
+      {
+        "title": "S1E2 - Cement",
+        "date": "2025-03-24",
+        "durationMinutes": 25,
+        "spotifyEpisodeId": "4PN2SIJ7vnJpgViUwsOJWL"
+      },
+      {
+        "title": "S1E1 - Art du dernier soir",
+        "date": "2025-03-24",
+        "durationMinutes": 25,
+        "spotifyEpisodeId": "3tg6UcEU9Qn4kXxDjdq0C8"
+      }
+    ]
   }
 ]

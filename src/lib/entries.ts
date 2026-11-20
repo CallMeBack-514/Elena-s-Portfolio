@@ -43,14 +43,26 @@ export function articleSchema<I extends z.ZodType>(image: I) {
 // and building the embed address from it ourselves (spec: balados-section)
 // means a bad value in content data can never point the embed at another
 // origin.
-const spotifyId = z
-  .string()
-  .regex(/^[0-9A-Za-z]{22}$/, "must be a 22-character Spotify id");
+const spotifyId = z.string().regex(/^[0-9A-Za-z]{22}$/, "must be a 22-character Spotify id");
 
 /**
- * A Show (GLOSSARY: Show): one of Elena's podcasts, embedded through
- * Spotify's own player (ADR-0009). `image` is passed in so the content
- * config can use Astro's `image()` helper while tests use a plain string.
+ * An Episode (GLOSSARY: Episode): one instalment of a Show, played through
+ * Spotify's own player. Not an Entry of its own — it only ever appears
+ * nested inside its Show, newest first.
+ */
+const episodeSchema = z.object({
+  title: text,
+  date: z.iso.date(),
+  durationMinutes: z.number().int().positive(),
+  spotifyEpisodeId: spotifyId,
+});
+export type Episode = z.infer<typeof episodeSchema>;
+
+/**
+ * A Show (GLOSSARY: Show): one of Elena's podcasts, holding its Episodes,
+ * each played through Spotify's own player (ADR-0009). `image` is passed in
+ * so the content config can use Astro's `image()` helper while tests use a
+ * plain string.
  */
 export function showSchema<I extends z.ZodType>(image: I) {
   return z.object({
@@ -62,6 +74,9 @@ export function showSchema<I extends z.ZodType>(image: I) {
     // reported under its own path, not as one "description" error.
     description: z.preprocess((value) => value ?? {}, entryLocalized),
     image: image.optional(),
+    // Newest first, as Spotify itself lists them. At least one: a Show with
+    // none would have nothing to play.
+    episodes: z.array(episodeSchema).min(1),
   });
 }
 

@@ -19,8 +19,8 @@ page.
 
 - **GIVEN** the Published Shows "The Sleepwalker" and "Emergence"
 - **WHEN** a Visitor opens `/fr/` and goes to `#balados`
-- **THEN** they see the heading "Balados" and both Shows' collapsed blocks, not
-  a "coming soon" note
+- **THEN** they see the heading "Balados" and both Shows' blocks, each listing
+  its Episodes, not a "coming soon" note
 
 ### Requirement: One block per Section with its Preview
 
@@ -28,9 +28,9 @@ The Main page SHALL show one block per Section, in nav order, between the
 portrait part and Contact. Each block has the Section's heading and anchor id.
 A Section with Published Entries shows its Preview, which is its first three
 Published Entries in Elena's Order, as Cards — except Balados, whose Preview
-is every Published Show's collapsed `balados-section` block (see
-`balados-section`), not Cards, with no three-item limit. A link labelled "Tout
-voir →" in the page's Language leads to the Section page.
+is every Published Show's `balados-section` block (see `balados-section`,
+its Episode list included), not Cards, with no three-item limit. A link
+labelled "Tout voir →" in the page's Language leads to the Section page.
 
 #### Scenario: Articles Preview in French
 
@@ -46,9 +46,9 @@ voir →" in the page's Language leads to the Section page.
 - **THEN** that block shows one Card and its "Tout voir →" link, and no empty
   slots
 
-#### Scenario: Balados Preview shows every Show, collapsed
+#### Scenario: Balados Preview shows every Show, with its Episodes
 
 - **GIVEN** the Published Shows "The Sleepwalker" and "Emergence"
 - **WHEN** a Visitor opens `/en/` and goes to `#balados`
-- **THEN** both Shows' collapsed blocks are shown, neither as a Card, followed
-  by a "Tout voir →" link to `/en/balados/`
+- **THEN** both Shows' blocks are shown listing their Episodes, neither as a
+  Card, followed by a "Tout voir →" link to `/en/balados/`

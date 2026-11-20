@@ -4,9 +4,10 @@
 import { expect, test } from "@playwright/test";
 import { builtPages } from "../support/pages";
 
-// Adding an origin here is a deliberate decision, made in a spec (for
-// example a Spotify embed in build step 2b). Never add one to get a build
-// green.
+// Adding an origin here is a deliberate decision, made in a spec. Never add
+// one to get a build green. Balados' Episode embeds (spec: balados-section)
+// stay out of this list on purpose: each one loads only once a Visitor
+// opens that Episode, never on page load, so this list stays empty.
 const ALLOWED_ORIGINS: readonly string[] = [];
 
 for (const colorScheme of ["light", "dark"] as const) {
