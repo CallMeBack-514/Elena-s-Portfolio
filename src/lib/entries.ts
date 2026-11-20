@@ -38,6 +38,33 @@ export function articleSchema<I extends z.ZodType>(image: I) {
   });
 }
 
+// 22 base62 characters: the shape of a real Spotify id, e.g. in
+// https://open.spotify.com/show/7Dx5Ohw7KHnhgQGWOVKqP7. Validating the shape
+// and building the embed address from it ourselves (spec: balados-section)
+// means a bad value in content data can never point the embed at another
+// origin.
+const spotifyId = z
+  .string()
+  .regex(/^[0-9A-Za-z]{22}$/, "must be a 22-character Spotify id");
+
+/**
+ * A Show (GLOSSARY: Show): one of Elena's podcasts, embedded through
+ * Spotify's own player (ADR-0009). `image` is passed in so the content
+ * config can use Astro's `image()` helper while tests use a plain string.
+ */
+export function showSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    title: text,
+    spotifyShowId: spotifyId,
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+    image: image.optional(),
+  });
+}
+
 interface Ordered {
   id: string;
   order: number;

@@ -7,6 +7,7 @@ import {
   outletSlug,
   previewOf,
   publishedInOrder,
+  showSchema,
 } from "../../src/lib/entries";
 
 // The real collection uses Astro's image() helper; a string stands in here.
@@ -65,6 +66,72 @@ describe("articleSchema", () => {
 
   it("rejects an unknown status", () => {
     expect(issuePaths({ ...article, status: "hidden" })).toContain("status");
+  });
+});
+
+const show = {
+  id: "the-sleepwalker",
+  status: "published",
+  order: 1,
+  title: "The Sleepwalker",
+  spotifyShowId: "7Dx5Ohw7KHnhgQGWOVKqP7",
+  description: { fr: tr("Un balado."), en: tr("A podcast."), it: tr("Un podcast.") },
+};
+
+describe("showSchema", () => {
+  const schema = showSchema(z.string());
+
+  function showIssuePaths(input: unknown): string[] {
+    const result = schema.safeParse(input);
+    if (result.success) return [];
+    return result.error.issues.map((issue) => issue.path.join("."));
+  }
+
+  it("accepts a complete Show, with or without an image", () => {
+    expect(schema.safeParse(show).success).toBe(true);
+    expect(schema.safeParse({ ...show, image: "./sleepwalker.jpg" }).success).toBe(true);
+  });
+
+  it("accepts the other real Spotify show id", () => {
+    expect(schema.safeParse({ ...show, spotifyShowId: "6HNzwnk53rxLqcAIMeuyLA" }).success).toBe(
+      true,
+    );
+  });
+
+  it("rejects a Spotify show id of the wrong length", () => {
+    expect(showIssuePaths({ ...show, spotifyShowId: "tooShort" })).toContain("spotifyShowId");
+  });
+
+  it("rejects a Spotify show id with characters outside base62", () => {
+    expect(showIssuePaths({ ...show, spotifyShowId: "7Dx5Ohw7KHnhgQGWOVKq-!" })).toContain(
+      "spotifyShowId",
+    );
+  });
+
+  it("rejects a full Spotify URL instead of a bare id", () => {
+    expect(
+      showIssuePaths({
+        ...show,
+        spotifyShowId: "https://open.spotify.com/show/7Dx5Ohw7KHnhgQGWOVKqP7",
+      }),
+    ).toContain("spotifyShowId");
+  });
+
+  it("treats an absent Description as every Language missing", () => {
+    const { description, ...rest } = show;
+    void description;
+    const paths = showIssuePaths(rest);
+    expect(paths).toContain("description.fr");
+    expect(paths).toContain("description.en");
+    expect(paths).toContain("description.it");
+  });
+
+  it("rejects an Order that is not a positive integer", () => {
+    expect(showIssuePaths({ ...show, order: 0 })).toContain("order");
+  });
+
+  it("rejects an unknown status", () => {
+    expect(showIssuePaths({ ...show, status: "hidden" })).toContain("status");
   });
 });
 

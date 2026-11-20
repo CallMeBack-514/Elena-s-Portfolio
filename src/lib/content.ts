@@ -49,3 +49,22 @@ export async function publishedEntries(section: Section): Promise<Article[]> {
 export async function preview(section: Section): Promise<Article[]> {
   return previewOf(await publishedEntries(section));
 }
+
+export type Show = Awaited<ReturnType<typeof shows>>[number];
+
+async function shows() {
+  const all = (await getCollection("balados")).map((entry) => ({ ...entry.data, id: entry.id }));
+  // Checked across the whole Section, Drafts included, so a clash fails the
+  // build even before it would be visible.
+  assertUniqueOrder(all);
+  return all;
+}
+
+/**
+ * Every Published Show, in Elena's Order (spec: balados-section). Unlike
+ * `preview()`, this is not capped at three: Balados shows every Show in both
+ * the Section page and the Main page's block.
+ */
+export async function publishedShows(): Promise<Show[]> {
+  return publishedInOrder(await shows());
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "the-sleepwalker",
+    "status": "published",
+    "order": 1,
+    "title": "The Sleepwalker",
+    "spotifyShowId": "7Dx5Ohw7KHnhgQGWOVKqP7",
+    "description": {
+      "fr": { "value": "Description à venir.", "reviewed": false },
+      "en": { "value": "Description coming soon.", "reviewed": false },
+      "it": { "value": "Descrizione in arrivo.", "reviewed": false }
+    }
+  },
+  {
+    "id": "emergence",
+    "status": "published",
+    "order": 2,
+    "title": "Emergence",
+    "spotifyShowId": "6HNzwnk53rxLqcAIMeuyLA",
+    "description": {
+      "fr": { "value": "Description à venir.", "reviewed": false },
+      "en": { "value": "Description coming soon.", "reviewed": false },
+      "it": { "value": "Descrizione in arrivo.", "reviewed": false }
+    }
+  }
+]
