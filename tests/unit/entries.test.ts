@@ -190,7 +190,11 @@ const station = {
   status: "published",
   order: 1,
   title: "Radio-Canada",
-  description: { fr: tr("Une apparition radio."), en: tr("A radio appearance."), it: tr("Un'apparizione radio.") },
+  description: {
+    fr: tr("Une apparition radio."),
+    en: tr("A radio appearance."),
+    it: tr("Un'apparizione radio."),
+  },
   languages: { fr: tr("Français"), en: tr("French"), it: tr("Francese") },
   appearances: [linkAppearance],
 };
@@ -235,9 +239,9 @@ describe("stationSchema", () => {
   it.each(["http://example.com/x", "javascript:alert(1)", "/relative"])(
     "rejects an Appearance whose url is %s",
     (url) => {
-      expect(stationIssuePaths({ ...station, appearances: [{ ...linkAppearance, url }] })).toContain(
-        "appearances.0.url",
-      );
+      expect(
+        stationIssuePaths({ ...station, appearances: [{ ...linkAppearance, url }] }),
+      ).toContain("appearances.0.url");
     },
   );
 

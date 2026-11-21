@@ -74,7 +74,9 @@ const blocks = await Promise.all(
           </>
         ) : section === "radio" ? (
           <>
-            {stations.map((station) => <StationBlock station={station} lang={lang} level={3} />)}
+            {stations.map((station) => (
+              <StationBlock station={station} lang={lang} level={3} />
+            ))}
           </>
         ) : (
           <>

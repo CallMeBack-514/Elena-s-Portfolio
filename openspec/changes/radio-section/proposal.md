@@ -49,7 +49,7 @@ once their content exists, the same way Balados already does.
 
 Every other Entry kind (Article, Show) requires at least one child item
 to be Published — `showSchema` enforces `episodes: z.array(episodeSchema).min(1)`.
-Radio needs a Station to exist and show "coming soon" internally *before*
+Radio needs a Station to exist and show "coming soon" internally _before_
 it has any Appearances (CIBL and CKUT today), which `min(1)` would forbid.
 This proposal makes `appearances` optional (`min(0)`, defaulting to `[]`)
 on `Station` only — a deliberate, named deviation from the Show/Episode
