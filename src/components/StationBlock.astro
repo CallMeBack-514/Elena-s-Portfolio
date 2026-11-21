@@ -1,0 +1,79 @@
+---
+// One Station as a full-width block (spec: radio-section, GLOSSARY:
+// Station): cover-or-placeholder, title, language subtitle, Description,
+// and its Appearances as a dérouable list. An embedded Appearance opens to
+// reveal its own Spotify player, inserted only on first open (never on
+// load: tests/invariants); a link-only Appearance (Radio-Canada — no embed
+// exists for it) opens in a new tab instead.
+import { Picture } from "astro:assets";
+import type { Language } from "../lib/languages";
+import { inLang, type Station } from "../lib/content";
+import { formatDate } from "../lib/format";
+import { t } from "../i18n/ui";
+
+interface Props {
+  station: Station;
+  lang: Language;
+  /** The title's heading level: 2 under a Section page's h1, 3 under a Main page block's h2. */
+  level: 2 | 3;
+}
+
+const { station, lang, level } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<article class="show-block">
+  <div class="show-media card-media">
+    {station.image ? (
+      <Picture
+        src={station.image}
+        formats={["avif", "webp"]}
+        widths={[300, 600]}
+        sizes="(max-width: 620px) 100vw, 260px"
+        alt=""
+      />
+    ) : (
+      <div class="card-placeholder" aria-hidden="true">
+        <span>{t(lang, "section.radio")}</span>
+      </div>
+    )}
+  </div>
+  <div class="show-content">
+    <div class="show-header">
+      <Heading class="show-title">{station.title}</Heading>
+      <p class="show-languages">{inLang(station.languages, lang)}</p>
+    </div>
+    <p class="show-desc">{inLang(station.description, lang)}</p>
+    {station.appearances.length > 0 ? (
+      <ul class="episode-list">
+        {station.appearances.map((appearance) =>
+          appearance.spotifyEpisodeId ? (
+            <li>
+              <details class="episode" data-spotify-episode-id={appearance.spotifyEpisodeId}>
+                <summary>
+                  <span class="episode-title">{appearance.title}</span>
+                  <span class="episode-meta">{formatDate(appearance.date, lang)}</span>
+                </summary>
+                <div class="episode-embed"></div>
+              </details>
+            </li>
+          ) : (
+            <li>
+              <a class="appearance-link" href={appearance.url} target="_blank" rel="noopener">
+                <span class="episode-title">{appearance.title}</span>
+                <span class="episode-meta">{formatDate(appearance.date, lang)}</span>
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    ) : (
+      <p class="soon">{t(lang, "radio.noAppearances")}</p>
+    )}
+  </div>
+</article>
+
+<script>
+  import { initSpotifyEmbeds } from "../scripts/spotify-embed";
+  initSpotifyEmbeds();
+</script>

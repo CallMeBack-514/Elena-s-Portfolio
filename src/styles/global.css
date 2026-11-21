@@ -1182,6 +1182,24 @@ section {
   border-radius: var(--radius-media);
 }
 
+/* Radio Appearances (spec: radio-section): a link-only Appearance (no
+   embed exists for it, e.g. Radio-Canada) renders as a plain row, same
+   shape as an embedded Appearance's summary, opening in a new tab. */
+.appearance-link {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+}
+
+.appearance-link:hover .episode-title,
+.appearance-link:focus-visible .episode-title {
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .episode summary::after {
     transition: none;

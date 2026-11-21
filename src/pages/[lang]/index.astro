@@ -7,8 +7,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import EntryCard from "../../components/EntryCard.astro";
 import PortraitBlock from "../../components/PortraitBlock.astro";
 import ShowBlock from "../../components/ShowBlock.astro";
+import StationBlock from "../../components/StationBlock.astro";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
-import { inLang, preview, publishedShows, textBlock } from "../../lib/content";
+import { inLang, preview, publishedShows, publishedStations, textBlock } from "../../lib/content";
 import { articleCard } from "../../lib/cards";
 import { sectionName, t } from "../../i18n/ui";
 
@@ -17,10 +18,11 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [these, contact, shows] = await Promise.all([
+const [these, contact, shows, stations] = await Promise.all([
   textBlock("these"),
   textBlock("contact"),
   publishedShows(),
+  publishedStations(),
 ]);
 
 const blocks = await Promise.all(
@@ -69,6 +71,10 @@ const blocks = await Promise.all(
             ) : (
               <p class="soon">{t(lang, "comingSoon")}</p>
             )}
+          </>
+        ) : section === "radio" ? (
+          <>
+            {stations.map((station) => <StationBlock station={station} lang={lang} level={3} />)}
           </>
         ) : (
           <>

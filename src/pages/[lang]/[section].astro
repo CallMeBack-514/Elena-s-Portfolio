@@ -1,14 +1,15 @@
 ---
-// Section pages with no Entries yet (spec: section-pages): Radio, Télé, Web
-// and Art say "coming soon" until each gets its own route. Balados has its
-// own route (balados.astro), since it has real Shows now.
+// Section pages with no Entries yet (spec: section-pages): Télé, Web and
+// Art say "coming soon" until each gets its own route. Balados and Radio
+// have their own routes (balados.astro, radio.astro), since they have real
+// Entries now.
 import SectionPage from "../../layouts/SectionPage.astro";
 import { LANGUAGES, type Language, type Section } from "../../lib/languages";
 import { t } from "../../i18n/ui";
 
 export function getStaticPaths() {
   // Astro hoists getStaticPaths out of this file's scope, so the list lives here.
-  const empty: Section[] = ["radio", "tele", "web", "art"];
+  const empty: Section[] = ["tele", "web", "art"];
   return LANGUAGES.flatMap((lang) => empty.map((section) => ({ params: { lang, section } })));
 }
 
