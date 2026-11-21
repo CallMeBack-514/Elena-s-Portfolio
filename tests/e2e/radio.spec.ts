@@ -1,0 +1,52 @@
+// Spec: radio-section (the Radio Section page and its Station blocks).
+//
+// An embedded Appearance's open/close behaviour is not re-tested here: a
+// Station's embedded Appearance renders the identical
+// `.episode[data-spotify-episode-id]` / `.episode-embed` markup a Show's
+// Episode does, consumed by the same shared `initSpotifyEmbeds` script
+// (src/scripts/spotify-embed.ts) — already covered by tests/e2e/balados.spec.ts.
+// Radio's real data has no embedded Appearance yet (CIBL, CKUT are still
+// empty), so a dedicated fixture would only re-prove that shared mechanism,
+// not anything specific to Radio.
+import { expect, test } from "@playwright/test";
+import { publishedStations } from "../support/radio";
+
+test("the Radio page lists every Published Station in Elena's Order", async ({ page }) => {
+  await page.goto("/en/radio/");
+  const titles = page.locator(".show-block .show-title");
+  await expect(titles).toHaveText(publishedStations().map((s) => s.title));
+});
+
+test("Radio-Canada's link-only Appearance opens in a new tab, with no embed", async ({ page }) => {
+  await page.goto("/fr/radio/");
+  const radioCanada = publishedStations().find((s) => s.id === "radio-canada")!;
+  const appearance = radioCanada.appearances[0]!;
+  const block = page.locator(".show-block").first();
+  const link = block.locator(`a.appearance-link[href="${appearance.url}"]`);
+
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", "noopener");
+  await expect(link.locator(".episode-title")).toHaveText(appearance.title);
+  await expect(page.locator("iframe")).toHaveCount(0);
+});
+
+test("a Station with no Appearances yet says so, not the Section-level 'coming soon'", async ({
+  page,
+}) => {
+  await page.goto("/en/radio/");
+  const cibl = publishedStations().find((s) => s.id === "cibl")!;
+  expect(cibl.appearances).toHaveLength(0);
+  const ciblBlock = page.locator(".show-block", { hasText: cibl.title });
+
+  await expect(ciblBlock.locator(".soon")).toHaveText("Nothing yet.");
+  // The Section-level "coming soon" note (a different string) never appears:
+  // Radio as a whole has a real Appearance, even though this one Station does not.
+  await expect(page.getByText("Coming soon.", { exact: true })).toHaveCount(0);
+});
+
+test("the Main page's Radio block shows every Station too", async ({ page }) => {
+  await page.goto("/fr/#radio");
+  const section = page.locator("#radio");
+  const titles = section.locator(".show-block .show-title");
+  await expect(titles).toHaveText(publishedStations().map((s) => s.title));
+});
