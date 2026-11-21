@@ -13,12 +13,14 @@ for the business case.
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Ship Elena's 5 real Clips using the Card system every other linked-out
   Entry (Articles) already uses.
 - Keep the duration field generic at the Card level, not Télé-specific,
   so any future Entry kind that records one gets the same display for free.
 
 **Non-Goals:**
+
 - Building any embed/player mechanism — ruled out by the inspection above,
   not deferred.
 - A Detail page for Clips — same reasoning as Articles.

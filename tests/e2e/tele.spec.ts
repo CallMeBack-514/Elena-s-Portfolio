@@ -54,8 +54,5 @@ test("the Main page's Télé block shows up to three Clips with a link to the fu
   const block = page.locator("#tele");
   const list = publishedClips();
   await expect(block.locator(".card")).toHaveCount(Math.min(3, list.length));
-  await expect(block.getByRole("link", { name: /Tout voir/ })).toHaveAttribute(
-    "href",
-    "/fr/tele/",
-  );
+  await expect(block.getByRole("link", { name: /Tout voir/ })).toHaveAttribute("href", "/fr/tele/");
 });

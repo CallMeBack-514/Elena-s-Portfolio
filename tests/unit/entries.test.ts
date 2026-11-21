@@ -116,7 +116,8 @@ describe("clipSchema", () => {
   });
 
   it("requires a duration", () => {
-    const { durationMinutes: _durationMinutes, ...withoutDuration } = clip;
+    const { durationMinutes, ...withoutDuration } = clip;
+    void durationMinutes;
     expect(clipIssuePaths(withoutDuration)).toContain("durationMinutes");
   });
 });
