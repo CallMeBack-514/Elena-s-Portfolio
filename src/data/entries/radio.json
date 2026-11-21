@@ -4,6 +4,7 @@
     "status": "published",
     "order": 1,
     "title": "Radio-Canada",
+    "image": "../../assets/entries/radio/radio-canada.png",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à la radio de Radio-Canada.",
@@ -45,6 +46,7 @@
     "status": "published",
     "order": 2,
     "title": "CIBL",
+    "image": "../../assets/entries/radio/cibl.png",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à CIBL 101,5 FM.",
@@ -80,6 +82,7 @@
     "status": "published",
     "order": 3,
     "title": "CKUT",
+    "image": "../../assets/entries/radio/ckut.png",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à CKUT 90,3 FM.",
