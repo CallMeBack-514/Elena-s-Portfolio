@@ -10,9 +10,18 @@
     "date": "2026-08-28",
     "durationMinutes": 2,
     "kicker": {
-      "fr": { "value": "Activités sportives", "reviewed": false },
-      "en": { "value": "Sports", "reviewed": false },
-      "it": { "value": "Sport", "reviewed": false }
+      "fr": {
+        "value": "Activités sportives",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Sports",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sport",
+        "reviewed": false
+      }
     },
     "description": {
       "fr": {
@@ -27,7 +36,8 @@
         "value": "Un reportage sugli ostacoli all'inclusività nelle attività all'aperto e sulle iniziative per superarli.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/tele/inclusivite-plein-air-barrieres.jpg"
   },
   {
     "id": "trottinettes-electriques-pediatres",
@@ -40,9 +50,18 @@
     "date": "2026-08-13",
     "durationMinutes": 2,
     "kicker": {
-      "fr": { "value": "Accidents de la route", "reviewed": false },
-      "en": { "value": "Road accidents", "reviewed": false },
-      "it": { "value": "Incidenti stradali", "reviewed": false }
+      "fr": {
+        "value": "Accidents de la route",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Road accidents",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Incidenti stradali",
+        "reviewed": false
+      }
     },
     "description": {
       "fr": {
@@ -57,7 +76,8 @@
         "value": "I pediatri esprimono preoccupazione per l'aumento degli infortuni tra i giovani legati ai monopattini elettrici.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/tele/trottinettes-electriques-pediatres.jpg"
   },
   {
     "id": "toronto-ruelle-foon-hay-lum",
@@ -70,9 +90,18 @@
     "date": "2026-07-28",
     "durationMinutes": 3,
     "kicker": {
-      "fr": { "value": "Société", "reviewed": false },
-      "en": { "value": "Society", "reviewed": false },
-      "it": { "value": "Società", "reviewed": false }
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
     },
     "description": {
       "fr": {
@@ -87,7 +116,8 @@
         "value": "La città di Toronto onora la memoria di Foon Hay Lum intitolandole un vicolo.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/tele/toronto-ruelle-foon-hay-lum.jpg"
   },
   {
     "id": "ernest-hemingway-journaliste-toronto",
@@ -100,9 +130,18 @@
     "date": "2026-07-22",
     "durationMinutes": 2,
     "kicker": {
-      "fr": { "value": "Histoire", "reviewed": false },
-      "en": { "value": "History", "reviewed": false },
-      "it": { "value": "Storia", "reviewed": false }
+      "fr": {
+        "value": "Histoire",
+        "reviewed": false
+      },
+      "en": {
+        "value": "History",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Storia",
+        "reviewed": false
+      }
     },
     "description": {
       "fr": {
@@ -117,7 +156,8 @@
         "value": "Uno sguardo agli inizi di Ernest Hemingway come giornalista a Toronto, prima di diventare uno scrittore celebre.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/tele/ernest-hemingway-journaliste-toronto.jpg"
   },
   {
     "id": "canicule-affronter-35-degres",
@@ -130,9 +170,18 @@
     "date": "2026-07-16",
     "durationMinutes": 2,
     "kicker": {
-      "fr": { "value": "Modes de vie", "reviewed": false },
-      "en": { "value": "Lifestyle", "reviewed": false },
-      "it": { "value": "Stili di vita", "reviewed": false }
+      "fr": {
+        "value": "Modes de vie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Lifestyle",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Stili di vita",
+        "reviewed": false
+      }
     },
     "description": {
       "fr": {
@@ -147,6 +196,7 @@
         "value": "Come alcune persone affrontano le ondate di calore oltre i 35 gradi senza vestiti.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/tele/canicule-affronter-35-degres.jpg"
   }
 ]

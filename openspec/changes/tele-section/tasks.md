@@ -112,13 +112,17 @@
 
 ## 4. Cover images
 
-- [ ] 4.1 For each of the 5 Clips, fetch a cover image from its real
+- [x] 4.1 For each of the 5 Clips, fetch a cover image from its real
       Radio-Canada video page (same method used for the CBC Article this
       session: real `og:image`, downloaded and committed, never
       hotlinked — ADR-0010) into `src/assets/entries/tele/`, and set each
-      Clip's `image` field in `tele.json`. Verify: `npm run build`; each
-      Card on `/fr/tele/` shows its real cover, not the typographic
-      placeholder.
+      Clip's `image` field in `tele.json`. **Deviation from plan**: the
+      downloaded files are JPEG despite the source URL's `.png` extension
+      (Cloudinary-style `q_auto` re-encodes on the fly) — saved with a
+      `.jpg` extension to match the real content, not the URL. Verify:
+      `npm run build`; each Card on `/fr/tele/` shows its real cover, not
+      the typographic placeholder (confirmed: 5 cards, 0 placeholders, 5
+      `<img>`).
 
 ## 5. Constitution fix
 
