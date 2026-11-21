@@ -915,6 +915,8 @@ section {
 }
 
 .card-media {
+  position: relative;
+  display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius-media);
@@ -928,6 +930,54 @@ section {
   height: 100%;
   object-fit: cover;
   transition: transform 220ms ease-out;
+}
+
+/* Video cover (spec: télé, future): a semi-transparent play button over a
+   still cover image, so a Visitor can tell it plays video before clicking.
+   Add the `.video-cover` class alongside `.card-media` (or any image
+   wrapper with `position: relative; overflow: hidden`) to use it. Fixed
+   white-on-dark regardless of site theme: it sits on an arbitrary
+   thumbnail image, not page chrome. */
+.video-cover .play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 220ms ease-out;
+}
+
+.video-cover .play-button::after {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #ffffff;
+}
+
+.video-cover:hover img,
+.video-cover:focus-within img {
+  transform: scale(1.04);
+}
+
+.video-cover:hover .play-button,
+.video-cover:focus-within .play-button {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-cover .play-button {
+    transition: none;
+  }
 }
 
 .card-placeholder {
