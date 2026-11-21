@@ -24,5 +24,13 @@
     "fr": { "value": "Par Elena Meyer · Toronto" },
     "en": { "value": "By Elena Meyer · Toronto", "reviewed": false },
     "it": { "value": "Di Elena Meyer · Toronto", "reviewed": false }
+  },
+  "photo": {
+    "src": "/images/portrait-studio.webp",
+    "alt": {
+      "fr": { "value": "Un microphone de studio sur une perche, devant une console de mixage" },
+      "en": { "value": "A studio microphone on a boom arm, in front of a mixing console", "reviewed": false },
+      "it": { "value": "Un microfono da studio su un'asta, davanti a una console di missaggio", "reviewed": false }
+    }
   }
 }

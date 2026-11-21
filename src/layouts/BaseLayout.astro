@@ -97,7 +97,7 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
     </header>
     <SiteNav
       lang={lang}
-      current={isMain ? "home" : section}
+      current={isMain ? undefined : section}
       currentKind={isMain ? "page" : sectionCurrent}
     />
     <main>

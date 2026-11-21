@@ -11,7 +11,7 @@
   --muted: #5b5b5b;
   --line: #dcdcdc;
   --rule: #121212;
-  --accent: #1f66ba;
+  --accent: #1f66badb;
   /* The pill behind the home icon and the current nav link; accent text on
      it stays above 4.5:1 (4.98 light, 5.55 dark). */
   --accent-soft: #e8f0fa;
@@ -22,6 +22,8 @@
   --accent-media: #1f66ba;
   --tile: #efeeea;
   --radius-media: 14px;
+  --icon-audio-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10v3'/%3E%3Cpath d='M6 6v11'/%3E%3Cpath d='M10 3v18'/%3E%3Cpath d='M14 8v7'/%3E%3Cpath d='M18 5v13'/%3E%3Cpath d='M22 10v3'/%3E%3C/svg%3E");
+  --icon-newspaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18h-5'/%3E%3Cpath d='M18 14h-8'/%3E%3Cpath d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2'/%3E%3Crect width='8' height='4' x='10' y='6' rx='1'/%3E%3C/svg%3E");
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --display: var(--font-display);
@@ -186,7 +188,7 @@ img {
 /* Masthead */
 .mast {
   text-align: center;
-  padding-block: 15px 25px;
+    padding-block: 20px 35px;
 }
 
 .mast h1,
@@ -197,6 +199,7 @@ img {
   line-height: 1;
   letter-spacing: -0.025em;
   margin: 0;
+  padding-bottom : 3px;
 }
 
 .mast .motto {
@@ -208,8 +211,6 @@ img {
 
 /* Section nav */
 .nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
   z-index: 5;
   background: var(--bg);
 }
@@ -222,7 +223,7 @@ img {
 .nav ul {
   list-style: none;
   margin: 0;
-  padding: 6px 0;
+  padding: 8px 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -248,17 +249,21 @@ img {
 
   .nav ul li:first-child {
     position: absolute;
-    top: 50%;
+    top: 0;
+    bottom: 0;
     left: 0;
-    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
   }
 
   /* About is always the last Section link (PAGES = SECTIONS + "about"). */
   .nav ul li:last-child {
     position: absolute;
-    top: 50%;
+    top: 0;
+    bottom: 0;
     right: 0;
-    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
   }
 }
 
@@ -266,7 +271,8 @@ img {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
+  height: 29px;
+  padding: 0 12px;
   border-radius: 999px;
   font-family: var(--sans);
   font-size: 12.5px;
@@ -288,17 +294,43 @@ img {
 /* Hover and the current page both mark the link's own stretch of the
    navbar's bottom rule in accent, instead of the pill fill, and stay that
    way together: the current page keeps reading as "hovered". Positioned off
-   the link itself, not the rule: -7px is the measured gap between the
-   link's own bottom edge and the navbar's border-bottom line it sits on. */
-.nav a:hover::after,
-.nav a[aria-current]::after {
+   the link itself, not the rule: -9px is the measured gap between the
+   link's own bottom edge and the navbar's border-bottom line it sits on
+   (the .nav ul padding-bottom, 8px, plus the 1px rule itself). */
+.nav a::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -7px;
+  left: 50%;
+  bottom: -9px;
+  width: 0;
   height: 2px;
   background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.nav a:hover::after,
+.nav a[aria-current]::after {
+  width: 100%;
+}
+
+/* Maison, Articles, Radio, TV: the rule slides in from the left. */
+.nav a.nav-home::after,
+.nav a[data-page="articles"]::after,
+.nav a[data-page="radio"]::after,
+.nav a[data-page="tele"]::after {
+  left: 0;
+  transform: none;
+}
+
+/* Web, Thèse, Art, About: the rule slides in from the right. Podcasts keeps
+   the default centre-out animation. */
+.nav a[data-page="web"]::after,
+.nav a[data-page="these"]::after,
+.nav a[data-page="art"]::after,
+.nav a[data-page="about"]::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .nav a.nav-home {
@@ -668,15 +700,24 @@ section {
 .section-page .seghead h1 {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  font-size: clamp(1.85rem, 4vw, 2.3rem);
   letter-spacing: -0.022em;
   margin: 0;
   line-height: 1.05;
+  padding : 6px 0 6px 0;
 }
 
 /* About: the Portrait grid sits inside the Section page's own wrap. */
 .section-page .front {
   padding: 0;
+}
+
+.section-page--balados .seghead {
+  margin-bottom: 6px;
+}
+
+.section-page--articles .seghead {
+  margin-bottom: 6px;
 }
 
 .section-page .programme {
@@ -724,37 +765,60 @@ section {
   text-wrap: balance;
 }
 
-/* Outlet filter (spec: articles-section) */
+/* Outlet filter (spec: articles-section): a miniature of the Section nav
+   bar above (same bordered bar, pill links, bottom-rule indicator). */
+.filter {
+  margin: 0 0 30px;
+}
+
 .filter ul {
   list-style: none;
-  margin: 0 0 30px;
-  padding: 0;
+  margin: 0;
+  padding: 4px 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px 10px;
 }
 
 .filter a {
-  display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
+  transition: background-color 150ms ease-out;
 }
 
-.filter a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.filter a:focus-visible {
+  background: var(--accent-soft);
+}
+
+.filter a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.filter a:hover::after,
+.filter a[aria-current="page"]::after {
+  opacity: 1;
 }
 
 .filter a[aria-current="page"] {
-  background: var(--accent-soft);
-  border-color: var(--accent-soft);
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .seghead .tc {
@@ -860,7 +924,7 @@ section {
   line-height: 1.25;
   letter-spacing: -0.012em;
   margin: 0;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .card-title a {
@@ -896,6 +960,7 @@ section {
   display: inline-block;
   width: 0.85em;
   height: 0.85em;
+  margin-left: 0.15em;
   color: var(--accent);
   vertical-align: -0.1em;
   transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -965,12 +1030,13 @@ section {
    Spotify's own embedded player shown directly, no click-to-reveal. */
 .show-block {
   display: flex;
+  align-items: flex-start;
   gap: 28px;
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.show-block:first-child {
+.show-block:first-of-type {
   padding-top: 0;
 }
 
@@ -980,7 +1046,20 @@ section {
 
 .show-media {
   flex: 0 0 240px;
+  aspect-ratio: 1 / 1;
   margin-bottom: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: grab;
+}
+
+.show-media img {
+  border-radius: 10px;
+}
+
+.show-media:hover img,
+.show-media:focus-within img {
+  transform: scale(1.04);
 }
 
 .show-content {
@@ -989,6 +1068,14 @@ section {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.show-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0 15px 0;
 }
 
 .show-title {
@@ -1000,11 +1087,23 @@ section {
   margin: 0;
 }
 
-.show-desc {
+.show-languages {
   margin: 0;
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.show-desc {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.05rem;
   line-height: 1.45;
+  text-align: justify;
+  margin: 0 0 10px 0;
 }
 
 .episode-list {
@@ -1022,7 +1121,6 @@ section {
   list-style: none;
   cursor: pointer;
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 12px;
   padding: 10px 0;
@@ -1039,8 +1137,8 @@ section {
   width: 8px;
   height: 8px;
   margin-left: 4px;
-  border-right: 1.5px solid var(--accent);
-  border-bottom: 1.5px solid var(--accent);
+  border-right: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
   transform: rotate(45deg);
   transition: transform 150ms ease-out;
 }
@@ -1058,10 +1156,19 @@ section {
 
 .episode-meta {
   flex: none;
+  margin-left: auto;
   font-family: var(--sans);
   font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.episode-desc {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: justify;
 }
 
 .episode-embed {
@@ -1077,6 +1184,10 @@ section {
 
 @media (prefers-reduced-motion: reduce) {
   .episode summary::after {
+    transition: none;
+  }
+
+  .show-media {
     transition: none;
   }
 }

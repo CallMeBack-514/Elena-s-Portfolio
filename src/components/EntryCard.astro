@@ -48,9 +48,19 @@ const Heading = `h${level}` as const;
       </span>
       {card.externalOutlet && (
         <>
-          <span class="card-arrow" aria-hidden="true">
-            ↗
-          </span>
+          {" "}
+          <svg
+            class="card-arrow"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18L18 6M9 6h9v9"></path>
+          </svg>
           <span class="visually-hidden">{externalSiteText(lang, card.externalOutlet)}</span>
         </>
       )}

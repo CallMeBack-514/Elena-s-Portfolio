@@ -1,8 +1,9 @@
 ---
 // One Show as a full-width block (spec: balados-section, GLOSSARY: Show):
-// cover-or-placeholder, title, Description, and its Episodes as a dérouable
-// list — each row opens to reveal that Episode's own Spotify player,
-// inserted only on first open (never on load: tests/invariants).
+// cover-or-placeholder, title, language subtitle, Description, and its
+// Episodes as a dérouable list — each row opens to reveal that Episode's
+// own Description and Spotify player, inserted only on first open (never
+// on load: tests/invariants).
 import { Picture } from "astro:assets";
 import type { Language } from "../lib/languages";
 import { inLang, type Show } from "../lib/content";
@@ -37,7 +38,10 @@ const Heading = `h${level}` as const;
     )}
   </div>
   <div class="show-content">
-    <Heading class="show-title">{show.title}</Heading>
+    <div class="show-header">
+      <Heading class="show-title">{show.title}</Heading>
+      <p class="show-languages">{inLang(show.languages, lang)}</p>
+    </div>
     <p class="show-desc">{inLang(show.description, lang)}</p>
     <ul class="episode-list">
       {show.episodes.map((episode) => (
@@ -49,6 +53,7 @@ const Heading = `h${level}` as const;
                 {formatDate(episode.date, lang)} · {episode.durationMinutes} min
               </span>
             </summary>
+            <p class="episode-desc">{inLang(episode.description, lang)}</p>
             <div class="episode-embed"></div>
           </details>
         </li>

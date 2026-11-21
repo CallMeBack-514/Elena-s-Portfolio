@@ -74,6 +74,7 @@ const episode = {
   date: "2024-05-15",
   durationMinutes: 42,
   spotifyEpisodeId: "35ruSaqU18xLtJopMmjQh1",
+  description: { fr: tr("Un épisode."), en: tr("An episode."), it: tr("Un episodio.") },
 };
 
 const show = {
@@ -83,6 +84,7 @@ const show = {
   title: "The Sleepwalker",
   spotifyShowId: "7Dx5Ohw7KHnhgQGWOVKqP7",
   description: { fr: tr("Un balado."), en: tr("A podcast."), it: tr("Un podcast.") },
+  languages: { fr: tr("Anglais"), en: tr("English"), it: tr("Inglese") },
   episodes: [episode],
 };
 

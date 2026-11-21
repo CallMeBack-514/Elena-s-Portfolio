@@ -55,6 +55,7 @@ const episodeSchema = z.object({
   date: z.iso.date(),
   durationMinutes: z.number().int().positive(),
   spotifyEpisodeId: spotifyId,
+  description: entryLocalized,
 });
 export type Episode = z.infer<typeof episodeSchema>;
 
@@ -74,6 +75,9 @@ export function showSchema<I extends z.ZodType>(image: I) {
     // reported under its own path, not as one "description" error.
     description: z.preprocess((value) => value ?? {}, entryLocalized),
     image: image.optional(),
+    // The language(s) a Visitor actually hears, shown as a subtitle under
+    // the Show's title — distinct from the site's own fr/en/it Languages.
+    languages: entryLocalized,
     // Newest first, as Spotify itself lists them. At least one: a Show with
     // none would have nothing to play.
     episodes: z.array(episodeSchema).min(1),

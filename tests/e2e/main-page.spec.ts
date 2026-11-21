@@ -33,6 +33,23 @@ test("the portrait is a Preview: first paragraph, no byline, no image, Read more
   await expect(page.locator(".front img")).toHaveCount(0);
 });
 
+test("the hero photo is clickable anywhere, not just the Read more text, with one tab stop", async ({
+  page,
+}) => {
+  await page.goto("/en/");
+  const lead = page.locator(".front .lead--duotone");
+  // One real link for the whole card (same "one tab stop" convention as a Card):
+  // the Read more text is the only focusable control.
+  await expect(lead.getByRole("link")).toHaveCount(1);
+
+  const box = await lead.boundingBox();
+  if (!box) throw new Error("hero lead not visible");
+  // Click near the top-left corner: over the photo, far from the Read more
+  // link that sits at the bottom-right of the overlay text.
+  await page.mouse.click(box.x + 20, box.y + 20);
+  await expect(page).toHaveURL(/\/en\/about\/$/);
+});
+
 test("Collaborations are listed in Elena's order", async ({ page }) => {
   await page.goto("/fr/");
   const list = page.getByRole("complementary").getByRole("listitem");
@@ -82,7 +99,7 @@ test("the Articles block previews the first three Published Articles and links t
   const more = block.getByRole("link", { name: /^Tout voir/ });
   await expect(more).toHaveAttribute("href", "/fr/articles/");
   await expect(more).toContainText("Tout voir");
-  await expect(more).toContainText("→");
+  await expect(more.locator("svg.arrow")).toHaveCount(1);
 });
 
 test("the Thèse block shows the question and links to its page, without the fields", async ({

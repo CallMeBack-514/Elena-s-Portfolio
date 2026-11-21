@@ -21,37 +21,59 @@ const [portrait, collaborations] = await Promise.all([
 const bio = full ? portrait.bio : portrait.bio.slice(0, 1);
 ---
 
-<div class="wrap front">
-  <div class="lead">
-    <span class="label">{t(lang, "portrait.heading")}</span>
-    <h2>{inLang(portrait.heading, lang)}</h2>
-    {portrait.photo && (
-      <img class="portrait-photo" src={portrait.photo.src} alt={inLang(portrait.photo.alt, lang)} />
-    )}
-    {bio.map((paragraph) => (
-      <p class="stand">{inLang(paragraph, lang)}</p>
-    ))}
-    {full ? (
-      <p class="by">{inLang(portrait.byline, lang)}</p>
-    ) : (
-      <a class="more" href={`/${lang}/about/`}>
-        {t(lang, "readMore")}
-        <span class="visually-hidden"> ({sectionName(lang, "about")})</span> →
-      </a>
-    )}
-  </div>
-  <aside aria-labelledby="collaborations-heading">
-    <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
-    <ul>
-      {collaborations.items.map((item) => (
-        <li>
-          <span class="outlet">{item.outlet}</span>
-          <span class="role">
-            {inLang(item.role, lang)}
-            {item.years && `, ${item.years}`}
-          </span>
-        </li>
+<div class={full ? "wrap front" : "wrap front front--solo"}>
+  <div class={full ? "lead" : "lead lead--duotone"}>
+    {!full &&
+      (portrait.photo ? (
+        <img class="lead-media" src={portrait.photo.src} alt="" aria-hidden="true" />
+      ) : (
+        <div class="lead-media" aria-hidden="true"></div>
       ))}
-    </ul>
-  </aside>
+    <div class="lead-content">
+      <span class="label">{t(lang, "portrait.heading")}</span>
+      <h2>{inLang(portrait.heading, lang)}</h2>
+      {full && portrait.photo && (
+        <img class="portrait-photo" src={portrait.photo.src} alt={inLang(portrait.photo.alt, lang)} />
+      )}
+      {bio.map((paragraph) => (
+        <p class="stand">{inLang(paragraph, lang)}</p>
+      ))}
+      {full ? (
+        <p class="by">{inLang(portrait.byline, lang)}</p>
+      ) : (
+        <a class="more" href={`/${lang}/about/`}>
+          {t(lang, "readMore")}
+          <span class="visually-hidden"> ({sectionName(lang, "about")})</span>
+          <svg
+            class="arrow"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h15M14 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
+  {full && (
+    <aside aria-labelledby="collaborations-heading">
+      <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
+      <ul>
+        {collaborations.items.map((item) => (
+          <li>
+            <span class="outlet">{item.outlet}</span>
+            <span class="role">
+              {inLang(item.role, lang)}
+              {item.years && `, ${item.years}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )}
 </div>

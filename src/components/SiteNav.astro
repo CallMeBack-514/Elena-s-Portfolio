@@ -45,14 +45,19 @@ const mark = (page: PageId | "home") => (page === current ? currentKind : undefi
             aria-label={t(lang, "nav.home")}
             aria-current={mark("home")}
           >
-            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-              <path d="M3 9.2 10 3l7 6.2M5 7.6V17h3.6v-4.6h2.8V17H15V7.6"></path>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"
+              ></path>
+              <path
+                d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"
+              ></path>
             </svg>
           </a>
         </li>
         {PAGES.map((page) => (
           <li>
-            <a href={`/${lang}/${page}/`} aria-current={mark(page)}>
+            <a href={`/${lang}/${page}/`} aria-current={mark(page)} data-page={page}>
               {sectionName(lang, page)}
             </a>
           </li>
@@ -121,5 +126,31 @@ const mark = (page: PageId | "home") => (page === current ? currentKind : undefi
 
     setOpen(false);
     button.hidden = false;
+  }
+
+  // The home icon only reads as "current" when you navigated here by
+  // clicking it from elsewhere on the site — not on a direct/first landing.
+  // A sessionStorage flag set at click time (consumed on the next load) is
+  // used instead of document.referrer, which browsers can trim or withhold.
+  const HOME_CLICK_FLAG = "nav:home-clicked";
+  const homeLink = nav?.querySelector<HTMLAnchorElement>(".nav-home");
+  if (homeLink) {
+    homeLink.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem(HOME_CLICK_FLAG, "1");
+      } catch {
+        // Storage unavailable (e.g. private browsing): the icon simply
+        // won't mark itself current, which is the safe default.
+      }
+    });
+    const onHome = location.pathname === new URL(homeLink.href, location.href).pathname;
+    let clickedHome = false;
+    try {
+      clickedHome = sessionStorage.getItem(HOME_CLICK_FLAG) === "1";
+      sessionStorage.removeItem(HOME_CLICK_FLAG);
+    } catch {
+      // Storage unavailable: fall through with clickedHome false.
+    }
+    if (onHome && clickedHome) homeLink.setAttribute("aria-current", "page");
   }
 </script>
