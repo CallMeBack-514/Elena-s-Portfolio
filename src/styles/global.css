@@ -24,6 +24,9 @@
   --radius-media: 14px;
   --icon-audio-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10v3'/%3E%3Cpath d='M6 6v11'/%3E%3Cpath d='M10 3v18'/%3E%3Cpath d='M14 8v7'/%3E%3Cpath d='M18 5v13'/%3E%3Cpath d='M22 10v3'/%3E%3C/svg%3E");
   --icon-newspaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18h-5'/%3E%3Cpath d='M18 14h-8'/%3E%3Cpath d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2'/%3E%3Crect width='8' height='4' x='10' y='6' rx='1'/%3E%3C/svg%3E");
+  /* Radio: broadcast-wave icon (noun_Radio_2367940, Anagaja Design / The
+     Noun Project), credit line stripped — mask only needs the shape. */
+  --icon-radio-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 60'%3E%3Cpath d='M35.61,14.29,34.4,12.7l-3.19,2.42,1.21,1.59a13,13,0,0,1,0,15.7L31.19,34l3.19,2.43,1.21-1.6a17,17,0,0,0,0-20.54Z'/%3E%3Cpath d='M38.13,6.62l-2.9,2.75,1.37,1.45a20,20,0,0,1,1.54,25.61L37,38l3.22,2.38,1.19-1.61A24,24,0,0,0,39.51,8.08Z'/%3E%3Cpath d='M13,24.55a12.88,12.88,0,0,1,2.63-7.84l1.21-1.59L13.6,12.7l-1.21,1.59a17,17,0,0,0,0,20.54l1.21,1.6L16.81,34,15.6,32.41A12.81,12.81,0,0,1,13,24.55Z'/%3E%3Cpath d='M6,24.55A20,20,0,0,1,11.4,10.82l1.37-1.45L9.87,6.62,8.49,8.08A24,24,0,0,0,6.64,38.81l1.19,1.61L11.05,38,9.86,36.43A19.84,19.84,0,0,1,6,24.55Z'/%3E%3Cpath d='M24.05,18.55a6,6,0,0,0-2,11.65V40.55h4V30.2a6,6,0,0,0-2-11.65Zm0,8a2,2,0,1,1,2-2A2,2,0,0,1,24.05,26.55Z'/%3E%3C/svg%3E");
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --display: var(--font-display);
@@ -654,6 +657,25 @@ img {
   border-radius: 25%;
   background: var(--accent);
   vertical-align: 0.12em;
+}
+
+/* Radio: the same treatment, a broadcast-wave icon instead of the square,
+   at the identical scale as Balados' waveform. */
+#radio .seghead h2::before,
+.section-page--radio .seghead h1::before {
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.3em;
+  border-radius: 0;
+  -webkit-mask-image: var(--icon-radio-waves);
+  mask-image: var(--icon-radio-waves);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  vertical-align: -0.08em;
 }
 
 /* Section heads */
