@@ -9,8 +9,16 @@ import PortraitBlock from "../../components/PortraitBlock.astro";
 import ShowBlock from "../../components/ShowBlock.astro";
 import StationBlock from "../../components/StationBlock.astro";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
-import { inLang, preview, publishedShows, publishedStations, textBlock } from "../../lib/content";
-import { articleCard } from "../../lib/cards";
+import {
+  inLang,
+  preview,
+  publishedClips,
+  publishedShows,
+  publishedStations,
+  textBlock,
+} from "../../lib/content";
+import { articleCard, clipCard } from "../../lib/cards";
+import { previewOf } from "../../lib/entries";
 import { sectionName, t } from "../../i18n/ui";
 
 export function getStaticPaths() {
@@ -18,12 +26,14 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [these, contact, shows, stations] = await Promise.all([
+const [these, contact, shows, stations, clips] = await Promise.all([
   textBlock("these"),
   textBlock("contact"),
   publishedShows(),
   publishedStations(),
+  publishedClips(),
 ]);
+const clipCards = previewOf(clips).map((clip) => clipCard(clip, lang));
 
 const blocks = await Promise.all(
   SECTIONS.map(async (section) => ({
@@ -77,6 +87,20 @@ const blocks = await Promise.all(
             {stations.map((station) => (
               <StationBlock station={station} lang={lang} level={3} />
             ))}
+          </>
+        ) : section === "tele" ? (
+          <>
+            {clipCards.length > 0 ? (
+              <ul class="cards">
+                {clipCards.map((card) => (
+                  <li>
+                    <EntryCard card={card} lang={lang} level={3} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
           </>
         ) : (
           <>

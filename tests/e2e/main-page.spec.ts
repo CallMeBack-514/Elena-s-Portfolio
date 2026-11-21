@@ -117,11 +117,11 @@ test("the Thèse block shows the question and links to its page, without the fie
 
 test("a Section without content says 'coming soon' in the page's Language", async ({ page }) => {
   await page.goto("/it/");
-  const tele = page.locator("#tele");
-  await expect(tele.getByRole("heading", { level: 2 })).toHaveText("TV");
-  await expect(tele.getByText("In arrivo.")).toBeVisible();
-  await expect(tele.getByRole("list")).toHaveCount(0);
-  await expect(tele.getByRole("link", { name: /Vedi tutto/ })).toHaveAttribute("href", "/it/tele/");
+  const art = page.locator("#art");
+  await expect(art.getByRole("heading", { level: 2 })).toHaveText("Arte");
+  await expect(art.getByText("In arrivo.")).toBeVisible();
+  await expect(art.getByRole("list")).toHaveCount(0);
+  await expect(art.getByRole("link", { name: /Vedi tutto/ })).toHaveAttribute("href", "/it/art/");
 });
 
 test("contact shows the email as text and the profile links, and no form", async ({ page }) => {

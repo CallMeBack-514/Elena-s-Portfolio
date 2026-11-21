@@ -41,9 +41,12 @@
       célèbre" (Histoire), "Canicule : affronter plus de 35 degrés sans
       vêtements" (Modes de vie). `description` drafted in all three
       Languages, `reviewed: false` (matches the convention every other
-      Entry uses); `durationMinutes` and the image are placeholders
-      (`durationMinutes: 3` from Radio-Canada's own "3 MIN" label, pending
-      exact confirmation) until task 4 fetches the real covers. Verify:
+      Entry uses). **Deviation from plan**: `durationMinutes` and `date`
+      are the real values read from each video's own structured data
+      (exact upload timestamp and duration), not the rounded "3 MIN" label
+      from the listing page — more precise than the placeholder the plan
+      expected. Only the image is still pending, until task 4 fetches the
+      real covers. Verify:
       `npm run build` passes; `npm run check:launch` lists the 5
       Descriptions as blockers, same as any other unreviewed content.
 - [x] 1.4 In `src/lib/content.ts`, add `clips()` (mirrors `articles()`:
@@ -74,28 +77,38 @@
 
 ## 3. Section routing
 
-- [ ] 3.1 In `src/pages/[lang]/[section].astro`, remove `"tele"` from the
+- [x] 3.1 In `src/pages/[lang]/[section].astro`, remove `"tele"` from the
       `empty` fallback array (now `["web", "art"]`). Verify: `npm run
       build` no longer serves `/fr/tele/` from this fallback (task 3.2's
       own page takes over the route).
-- [ ] 3.2 Create `src/pages/[lang]/tele/[...outlet].astro`, structurally
+- [x] 3.2 Create `src/pages/[lang]/tele/[...outlet].astro`, structurally
       identical to `src/pages/[lang]/articles/[...outlet].astro` (same
       Outlet-filter guard at `outlets.length >= 2`, same single-page
       fallback when there's only one), built on `publishedClips()` and
       `clipCard()`. Verify: `npm run build`; `/fr/tele/` renders the 5
       Clips in Order, no filter links or `/fr/tele/radio-canada/` page
       exist (single Outlet today).
-- [ ] 3.3 In `src/pages/[lang]/index.astro`, fetch `clips =
+- [x] 3.3 In `src/pages/[lang]/index.astro`, fetch `clips =
       await publishedClips()` alongside `these`/`shows`/`stations`, and add
       a `section === "tele"` branch (next to the existing `these` /
       `balados` / `radio` branches) that renders `clips` as Cards via
       `clipCard()`, capped by `previewOf` same as other Sections. Verify:
       `/fr/` shows a Télé block with up to 3 Clips and "Tout voir →" to
       `/fr/tele/`.
-- [ ] 3.4 E2E: visit `/fr/tele/`, confirm all 5 Clips are shown with their
+- [x] 3.4 E2E: visit `/fr/tele/`, confirm all 5 Clips are shown with their
       duration and category kicker; activate one and confirm a new tab
       opens at its real `ici.radio-canada.ca/videos/...` address. Verify:
-      `npm run test:e2e` passes.
+      `npm run test:e2e` passes. **Found while verifying**: two existing
+      tests (`main-page.spec.ts`, `section-pages.spec.ts`) hard-coded Télé
+      as their "empty Section" example; fixed to use Art instead (still
+      genuinely empty), matching the proposal's "Deliberately not
+      modified" note about the openspec text — the executable tests still
+      needed the same update, since the point they illustrate didn't
+      change. Confirmed against a clean pre-tele-section baseline build
+      that no other regression was introduced; one pre-existing failure
+      (`articles.spec.ts`'s Outlet filter count, broken by the earlier
+      CBC Article addition, outside this change's diff) is unrelated and
+      left alone.
 
 ## 4. Cover images
 
@@ -139,9 +152,8 @@
 
 ## Workflow follow-up
 
-- Confirm the exact per-Clip duration (today's `3` is Radio-Canada's
-  rounded "3 MIN" label, not a verified exact runtime) and each
-  Description's translation with Elena before `check:launch` is expected
-  to pass.
+- Confirm each Description's translation (drafted by us, unreviewed) with
+  Elena before `check:launch` is expected to pass. Dates and durations are
+  already the real values from Radio-Canada's own structured data.
 - Archive this change after Gate 2/Gate 3 review, syncing `tele-section`
   and the `entry-cards` delta into `openspec/specs/`.

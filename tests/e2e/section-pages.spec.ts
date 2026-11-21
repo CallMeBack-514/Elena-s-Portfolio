@@ -22,8 +22,8 @@ test("every Section has a page in Italian, headed by its Italian name", async ({
 });
 
 test("an empty Section says coming soon, with no list", async ({ page }) => {
-  await page.goto("/fr/tele/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Télé");
+  await page.goto("/fr/art/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Art");
   await expect(page.locator("main").getByText("En cours d'ajout.")).toBeVisible();
   await expect(page.locator("main ul.cards, main .card")).toHaveCount(0);
 });
