@@ -27,6 +27,8 @@ export interface CardView {
   placeholder: string;
   /** Shown after the date in the meta line, for an Entry kind that records one. */
   duration?: { minutes: number; text: string };
+  /** Shows a play-button overlay on the cover, signalling video content. */
+  video?: boolean;
 }
 
 const ARTICLES_SECTION: Section = "articles";
@@ -64,6 +66,7 @@ export function clipCard(clip: Clip, lang: Language): CardView {
     image: clip.image,
     placeholder: sectionName(lang, TELE_SECTION),
     duration: { minutes: clip.durationMinutes, text: `${clip.durationMinutes} min` },
+    video: true,
   };
 }
 
