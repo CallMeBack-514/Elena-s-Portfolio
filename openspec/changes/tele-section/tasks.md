@@ -54,17 +54,23 @@
 
 ## 2. Card support
 
-- [ ] 2.1 In `src/lib/cards.ts`, add `clipCard(clip, lang)` mirroring
+- [x] 2.1 In `src/lib/cards.ts`, add `clipCard(clip, lang)` mirroring
       `articleCard()`, plus a `duration: { minutes, text }` field on
-      `CardView` (optional, populated here, absent for Articles). Unit
-      tests cover the kicker falling back to the Section name only when a
-      Clip has none, and the duration text format. Verify: `npm run
-      test:unit` passes.
-- [ ] 2.2 In `src/components/EntryCard.astro`, show the duration after the
+      `CardView` (optional, populated here, absent for Articles).
+      **Deviation from plan**: `cards.ts` imports `inLang` from
+      `./content`, which imports `astro:content` — confirmed this makes
+      the module unimportable under plain Vitest (`articleCard` itself
+      has never had a unit test for the same reason). Kicker-fallback and
+      duration-text correctness are verified in task 3.4's E2E test
+      against the real built page instead. Verify: `npm run typecheck`
+      passes; `npm run test:e2e` (task 3.4) confirms the rendered output.
+- [x] 2.2 In `src/components/EntryCard.astro`, show the duration after the
       date in the meta line when `card.duration` is set (`entry-cards`
-      spec: "Card content"). Verify: unit test (or a component snapshot)
-      confirms an Article's Card meta is unchanged and a Clip's Card meta
-      reads "{outlet} · {date} · {duration} min".
+      spec: "Card content"). Same Vitest constraint as 2.1 — verified in
+      task 3.4's E2E instead of a component snapshot. Verify: `npm run
+      typecheck` passes; task 3.4 confirms an Article's Card meta is
+      unchanged and a Clip's Card meta reads "{outlet} · {date} ·
+      {duration} min".
 
 ## 3. Section routing
 

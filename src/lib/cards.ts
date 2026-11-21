@@ -3,7 +3,7 @@
 // 2b-2 adds a builder per Entry type (Clip, Show…) without touching it.
 import type { ImageMetadata } from "astro";
 import type { Language, Section } from "./languages";
-import type { Article } from "./content";
+import type { Article, Clip } from "./content";
 import { inLang } from "./content";
 import { formatDate } from "./format";
 import { sectionName, t } from "../i18n/ui";
@@ -25,16 +25,19 @@ export interface CardView {
   image?: ImageMetadata;
   /** Shown in the 3:2 placeholder when there is no image. */
   placeholder: string;
+  /** Shown after the date in the meta line, for an Entry kind that records one. */
+  duration?: { minutes: number; text: string };
 }
 
-const SECTION: Section = "articles";
+const ARTICLES_SECTION: Section = "articles";
+const TELE_SECTION: Section = "tele";
 
 export function articleCard(article: Article, lang: Language): CardView {
   return {
     href: article.url,
     externalOutlet: article.outlet,
     newTab: true,
-    kicker: article.kicker ? inLang(article.kicker, lang) : sectionName(lang, SECTION),
+    kicker: article.kicker ? inLang(article.kicker, lang) : sectionName(lang, ARTICLES_SECTION),
     title: article.workTitle,
     titleLang: article.originalLanguage,
     description: inLang(article.description, lang),
@@ -42,7 +45,25 @@ export function articleCard(article: Article, lang: Language): CardView {
     date: { iso: article.date, text: formatDate(article.date, lang) },
     badge: article.originalLanguage === lang ? undefined : article.originalLanguage.toUpperCase(),
     image: article.image,
-    placeholder: sectionName(lang, SECTION),
+    placeholder: sectionName(lang, ARTICLES_SECTION),
+  };
+}
+
+export function clipCard(clip: Clip, lang: Language): CardView {
+  return {
+    href: clip.url,
+    externalOutlet: clip.outlet,
+    newTab: true,
+    kicker: clip.kicker ? inLang(clip.kicker, lang) : sectionName(lang, TELE_SECTION),
+    title: clip.workTitle,
+    titleLang: clip.originalLanguage,
+    description: inLang(clip.description, lang),
+    outlet: clip.outlet,
+    date: { iso: clip.date, text: formatDate(clip.date, lang) },
+    badge: clip.originalLanguage === lang ? undefined : clip.originalLanguage.toUpperCase(),
+    image: clip.image,
+    placeholder: sectionName(lang, TELE_SECTION),
+    duration: { minutes: clip.durationMinutes, text: `${clip.durationMinutes} min` },
   };
 }
 

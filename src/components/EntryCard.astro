@@ -71,6 +71,12 @@ const Heading = `h${level}` as const;
     <span>{card.outlet}</span>
     <span aria-hidden="true">·</span>
     <time datetime={card.date.iso}>{card.date.text}</time>
+    {card.duration && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>{card.duration.text}</span>
+      </>
+    )}
     {card.badge && <span class="badge">{card.badge}</span>}
   </p>
 </article>
