@@ -681,7 +681,7 @@ img {
 
 /* Section heads */
 section {
-  padding-block: 12px 64px;
+  padding-block: 12px 15px;
   scroll-margin-top: 56px;
 }
 
