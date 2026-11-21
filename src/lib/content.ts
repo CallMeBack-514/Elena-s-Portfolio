@@ -88,3 +88,19 @@ async function stations() {
 export async function publishedStations(): Promise<Station[]> {
   return publishedInOrder(await stations());
 }
+
+export type Clip = Awaited<ReturnType<typeof clips>>[number];
+
+async function clips() {
+  const all = (await getCollection("tele")).map((entry) => ({ ...entry.data, id: entry.id }));
+  // Checked across the whole Section, Drafts included, so a clash fails the
+  // build even before it would be visible.
+  assertUniqueOrder(all);
+  assertDistinctOutletSlugs(all.map((c) => c.outlet));
+  return all;
+}
+
+/** Every Published Clip, in Elena's Order (spec: tele-section). */
+export async function publishedClips(): Promise<Clip[]> {
+  return publishedInOrder(await clips());
+}

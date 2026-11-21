@@ -1,0 +1,152 @@
+[
+  {
+    "id": "inclusivite-plein-air-barrieres",
+    "status": "published",
+    "order": 1,
+    "workTitle": "L'inclusivité en plein air : comment faire tomber les barrières",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10747421/inclusivite-en-plein-air-comment-faire-tomber-barrieres",
+    "date": "2026-08-28",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": { "value": "Activités sportives", "reviewed": false },
+      "en": { "value": "Sports", "reviewed": false },
+      "it": { "value": "Sport", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Un reportage sur les obstacles à l'inclusivité dans les activités de plein air et les initiatives pour les surmonter.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A report on the barriers to inclusivity in outdoor activities, and the initiatives working to remove them.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un reportage sugli ostacoli all'inclusività nelle attività all'aperto e sulle iniziative per superarli.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "trottinettes-electriques-pediatres",
+    "status": "published",
+    "order": 2,
+    "workTitle": "Trottinettes électriques : les pédiatres tirent la sonnette d'alarme",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10735816/trotinettes-electriques-pediatres-tirent-sonnette-alarme",
+    "date": "2026-08-13",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": { "value": "Accidents de la route", "reviewed": false },
+      "en": { "value": "Road accidents", "reviewed": false },
+      "it": { "value": "Incidenti stradali", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Les pédiatres s'inquiètent de la hausse des blessures chez les jeunes liées aux trottinettes électriques.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Pediatricians raise concerns over a rise in injuries among young people linked to electric scooters.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "I pediatri esprimono preoccupazione per l'aumento degli infortuni tra i giovani legati ai monopattini elettrici.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "toronto-ruelle-foon-hay-lum",
+    "status": "published",
+    "order": 3,
+    "workTitle": "Toronto nomme une ruelle en hommage à Foon Hay Lum",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10724147/toronto-nomme-une-ruelle-en-hommage-a-foon-hay-lum",
+    "date": "2026-07-28",
+    "durationMinutes": 3,
+    "kicker": {
+      "fr": { "value": "Société", "reviewed": false },
+      "en": { "value": "Society", "reviewed": false },
+      "it": { "value": "Società", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "La ville de Toronto honore la mémoire de Foon Hay Lum en nommant une ruelle en son hommage.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The City of Toronto honours the memory of Foon Hay Lum by naming a laneway after her.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La città di Toronto onora la memoria di Foon Hay Lum intitolandole un vicolo.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "ernest-hemingway-journaliste-toronto",
+    "status": "published",
+    "order": 4,
+    "workTitle": "Ernest Hemingway : de journaliste à Toronto à écrivain célèbre",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10718982/ernest-hemingway-journaliste-a-toronto-a-ecrivain-celebre",
+    "date": "2026-07-22",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": { "value": "Histoire", "reviewed": false },
+      "en": { "value": "History", "reviewed": false },
+      "it": { "value": "Storia", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Retour sur les débuts torontois d'Ernest Hemingway comme journaliste, avant qu'il ne devienne un écrivain célèbre.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A look back at Ernest Hemingway's early days as a journalist in Toronto, before he became a celebrated writer.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Uno sguardo agli inizi di Ernest Hemingway come giornalista a Toronto, prima di diventare uno scrittore celebre.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "canicule-affronter-35-degres",
+    "status": "published",
+    "order": 5,
+    "workTitle": "Canicule : affronter plus de 35 degrés sans vêtements",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10715284/canicule-affronter-plus-35-degres-sans-vetements",
+    "date": "2026-07-16",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": { "value": "Modes de vie", "reviewed": false },
+      "en": { "value": "Lifestyle", "reviewed": false },
+      "it": { "value": "Stili di vita", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Comment certains affrontent les vagues de chaleur de plus de 35 degrés en pratiquant le naturisme.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "How some people cope with heat waves above 35 degrees by going without clothes.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Come alcune persone affrontano le ondate di calore oltre i 35 gradi senza vestiti.",
+        "reviewed": false
+      }
+    }
+  }
+]

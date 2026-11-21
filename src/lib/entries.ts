@@ -38,6 +38,35 @@ export function articleSchema<I extends z.ZodType>(image: I) {
   });
 }
 
+/**
+ * A Clip (GLOSSARY: Clip): one of Elena's Télé videos. Structurally
+ * identical to an Article plus a required duration, but its own named
+ * schema (not a reuse of articleSchema) since the two Entry kinds are
+ * expected to diverge (spec: tele-section, design.md). `image` is passed in
+ * so the content config can use Astro's `image()` helper while tests use a
+ * plain string.
+ */
+export function clipSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    workTitle: text,
+    originalLanguage: z.enum(LANGUAGES),
+    outlet: text,
+    // https only: rejects http:, javascript: and relative addresses.
+    url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }),
+    date: z.iso.date(),
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+    image: image.optional(),
+    // Radio-Canada's own category (e.g. "Société"), recorded per Clip so
+    // the Card shows it instead of the Section name.
+    kicker: entryLocalized.optional(),
+    durationMinutes: z.number().int().positive(),
+  });
+}
+
 // 22 base62 characters: the shape of a real Spotify id, e.g. in
 // https://open.spotify.com/show/7Dx5Ohw7KHnhgQGWOVKqP7. Validating the shape
 // and building the embed address from it ourselves (spec: balados-section)

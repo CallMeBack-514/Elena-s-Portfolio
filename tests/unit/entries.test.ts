@@ -4,6 +4,7 @@ import {
   articleSchema,
   assertDistinctOutletSlugs,
   assertUniqueOrder,
+  clipSchema,
   outletSlug,
   previewOf,
   publishedInOrder,
@@ -67,6 +68,56 @@ describe("articleSchema", () => {
 
   it("rejects an unknown status", () => {
     expect(issuePaths({ ...article, status: "hidden" })).toContain("status");
+  });
+});
+
+const clip = {
+  id: "inclusivite-plein-air",
+  status: "published",
+  order: 1,
+  workTitle: "L'inclusivité en plein air : comment faire tomber les barrières",
+  originalLanguage: "fr",
+  outlet: "Radio-Canada",
+  url: "https://ici.radio-canada.ca/videos/1-10747421/inclusivite-en-plein-air-comment-faire-tomber-barrieres",
+  date: "2026-01-15",
+  description: { fr: tr("Un reportage."), en: tr("A report."), it: tr("Un reportage.") },
+  durationMinutes: 3,
+};
+
+describe("clipSchema", () => {
+  const schema = clipSchema(z.string());
+
+  function clipIssuePaths(input: unknown): string[] {
+    const result = schema.safeParse(input);
+    if (result.success) return [];
+    return result.error.issues.map((issue) => issue.path.join("."));
+  }
+
+  it("accepts a complete Clip, with or without an image or a kicker", () => {
+    expect(schema.safeParse(clip).success).toBe(true);
+    expect(schema.safeParse({ ...clip, image: "./clip.jpg" }).success).toBe(true);
+    expect(
+      schema.safeParse({
+        ...clip,
+        kicker: { fr: tr("Société"), en: tr("Society"), it: tr("Società") },
+      }).success,
+    ).toBe(true);
+  });
+
+  it.each(["http://ici.radio-canada.ca/x", "javascript:alert(1)", "/relative"])(
+    "rejects the address %s",
+    (url) => {
+      expect(clipIssuePaths({ ...clip, url })).toContain("url");
+    },
+  );
+
+  it.each([0, -1, 1.5])("rejects a duration of %s minutes", (durationMinutes) => {
+    expect(clipIssuePaths({ ...clip, durationMinutes })).toContain("durationMinutes");
+  });
+
+  it("requires a duration", () => {
+    const { durationMinutes: _durationMinutes, ...withoutDuration } = clip;
+    expect(clipIssuePaths(withoutDuration)).toContain("durationMinutes");
   });
 });
 
