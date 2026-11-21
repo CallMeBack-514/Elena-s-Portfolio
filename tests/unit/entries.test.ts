@@ -8,6 +8,7 @@ import {
   previewOf,
   publishedInOrder,
   showSchema,
+  stationSchema,
 } from "../../src/lib/entries";
 
 // The real collection uses Astro's image() helper; a string stands in here.
@@ -169,6 +170,109 @@ describe("showSchema", () => {
       { ...episode, title: "Ep.9", spotifyEpisodeId: "6rQ6Jvk8HT2AHhOJ29EhP7" },
     ];
     expect(schema.safeParse({ ...show, episodes }).success).toBe(true);
+  });
+});
+
+const linkAppearance = {
+  title: "Meta et ban de comptes LGBTQ : Elena Meyer",
+  date: "2026-11-05",
+  url: "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2517056/meta-et-ban-comptes-lgbtq-elena-meyer",
+};
+
+const embedAppearance = {
+  title: "On air with CIBL",
+  date: "2026-10-01",
+  spotifyEpisodeId: "35ruSaqU18xLtJopMmjQh1",
+};
+
+const station = {
+  id: "radio-canada",
+  status: "published",
+  order: 1,
+  title: "Radio-Canada",
+  description: { fr: tr("Une apparition radio."), en: tr("A radio appearance."), it: tr("Un'apparizione radio.") },
+  languages: { fr: tr("Français"), en: tr("French"), it: tr("Francese") },
+  appearances: [linkAppearance],
+};
+
+describe("stationSchema", () => {
+  const schema = stationSchema(z.string());
+
+  function stationIssuePaths(input: unknown): string[] {
+    const result = schema.safeParse(input);
+    if (result.success) return [];
+    return result.error.issues.map((issue) => issue.path.join("."));
+  }
+
+  it("accepts a complete Station with a link-only Appearance, with or without an image", () => {
+    expect(schema.safeParse(station).success).toBe(true);
+    expect(schema.safeParse({ ...station, image: "./radio-canada.jpg" }).success).toBe(true);
+  });
+
+  it("accepts an embed-only Appearance", () => {
+    expect(schema.safeParse({ ...station, appearances: [embedAppearance] }).success).toBe(true);
+  });
+
+  it("accepts a Station with zero Appearances", () => {
+    expect(schema.safeParse({ ...station, appearances: [] }).success).toBe(true);
+  });
+
+  it("rejects an Appearance with neither a spotifyEpisodeId nor a url", () => {
+    const { url, ...rest } = linkAppearance;
+    void url;
+    expect(stationIssuePaths({ ...station, appearances: [rest] })).toContain(
+      "appearances.0.spotifyEpisodeId",
+    );
+  });
+
+  it("rejects an Appearance with both a spotifyEpisodeId and a url", () => {
+    const both = { ...linkAppearance, spotifyEpisodeId: embedAppearance.spotifyEpisodeId };
+    expect(stationIssuePaths({ ...station, appearances: [both] })).toContain(
+      "appearances.0.spotifyEpisodeId",
+    );
+  });
+
+  it.each(["http://example.com/x", "javascript:alert(1)", "/relative"])(
+    "rejects an Appearance whose url is %s",
+    (url) => {
+      expect(stationIssuePaths({ ...station, appearances: [{ ...linkAppearance, url }] })).toContain(
+        "appearances.0.url",
+      );
+    },
+  );
+
+  it("rejects an Appearance with a malformed Spotify id", () => {
+    const appearances = [{ ...embedAppearance, spotifyEpisodeId: "tooShort" }];
+    expect(stationIssuePaths({ ...station, appearances })).toContain(
+      "appearances.0.spotifyEpisodeId",
+    );
+  });
+
+  it("rejects an Appearance with a non-ISO date", () => {
+    const appearances = [{ ...linkAppearance, date: "5 novembre 2026" }];
+    expect(stationIssuePaths({ ...station, appearances })).toContain("appearances.0.date");
+  });
+
+  it("treats an absent Description as every Language missing", () => {
+    const { description, ...rest } = station;
+    void description;
+    const paths = stationIssuePaths(rest);
+    expect(paths).toContain("description.fr");
+    expect(paths).toContain("description.en");
+    expect(paths).toContain("description.it");
+  });
+
+  it("rejects an Order that is not a positive integer", () => {
+    expect(stationIssuePaths({ ...station, order: 0 })).toContain("order");
+  });
+
+  it("rejects an unknown status", () => {
+    expect(stationIssuePaths({ ...station, status: "hidden" })).toContain("status");
+  });
+
+  it("accepts several Appearances, newest first", () => {
+    const appearances = [embedAppearance, linkAppearance];
+    expect(schema.safeParse({ ...station, appearances }).success).toBe(true);
   });
 });
 

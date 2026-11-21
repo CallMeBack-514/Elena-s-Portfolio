@@ -68,3 +68,23 @@ async function shows() {
 export async function publishedShows(): Promise<Show[]> {
   return publishedInOrder(await shows());
 }
+
+export type Station = Awaited<ReturnType<typeof stations>>[number];
+
+async function stations() {
+  const all = (await getCollection("radio")).map((entry) => ({ ...entry.data, id: entry.id }));
+  // Checked across the whole Section, Drafts included, so a clash fails the
+  // build even before it would be visible.
+  assertUniqueOrder(all);
+  return all;
+}
+
+/**
+ * Every Published Station, in Elena's Order (spec: radio-section). Unlike
+ * `preview()`, this is not capped at three: Radio shows every Station in
+ * both the Section page and the Main page's block, including one with no
+ * Appearances yet.
+ */
+export async function publishedStations(): Promise<Station[]> {
+  return publishedInOrder(await stations());
+}

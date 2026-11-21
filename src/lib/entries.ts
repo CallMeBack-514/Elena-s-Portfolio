@@ -84,6 +84,64 @@ export function showSchema<I extends z.ZodType>(image: I) {
   });
 }
 
+/**
+ * An Appearance (GLOSSARY: Appearance): one segment where Elena appears on
+ * a Station. Not an Entry of its own — it only ever appears nested inside
+ * its Station, newest first. Holds exactly one of a Spotify embed (played
+ * through Spotify's own player, like an Episode) or an external link
+ * (opened in a new tab) — never both, never neither, since Radio-Canada
+ * exposes no embed of any kind (checked: no iframe/oEmbed, and its show is
+ * not on Spotify) while CIBL/CKUT will embed like Balados does.
+ */
+const appearanceSchema = z
+  .object({
+    title: text,
+    date: z.iso.date(),
+    spotifyEpisodeId: spotifyId.optional(),
+    // https only: rejects http:, javascript: and relative addresses.
+    url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }).optional(),
+  })
+  .superRefine((value, ctx) => {
+    const hasEmbed = value.spotifyEpisodeId !== undefined;
+    const hasLink = value.url !== undefined;
+    if (hasEmbed === hasLink) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["spotifyEpisodeId"],
+        message: hasEmbed
+          ? "an Appearance cannot have both a spotifyEpisodeId and a url"
+          : "an Appearance needs either a spotifyEpisodeId or a url",
+      });
+    }
+  });
+export type Appearance = z.infer<typeof appearanceSchema>;
+
+/**
+ * A Station (GLOSSARY: Station): a radio broadcaster Elena appears on,
+ * holding its Appearances. Unlike a Show, a Station MAY have zero
+ * Appearances — it can be Published before it has any, so the Section
+ * does not wait on every Station having real content. `image` is passed in
+ * so the content config can use Astro's `image()` helper while tests use a
+ * plain string.
+ */
+export function stationSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    title: text,
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+    image: image.optional(),
+    // The language(s) a Visitor actually hears, shown as a subtitle under
+    // the Station's title — distinct from the site's own fr/en/it Languages.
+    languages: entryLocalized,
+    // Newest first. Unlike a Show's Episodes, zero is valid: a Station can
+    // exist before it has its first real Appearance (spec: radio-section).
+    appearances: z.array(appearanceSchema),
+  });
+}
+
 interface Ordered {
   id: string;
   order: number;

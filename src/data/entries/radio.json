@@ -1,0 +1,113 @@
+[
+  {
+    "id": "radio-canada",
+    "status": "published",
+    "order": 1,
+    "title": "Radio-Canada",
+    "description": {
+      "fr": {
+        "value": "Les apparitions d'Elena à la radio de Radio-Canada.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Elena's radio appearances on Radio-Canada.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Le apparizioni radiofoniche di Elena su Radio-Canada.",
+        "reviewed": false
+      }
+    },
+    "languages": {
+      "fr": {
+        "value": "Français",
+        "reviewed": false
+      },
+      "en": {
+        "value": "French",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francese",
+        "reviewed": false
+      }
+    },
+    "appearances": [
+      {
+        "title": "Meta et ban de comptes LGBTQ : Elena Meyer",
+        "date": "2026-11-05",
+        "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2517056/meta-et-ban-comptes-lgbtq-elena-meyer"
+      }
+    ]
+  },
+  {
+    "id": "cibl",
+    "status": "published",
+    "order": 2,
+    "title": "CIBL",
+    "description": {
+      "fr": {
+        "value": "Les apparitions d'Elena à CIBL 101,5 FM.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Elena's appearances on CIBL 101.5 FM.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Le apparizioni di Elena su CIBL 101,5 FM.",
+        "reviewed": false
+      }
+    },
+    "languages": {
+      "fr": {
+        "value": "Français",
+        "reviewed": false
+      },
+      "en": {
+        "value": "French",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francese",
+        "reviewed": false
+      }
+    },
+    "appearances": []
+  },
+  {
+    "id": "ckut",
+    "status": "published",
+    "order": 3,
+    "title": "CKUT",
+    "description": {
+      "fr": {
+        "value": "Les apparitions d'Elena à CKUT 90,3 FM.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Elena's appearances on CKUT 90.3 FM.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Le apparizioni di Elena su CKUT 90,3 FM.",
+        "reviewed": false
+      }
+    },
+    "languages": {
+      "fr": {
+        "value": "Anglais",
+        "reviewed": false
+      },
+      "en": {
+        "value": "English",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Inglese",
+        "reviewed": false
+      }
+    },
+    "appearances": []
+  }
+]

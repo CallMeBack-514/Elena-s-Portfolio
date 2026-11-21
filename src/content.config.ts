@@ -4,7 +4,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { textBlockSchema } from "./lib/text-blocks";
-import { articleSchema, showSchema } from "./lib/entries";
+import { articleSchema, showSchema, stationSchema } from "./lib/entries";
 
 // Tests point this at tests/fixtures/entries/<case>/ to build with known
 // Drafts (tests/invariants/drafts.test.ts). Never set in a real build.
@@ -25,4 +25,9 @@ const balados = defineCollection({
   schema: ({ image }) => showSchema(image()),
 });
 
-export const collections = { textBlocks, articles, balados };
+const radio = defineCollection({
+  loader: file(`${ENTRIES_DIR}/radio.json`),
+  schema: ({ image }) => stationSchema(image()),
+});
+
+export const collections = { textBlocks, articles, balados, radio };
