@@ -52,8 +52,9 @@ to cut. Shipping a good site for Elena is still the result that matters.
   falling back to French.
 - The **Main page** shows Elena's Text blocks and a Preview of every Section.
 - Each **Section** also has its own full page, listing its Entries as
-  Cards. Every Entry except an Article has its own Detail page. An
-  Article's Card links to the Outlet, which keeps its text.
+  Cards. Every Entry has its own Detail page, except an Article or a Clip
+  (Télé), whose Card links straight to the Outlet instead, which keeps
+  its content.
 - Entry images, including the share image an Outlet publishes for an
   Article, are stored by us and never loaded from another site
   (ADR-0010).
@@ -61,8 +62,9 @@ to cut. Shipping a good site for Elena is still the result that matters.
   - **Articles**: Articles, filterable by Outlet.
   - **Radio**: radio work; its Entry kind is defined when the content
     arrives.
-  - **Télé**: Clips. Video plays behind our own cover that loads the
-    platform's player only on click.
+  - **Télé**: Clips. Radio-Canada, Elena's only video Outlet, has no
+    embeddable player (confirmed by inspection); a Clip's Card links
+    directly to the video, same as an Article links to its Outlet.
   - **Balados**: Shows, each listing its Episodes, played in Spotify's
     embedded player (ADR-0009).
   - **Web**: web work; its Entry kind is defined when the content arrives.

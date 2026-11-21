@@ -126,18 +126,18 @@
 
 ## 5. Constitution fix
 
-- [ ] 5.1 In `specs/mission.md`'s Build order section, change "Every Entry
+- [x] 5.1 In `specs/mission.md`'s Build order section, change "Every Entry
       except an Article has its own Detail page" to name Clips as a second
       exception, and rewrite the Télé bullet to drop "Video plays behind
       our own cover that loads the platform's player only on click" in
       favor of: Clips link directly to their video, same as Articles link
       to their Outlet.
-- [ ] 5.2 In `specs/tech-stack.md`'s Media section, rewrite the "Video
+- [x] 5.2 In `specs/tech-stack.md`'s Media section, rewrite the "Video
       (Télé Clips)" entry: remove the cover-image/click-to-load-player
       design and the Detail-page fallback; state plainly that Radio-Canada
       (Elena's only video Outlet) has no embeddable player, confirmed by
       inspection, so Clips link out like Articles.
-- [ ] 5.3 In `GLOSSARY.md`, reword the **Detail page** entry ("Every Entry
+- [x] 5.3 In `GLOSSARY.md`, reword the **Detail page** entry ("Every Entry
       has one except an Article, whose text stays with its Outlet") to
       "...except an Article or a Clip (Télé), whose content stays with its
       Outlet", and the **Card** entry's matching clause the same way.

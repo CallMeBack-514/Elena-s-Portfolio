@@ -36,11 +36,11 @@ The first Published Entries of a Section shown as Cards on the Main page, in Ele
 _Avoid_: featured, highlights, teaser
 
 **Card**:
-How an Entry is shown in a list: its image (or a placeholder), a kicker, the Work title, the Description, and the Outlet and date. It links to the Entry's Detail page, or, for an Article, to the Outlet.
+How an Entry is shown in a list: its image (or a placeholder), a kicker, the Work title, the Description, and the Outlet and date. It links to the Entry's Detail page, or, for an Article or a Clip (Télé), to the Outlet.
 _Avoid_: tile, teaser, thumbnail (for the whole Card)
 
 **Detail page**:
-The page of a single Entry. Every Entry has one except an Article, whose text stays with its Outlet.
+The page of a single Entry. Every Entry has one except an Article or a Clip (Télé), whose content stays with its Outlet.
 _Avoid_: post page, single, permalink
 
 **Text block**:
