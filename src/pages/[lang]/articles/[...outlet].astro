@@ -1,7 +1,8 @@
 ---
 // The Articles page and its Outlet filter pages (spec: articles-section).
-// `outlet` is undefined for /{lang}/articles/ and an Outlet's slug for
-// /{lang}/articles/{outlet}/, so both share one list and one filter. The
+// `outlet` is undefined for /{lang}/articles/, which defaults to the Le
+// Devoir filter (Elena's main Outlet) rather than showing every Article;
+// "all" is its own page for that. Every other Outlet has its slug. The
 // filter is plain links: it needs no JavaScript and every view has its URL.
 import SectionPage from "../../../layouts/SectionPage.astro";
 import EntryCard from "../../../components/EntryCard.astro";
@@ -11,47 +12,62 @@ import { outletSlug } from "../../../lib/entries";
 import { articleCard } from "../../../lib/cards";
 import { t } from "../../../i18n/ui";
 
+// Astro hoists getStaticPaths out of this file's scope, so these two
+// constants are repeated below rather than shared with it.
 export async function getStaticPaths() {
+  const DEFAULT_OUTLET = "Le Devoir";
+  const ALL_SLUG = "all";
   const articles = await publishedEntries("articles");
   const outlets = [...new Set(articles.map((a) => a.outlet))];
-  // One page per Outlet, and only when there is a choice to make.
-  const slugs = outlets.length >= 2 ? outlets.map(outletSlug) : [];
+  // One page per Outlet (Le Devoir lives at the bare address instead of its
+  // own slug), plus "all", and only when there is a choice to make.
+  const slugs =
+    outlets.length >= 2
+      ? [ALL_SLUG, ...outlets.filter((o) => o !== DEFAULT_OUTLET).map(outletSlug)]
+      : [];
   return LANGUAGES.flatMap((lang) => [
     { params: { lang, outlet: undefined } },
     ...slugs.map((outlet) => ({ params: { lang, outlet } })),
   ]);
 }
 
+const DEFAULT_OUTLET = "Le Devoir";
+const ALL_SLUG = "all";
+
 const lang = Astro.params.lang as Language;
 const current = Astro.params.outlet;
 const all = await publishedEntries("articles");
-const outlets = [...new Set(all.map((a) => a.outlet))].sort((a, b) => a.localeCompare(b, lang));
-const outletName = outlets.find((o) => outletSlug(o) === current);
-const shown = current ? all.filter((a) => a.outlet === outletName) : all;
+// Alphabetical, except CBC always sits last in the filter.
+const outlets = [...new Set(all.map((a) => a.outlet))].sort((a, b) => {
+  if (a === "CBC") return 1;
+  if (b === "CBC") return -1;
+  return a.localeCompare(b, lang);
+});
+const isAll = current === ALL_SLUG;
+const outletName = current === undefined ? DEFAULT_OUTLET : outlets.find((o) => outletSlug(o) === current);
+const shown = isAll ? all : all.filter((a) => a.outlet === outletName);
 const base = `/${lang}/articles/`;
+const outletHref = (outlet: string) => (outlet === DEFAULT_OUTLET ? base : `${base}${outletSlug(outlet)}/`);
 ---
 
 <SectionPage
   lang={lang}
   section="articles"
   path={current ? `articles/${current}/` : "articles/"}
-  title={outletName ? `${t(lang, "section.articles")} · ${outletName}` : undefined}
+  title={!isAll && outletName ? `${t(lang, "section.articles")} · ${outletName}` : undefined}
   sectionCurrent={current ? "location" : "page"}
 >
   {outlets.length >= 2 && (
     <nav class="filter" aria-label={t(lang, "filter.label")}>
       <ul>
         <li>
-          <a href={base} aria-current={current ? undefined : "page"}>
+          <a href={`${base}${ALL_SLUG}/`} aria-current={isAll ? "page" : undefined}>
             {t(lang, "filter.all")}
           </a>
         </li>
         {outlets.map((outlet) => (
           <li>
-            <a
-              href={`${base}${outletSlug(outlet)}/`}
-              aria-current={outlet === outletName ? "page" : undefined}
-            >
+            <a href={outletHref(outlet)} aria-current={!isAll && outlet === outletName ? "page" : undefined}>
               {outlet}
             </a>
           </li>

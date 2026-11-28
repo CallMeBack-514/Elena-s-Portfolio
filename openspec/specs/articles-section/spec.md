@@ -45,17 +45,33 @@ An Article SHALL have no detail page. Its Card links to the Outlet's page for th
 #### Scenario: No Article detail pages (invariant)
 
 - **WHEN** the built pages are listed
-- **THEN** there is no page under `/{lang}/articles/` other than the Section page itself and the Outlet filter pages
+- **THEN** there is no page under `/{lang}/articles/` other than the Section page itself, the "all" page and the Outlet filter pages
+
+### Requirement: The Articles page defaults to Le Devoir
+
+When Published Articles come from at least two Outlets, `/{lang}/articles/` (the bare address) SHALL show only Le Devoir's Published Articles, in Elena's Order — not every Article. Every Published Article, across every Outlet, is shown instead at `/{lang}/articles/all/`.
+
+#### Scenario: Landing on the Articles page
+
+- **GIVEN** Published Articles from Le Devoir, Radio-Canada and CBC
+- **WHEN** a Visitor opens `/fr/articles/`
+- **THEN** only Le Devoir's Articles are listed, in Order, and the "Le Devoir" filter link is marked current
+
+#### Scenario: Seeing every Article
+
+- **GIVEN** Published Articles from Le Devoir, Radio-Canada and CBC
+- **WHEN** a Visitor opens `/fr/articles/all/`
+- **THEN** every Published Article is listed, in Order, and the "Tous"/"All" filter link is marked current
 
 ### Requirement: Outlet filter pages
 
-When Published Articles come from at least two Outlets, each of those Outlets SHALL have a page at `/{lang}/articles/{outlet}/` that lists only that Outlet's Published Articles, in Elena's Order.
+When Published Articles come from at least two Outlets, each Outlet other than Le Devoir SHALL have a page at `/{lang}/articles/{outlet}/` that lists only that Outlet's Published Articles, in Elena's Order. Le Devoir has no separate `{outlet}` page: the bare address already serves it (see "The Articles page defaults to Le Devoir").
 
-#### Scenario: Le Devoir only
+#### Scenario: Radio-Canada only
 
 - **GIVEN** Published Articles from Le Devoir and Radio-Canada
-- **WHEN** a Visitor opens `/fr/articles/le-devoir/`
-- **THEN** only Le Devoir Articles are listed, in Order, and the page title names Le Devoir
+- **WHEN** a Visitor opens `/fr/articles/radio-canada/`
+- **THEN** only Radio-Canada Articles are listed, in Order, and the page title names Radio-Canada
 
 ### Requirement: Outlet path segment
 
@@ -63,9 +79,9 @@ An Outlet's `{outlet}` path segment SHALL be its name in lower case with accents
 
 #### Scenario: Names with spaces and punctuation
 
-- **GIVEN** Outlets recorded as "Le Devoir" and "L’Actualité"
+- **GIVEN** Outlets recorded as "Radio-Canada" and "L’Actualité" (neither is Le Devoir, which has no `{outlet}` page of its own)
 - **WHEN** the site is built
-- **THEN** their filter pages are `/{lang}/articles/le-devoir/` and `/{lang}/articles/l-actualite/`
+- **THEN** their filter pages are `/{lang}/articles/radio-canada/` and `/{lang}/articles/l-actualite/`
 
 #### Scenario: Two Outlets that would share a path
 
@@ -79,9 +95,9 @@ When Published Articles come from at least two Outlets, the Articles page and ev
 
 #### Scenario: Filtering by link
 
-- **GIVEN** a Visitor on `/en/articles/` with JavaScript disabled
+- **GIVEN** a Visitor on `/en/articles/` (Le Devoir, the default) with JavaScript disabled
 - **WHEN** they follow the "Radio-Canada" filter link
-- **THEN** they land on `/en/articles/radio-canada/`, where that link is marked current and the "All" link leads back to `/en/articles/`
+- **THEN** they land on `/en/articles/radio-canada/`, where that link is marked current and the "Le Devoir" link leads back to `/en/articles/`
 
 #### Scenario: Single Outlet
 
