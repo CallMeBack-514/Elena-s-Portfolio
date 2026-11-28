@@ -346,7 +346,8 @@
         "value": "Ritratto di Vladimir Kornéev, cantante di origine georgiana e rifugiato, che si fa strada sui palchi del Québec.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/vladimir-korneev-refugie-trouve-musique-maison.jpg"
   },
   {
     "id": "noel-ceux-ne-fetent-pas",
@@ -370,7 +371,8 @@
         "value": "Anas Hassouna e Oussama Fares presentano «Noël des autres», uno spettacolo controcorrente rispetto allo spirito delle feste.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/noel-ceux-ne-fetent-pas.webp"
   },
   {
     "id": "j-ai-dit-oui-coulisses-pouvoir-eric-dupond-moretti",
@@ -469,7 +471,8 @@
         "value": "Le repressioni della polizia del passato lasciano ancora una cicatrice tra la comunità LGBTQ+ di Montréal e la polizia cittadina.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/serie-fiers-etre-entre-communaute-lgbtq-spvm-fosse-demeure.jpg"
   },
   {
     "id": "replonger-histoire-titanic-place-bonaventure",
@@ -493,7 +496,8 @@
         "value": "La mostra «Titanic. Un voyage immersif», alla Place Bonaventure, si basa su centinaia di reperti.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/replonger-histoire-titanic-place-bonaventure.jpg"
   },
   {
     "id": "bistro-jojo-50-ans-blues",
@@ -517,7 +521,8 @@
         "value": "Le Bistro à Jojo festeggia 50 anni di blues con una programmazione speciale per tutto il mese di agosto.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/bistro-jojo-50-ans-blues.jpg"
   },
   {
     "id": "trois-chansons-quebecoises-lice-prix-chanson-polaris",
@@ -541,7 +546,8 @@
         "value": "Lou-Adriane Cassidy, Yves Jarvis e Ribbon Skirt sono in gara per il premio Polaris alla canzone.",
         "reviewed": false
       }
-    }
+    },
+    "image": "../../assets/entries/articles/trois-chansons-quebecoises-lice-prix-chanson-polaris.jpg"
   },
   {
     "id": "scene-nocturne-accueille-tiedement-nouveau-reglement-bruit-plateau-mont-royal",
@@ -565,6 +571,530 @@
         "value": "Il mondo della notte giudica insufficiente il nuovo regolamento sul rumore del Plateau-Mont-Royal.",
         "reviewed": false
       }
+    },
+    "image": "../../assets/entries/articles/scene-nocturne-accueille-tiedement-nouveau-reglement-bruit-plateau-mont-royal.jpg"
+  },
+  {
+    "id": "montreal-mother-goose-program",
+    "status": "published",
+    "order": 24,
+    "workTitle": "Childhood language program helps Montreal families find community through song and story",
+    "originalLanguage": "en",
+    "outlet": "CBC",
+    "url": "https://www.cbc.ca/news/canada/montreal/montreal-community-song-and-story-mother-goose-1.7170843",
+    "date": "2024-04-27",
+    "description": {
+      "fr": {
+        "value": "Les exercices musicaux et de mouvement du programme Mère l'Oie parent-enfant visent à stimuler le développement du langage et à renforcer le lien parent-enfant. Mais le groupe montréalais a aussi constaté un autre bénéfice : la création d'une communauté entre les familles qui y participent.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The musical and movement exercises of the Parent-Child Mother Goose Program are designed to encourage language development and strengthen parent-child bonds. But the Montreal group has also noticed another benefit: the development of community between the families that attend.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Gli esercizi musicali e di movimento del programma Mamma Oca genitore-bambino sono pensati per stimolare lo sviluppo del linguaggio e rafforzare il legame tra genitore e figlio. Ma il gruppo di Montreal ha notato anche un altro beneficio: la nascita di una comunità tra le famiglie che vi partecipano.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/montreal-mother-goose-program.jpg"
+  },
+  {
+    "id": "alexandre-duval-animera-premiere-heure-rentree",
+    "status": "published",
+    "order": 25,
+    "workTitle": "Alexandre Duval animera «Première heure» dès la rentrée",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/medias/904594/alexandre-duval-animera-premiere-heure-rentree",
+    "date": "2025-07-28",
+    "description": {
+      "fr": {
+        "value": "Le nouvel animateur reviendra en ondes sur l’émission matinale d’ICI Première à Québec dès le 2 septembre.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The new host will return on air for ICI Première’s morning show in Quebec City starting September 2.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il nuovo conduttore tornerà in onda per il programma mattutino di ICI Première a Quebec City a partire dal 2 settembre.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/alexandre-duval-animera-premiere-heure-rentree.jpg"
+  },
+  {
+    "id": "cirque-soleil-face-defi-recyclage-textile",
+    "status": "published",
+    "order": 26,
+    "workTitle": "Le Cirque du Soleil face au défi du recyclage textile",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/904288/cirque-soleil-face-defi-recyclage-textile",
+    "date": "2025-07-28",
+    "description": {
+      "fr": {
+        "value": "Des quantités importantes de textiles sont détruites au nom de la propriété intellectuelle.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Significant quantities of textiles are destroyed in the name of intellectual property.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Grandi quantità di tessuti vengono distrutte in nome della proprietà intellettuale.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/cirque-soleil-face-defi-recyclage-textile.jpg"
+  },
+  {
+    "id": "just-for-you-performance-tete-tete",
+    "status": "published",
+    "order": 27,
+    "workTitle": "«Just for You»: performance en tête-à-tête",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/theatre/903184/just-for-you-performance-tete-tete",
+    "date": "2025-07-24",
+    "description": {
+      "fr": {
+        "value": "PHI présente une œuvre en réalité virtuelle qui veut réconcilier public et artistes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "PHI presents a virtual-reality piece that aims to reconcile audiences and performers.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "PHI presenta un'opera in realtà virtuale che vuole riconciliare pubblico e artisti.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/just-for-you-performance-tete-tete.jpg"
+  },
+  {
+    "id": "symboles-criminels-collent-peau",
+    "status": "published",
+    "order": 28,
+    "workTitle": "Des symboles criminels qui collent à la peau",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/902056/symboles-criminels-collent-peau",
+    "date": "2025-07-21",
+    "description": {
+      "fr": {
+        "value": "Emblèmes criminels, certains tatouages entraînent un coût social élevé et envoient un signal fort.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "As criminal emblems, some tattoos carry a high social cost and send a powerful signal.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Come emblemi criminali, alcuni tatuaggi comportano un alto costo sociale e inviano un segnale forte.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/symboles-criminels-collent-peau.jpg"
+  },
+  {
+    "id": "waly-dia-franc-tireur-humour-politique-francais",
+    "status": "published",
+    "order": 29,
+    "workTitle": "Waly Dia, franc-tireur de l’humour politique français",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/901765/waly-dia-franc-tireur-humour-politique-francais",
+    "date": "2025-07-18",
+    "description": {
+      "fr": {
+        "value": "L’humoriste d’outre-Atlantique présente «Une heure à tuer» samedi soir à l’Olympia de Montréal.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The French comedian presents “Une heure à tuer” Saturday night at the Olympia in Montreal.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il comico francese presenta «Une heure à tuer» sabato sera all'Olympia di Montréal.",
+        "reviewed": false
+      }
     }
+  },
+  {
+    "id": "femme-60-ans-retrouvee-morte-anjou",
+    "status": "published",
+    "order": 30,
+    "workTitle": "Meurtre d’une sexagénaire à Anjou",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/justice/900607/femme-60-ans-retrouvee-morte-anjou",
+    "date": "2025-07-15",
+    "description": {
+      "fr": {
+        "value": "Le suspect a ensuite été retrouvé sans vie dans sa résidence de l’île Perrot lors d’une intervention policière.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The suspect was later found dead at his residence on Île Perrot during a police intervention.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il sospettato è stato poi trovato morto nella sua residenza a Île Perrot durante un intervento della polizia.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/femme-60-ans-retrouvee-morte-anjou.jpg"
+  },
+  {
+    "id": "ottawa-finance-destruction-biens-neufs-invendus-denonce-equiterre",
+    "status": "published",
+    "order": 31,
+    "workTitle": "Ottawa finance la destruction de biens neufs invendus, dénonce Équiterre",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/environnement/900385/ottawa-finance-destruction-biens-neufs-invendus-denonce-equiterre",
+    "date": "2025-07-14",
+    "description": {
+      "fr": {
+        "value": "Une loi fédérale permet aux entreprises de récupérer leurs droits de douane si les invendus ont été détruits.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A federal law lets companies recover their customs duties if unsold goods are destroyed.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Una legge federale consente alle aziende di recuperare i dazi doganali se i beni invenduti vengono distrutti.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "adepte-simulation-militaire-non-terroriste-selon-proches",
+    "status": "published",
+    "order": 32,
+    "workTitle": "Un «adepte de simulation militaire» et non un terroriste, selon ses proches",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/899137/adepte-simulation-militaire-non-terroriste-selon-proches",
+    "date": "2025-07-09",
+    "description": {
+      "fr": {
+        "value": "Marc-Aurèle Chabot est soupçonné de vouloir créer une milice antigouvernementale.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Marc-Aurèle Chabot is suspected of wanting to create an anti-government militia.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Marc-Aurèle Chabot è sospettato di voler creare una milizia antigovernativa.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/adepte-simulation-militaire-non-terroriste-selon-proches.jpg"
+  },
+  {
+    "id": "quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc",
+    "status": "published",
+    "order": 33,
+    "workTitle": "Des militaires soupçonnés d’activités terroristes comparaissent en justice",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/898438/quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc",
+    "date": "2025-07-08",
+    "description": {
+      "fr": {
+        "value": "Le père d’un des accusés qualifie ces allégations de «très exagérées».",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The father of one of the accused calls the allegations “greatly exaggerated.”",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il padre di uno degli accusati definisce le accuse «molto esagerate».",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc.jpg"
+  },
+  {
+    "id": "lundi-matin-accroc-absence-rem",
+    "status": "published",
+    "order": 34,
+    "workTitle": "Confusion en soirée en l’absence du REM",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/transports-urbanisme/898189/lundi-matin-accroc-absence-rem",
+    "date": "2025-07-07",
+    "description": {
+      "fr": {
+        "value": "Le service du train est suspendu jusqu’au 17 août pour permettre l’intégration des nouvelles antennes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Train service is suspended until August 17 to allow integration of the new branch lines.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il servizio ferroviario è sospeso fino al 17 agosto per permettere l'integrazione delle nuove diramazioni.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/lundi-matin-accroc-absence-rem.jpg"
+  },
+  {
+    "id": "heures-prolongees-contenants-transparents-sqdc",
+    "status": "published",
+    "order": 35,
+    "workTitle": "Heures prolongées et contenants transparents à la SQDC",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/897592/heures-prolongees-contenants-transparents-sqdc",
+    "date": "2025-07-04",
+    "description": {
+      "fr": {
+        "value": "La Société québécoise du cannabis a annoncé vendredi que ses heures d’ouverture seront prolongées dès cet été.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The Société québécoise du cannabis announced Friday that its opening hours will be extended starting this summer.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La Société québécoise du cannabis ha annunciato venerdì che i suoi orari di apertura saranno estesi a partire da quest'estate.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/heures-prolongees-contenants-transparents-sqdc.jpg"
+  },
+  {
+    "id": "dpj-souhaite-arrimer-recherche-pratiques",
+    "status": "published",
+    "order": 36,
+    "workTitle": "La DPJ souhaite arrimer sa recherche et ses pratiques",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/897337/dpj-souhaite-arrimer-recherche-pratiques",
+    "date": "2025-07-03",
+    "description": {
+      "fr": {
+        "value": "Un nouveau comité vise à améliorer la formation des jeunes intervenants et à harmoniser les pratiques.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A new committee aims to improve training for young caseworkers and harmonize practices.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un nuovo comitato mira a migliorare la formazione dei giovani operatori e ad armonizzare le pratiche.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/dpj-souhaite-arrimer-recherche-pratiques.jpg"
+  },
+  {
+    "id": "derriere-animaux-abandonnes-humains-dechires",
+    "status": "published",
+    "order": 37,
+    "workTitle": "Derrière les animaux abandonnés, des humains déchirés",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/896389/derriere-animaux-abandonnes-humains-dechires",
+    "date": "2025-07-01",
+    "description": {
+      "fr": {
+        "value": "En pleine crise du logement, le 1er juillet est particulièrement éprouvant pour les équipes de la SPCA.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "In the middle of the housing crisis, July 1st is especially gruelling for SPCA teams.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Nel pieno della crisi abitativa, il 1° luglio è particolarmente duro per le squadre della SPCA.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/derriere-animaux-abandonnes-humains-dechires.jpg"
+  },
+  {
+    "id": "recommandations-saluees-protection-enfants-malgre-optimisme-prudent",
+    "status": "published",
+    "order": 38,
+    "workTitle": "Des recommandations pour la protection des enfants saluées, malgré un optimisme prudent",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/894778/recommandations-saluees-protection-enfants-malgre-optimisme-prudent",
+    "date": "2025-06-25",
+    "description": {
+      "fr": {
+        "value": "Des outils existent, mais des médiateurs familiaux s’inquiètent que leur application se heurte à un manque de moyens.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Tools exist, but family mediators worry their application will run into a lack of resources.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Gli strumenti esistono, ma i mediatori familiari temono che la loro applicazione si scontri con una mancanza di risorse.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/recommandations-saluees-protection-enfants-malgre-optimisme-prudent.jpg"
+  },
+  {
+    "id": "personnes-itinerantes-confrontees-canicule",
+    "status": "published",
+    "order": 39,
+    "workTitle": "Les personnes itinérantes confrontées à la canicule",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/894457/personnes-itinerantes-confrontees-canicule",
+    "date": "2025-06-24",
+    "description": {
+      "fr": {
+        "value": "La Ville a déclenché son plan d’intervention et des organismes communautaires s’activent pour les aider.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The City has activated its response plan and community organizations are mobilizing to help.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La città ha attivato il suo piano di intervento e le organizzazioni comunitarie si stanno mobilitando per aiutare.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/personnes-itinerantes-confrontees-canicule.jpg"
+  },
+  {
+    "id": "amour-moderne-amour-ere-doute",
+    "status": "published",
+    "order": 40,
+    "workTitle": "«L’amour moderne»: l’amour à l’ère du doute",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/ecrans/893683/amour-moderne-amour-ere-doute",
+    "date": "2025-06-21",
+    "description": {
+      "fr": {
+        "value": "Émile Roy brosse le portrait de la fatigue sentimentale dans le documentaire «L’amour moderne».",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Émile Roy portrays emotional fatigue in the documentary “L’amour moderne.”",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Émile Roy ritrae la fatica sentimentale nel documentario «L'amour moderne».",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/amour-moderne-amour-ere-doute.jpg"
+  },
+  {
+    "id": "coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale",
+    "status": "published",
+    "order": 41,
+    "workTitle": "Le coroner dénonce l’absence de mécanismes pour protéger les enfants exposés à la violence conjugale",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892870/coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale",
+    "date": "2025-06-18",
+    "description": {
+      "fr": {
+        "value": "Il recommande qu’on outille les médiateurs et les policiers pour assurer leur sécurité avant qu’il ne soit trop tard.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "He recommends equipping mediators and police officers to ensure their safety before it’s too late.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Raccomanda di dotare i mediatori e le forze dell'ordine degli strumenti necessari per garantire la loro sicurezza prima che sia troppo tardi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale.jpg"
+  },
+  {
+    "id": "upac-mene-perquisition-siege-social-saaq",
+    "status": "published",
+    "order": 42,
+    "workTitle": "L’UPAC mène une perquisition au siège social de la SAAQ",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892561/upac-mene-perquisition-siege-social-saaq",
+    "date": "2025-06-18",
+    "description": {
+      "fr": {
+        "value": "La ministre Geneviève Guilbault s’est dite «scandalisée» par ce qu’elle entend à la commission Gallant.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Minister Geneviève Guilbault said she was “outraged” by what she’s hearing at the Gallant commission.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La ministra Geneviève Guilbault si è detta «scandalizzata» da quanto emerso alla commissione Gallant.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/upac-mene-perquisition-siege-social-saaq.jpg"
+  },
+  {
+    "id": "travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete",
+    "status": "published",
+    "order": 43,
+    "workTitle": "Travaux à l’aéroport de Montréal : des mesures pour limiter la congestion cet été",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892231/travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete",
+    "date": "2025-06-17",
+    "description": {
+      "fr": {
+        "value": "Stationnements gratuits, nouveaux débarcadères, mais aussi embouteillages et accès restreints attendent les voyageurs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Free parking and new drop-off areas, but also traffic jams and restricted access await travellers.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Parcheggi gratuiti e nuove aree di discesa, ma anche ingorghi e accessi limitati attendono i viaggiatori.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete.jpg"
+  },
+  {
+    "id": "site-institut-sourdes-muettes-accueuillera-projet-800-logements",
+    "status": "published",
+    "order": 44,
+    "workTitle": "Le site de l’Institut des sourdes-muettes accueillera un projet de 800 logements",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/politique/montreal/891790/site-institut-sourdes-muettes-accueuillera-projet-800-logements",
+    "date": "2025-06-16",
+    "description": {
+      "fr": {
+        "value": "Soutenu par Le Plateau-Mont-Royal et Québec, le projet préservera le patrimoine existant.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Backed by Le Plateau-Mont-Royal and Quebec, the project will preserve the existing heritage building.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sostenuto dal Plateau-Mont-Royal e dal Québec, il progetto preserverà l'edificio storico esistente.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/site-institut-sourdes-muettes-accueuillera-projet-800-logements.jpg"
   }
 ]
