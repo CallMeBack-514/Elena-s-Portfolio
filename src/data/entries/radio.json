@@ -4,7 +4,8 @@
     "status": "published",
     "order": 1,
     "title": "Radio-Canada",
-    "image": "../../assets/entries/radio/radio-canada.png",
+    "image": "../../assets/entries/radio/radio-canada.avif",
+    "url": "https://ici.radio-canada.ca/ohdio",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à la radio de Radio-Canada.",
@@ -35,9 +36,44 @@
     },
     "appearances": [
       {
-        "title": "Meta et ban de comptes LGBTQ : Elena Meyer",
-        "date": "2026-11-05",
+        "title": "Meta et le ban des comptes LGBTQ+ : Elena Meyer",
+        "show": "Phare Ouest",
+        "date": "2026-10-30",
+        "description": {
+          "fr": {
+            "value": "Elena Meyer discute du bannissement par Meta de comptes LGBTQ+, dans le cadre de l'émission Phare Ouest, diffusée en Colombie-Britannique et au Yukon.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Elena Meyer discusses Meta's banning of LGBTQ+ accounts, on the program Phare Ouest, broadcast in British Columbia and the Yukon.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Elena Meyer discute del divieto imposto da Meta agli account LGBTQ+, nel programma Phare Ouest, trasmesso nella Columbia Britannica e nello Yukon.",
+            "reviewed": false
+          }
+        },
         "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2517056/meta-et-ban-comptes-lgbtq-elena-meyer"
+      },
+      {
+        "title": "Architecture hostile",
+        "show": "Dans la mosaïque",
+        "date": "2026-11-27",
+        "description": {
+          "fr": {
+            "value": "Un segment sur l'architecture hostile : comment certains choix de design dans les espaces publics découragent ou empêchent des comportements et des groupes précis.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "A segment on hostile architecture: how certain design choices in public spaces discourage or prevent specific behaviours and groups.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Un segmento sull'architettura ostile: come alcune scelte di design negli spazi pubblici scoraggino o impediscano comportamenti e gruppi specifici.",
+            "reviewed": false
+          }
+        },
+        "url": "https://ici.radio-canada.ca/ohdio/premiere/emissions/dans-la-mosaique/segments/rattrapage/2541705/architecture-hostile"
       }
     ]
   },
@@ -47,6 +83,7 @@
     "order": 2,
     "title": "CIBL",
     "image": "../../assets/entries/radio/cibl.png",
+    "url": "https://www.cibl1015.ca/",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à CIBL 101,5 FM.",
@@ -75,7 +112,108 @@
         "reviewed": false
       }
     },
-    "appearances": []
+    "appearances": [
+      {
+        "title": "Le Fil du Monde 19/11/2025 - Les élections présidentielles au Chili",
+        "show": "Le Fil du Monde",
+        "date": "2025-11-19",
+        "description": {
+          "fr": {
+            "value": "Les élections présidentielles au Chili.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Chile's presidential election.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Le elezioni presidenziali in Cile.",
+            "reviewed": false
+          }
+        },
+        "spotifyEpisodeId": "5KEu8uJFCcEXBujrjUEdYG"
+      },
+      {
+        "title": "Le Fil du Monde 03/12/2025 - Les homosexuels chinois inquiets pour l’avenir de leur principale application de rencontres",
+        "show": "Le Fil du Monde",
+        "date": "2025-12-03",
+        "description": {
+          "fr": {
+            "value": "Les homosexuels chinois inquiets pour l'avenir de leur principale application de rencontres.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Chinese gay men worried about the future of their main dating app.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Gli uomini gay cinesi preoccupati per il futuro della loro principale app di incontri.",
+            "reviewed": false
+          }
+        },
+        "spotifyEpisodeId": "6NhtFhKax2qjJs9myUhqTq"
+      },
+      {
+        "title": "Le Fil du Monde 14/01/2026 - Le Groenland sera-t-il américain ?",
+        "show": "Le Fil du Monde",
+        "date": "2026-01-14",
+        "description": {
+          "fr": {
+            "value": "Le Groenland sera-t-il américain ?",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Will Greenland become American?",
+            "reviewed": false
+          },
+          "it": {
+            "value": "La Groenlandia diventerà americana?",
+            "reviewed": false
+          }
+        },
+        "spotifyEpisodeId": "4UjunNDvI3xpGMeGurLC26"
+      },
+      {
+        "title": "Le Fil du Monde 11/02/2026 - Au Japon, victoire de Sanae Takaichi : la première femme à la tête du pays",
+        "show": "Le Fil du Monde",
+        "date": "2026-02-11",
+        "description": {
+          "fr": {
+            "value": "Au Japon, la victoire de Sanae Takaichi, la première femme à la tête du pays.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In Japan, Sanae Takaichi's win makes her the country's first female leader.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In Giappone, la vittoria di Sanae Takaichi, la prima donna alla guida del paese.",
+            "reviewed": false
+          }
+        },
+        "spotifyEpisodeId": "17Oep06cwKOvD4yFUZ2API"
+      },
+      {
+        "title": "Le Fil du Monde 25/03/2025 - L’impact du blocage du détroit d'Ormuz en Asie",
+        "show": "Le Fil du Monde",
+        "date": "2025-03-25",
+        "description": {
+          "fr": {
+            "value": "L'impact du blocage du détroit d'Ormuz en Asie.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The impact of the blockade of the Strait of Hormuz on Asia.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "L'impatto del blocco dello Stretto di Hormuz sull'Asia.",
+            "reviewed": false
+          }
+        },
+        "spotifyEpisodeId": "6KT5ogk9CtkrX7x0xGoJGL"
+      }
+    ]
   },
   {
     "id": "ckut",
@@ -83,6 +221,7 @@
     "order": 3,
     "title": "CKUT",
     "image": "../../assets/entries/radio/ckut.png",
+    "url": "https://ckut.ca",
     "description": {
       "fr": {
         "value": "Les apparitions d'Elena à CKUT 90,3 FM.",
@@ -111,6 +250,27 @@
         "reviewed": false
       }
     },
-    "appearances": []
+    "appearances": [
+      {
+        "title": "The Sleepwalker",
+        "show": "The Sleepwalker",
+        "date": "2022-01-01",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, le balado d'Elena sur la scène rave montréalaise, diffusé sur CKUT 90,3 FM.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, Elena's podcast on the Montreal rave scene, broadcast on CKUT 90.3 FM.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, il podcast di Elena sulla scena rave di Montreal, trasmesso su CKUT 90,3 FM.",
+            "reviewed": false
+          }
+        },
+        "url": "https://ckut.ca/podcasts/the-sleepwalker/"
+      }
+    ]
   }
 ]

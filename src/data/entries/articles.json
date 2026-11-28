@@ -100,31 +100,6 @@
     "image": "../../assets/entries/articles/action-grace-scott-mission-charite.jpg"
   },
   {
-    "id": "parcs-automne-ontario-couleurs-feuilles",
-    "status": "published",
-    "order": 5,
-    "workTitle": "El Niño changera-t-il les couleurs d’automne?",
-    "originalLanguage": "fr",
-    "outlet": "Radio-Canada",
-    "url": "https://ici.radio-canada.ca/article/info/2291129/parcs-automne-ontario-couleurs-feuilles",
-    "date": "2026-10-11",
-    "description": {
-      "fr": {
-        "value": "Les couleurs d'automne culminent déjà dans plusieurs parcs ontariens, et selon des spécialistes, El Niño ne devrait rien y changer.",
-        "reviewed": false
-      },
-      "en": {
-        "value": "Fall colours are already peaking in several Ontario parks, and experts say El Niño should make no difference.",
-        "reviewed": false
-      },
-      "it": {
-        "value": "I colori dell'autunno sono già al culmine in diversi parchi dell'Ontario e, secondo gli esperti, El Niño non dovrebbe cambiare nulla.",
-        "reviewed": false
-      }
-    },
-    "image": "../../assets/entries/articles/parcs-automne-ontario-couleurs-feuilles.jpg"
-  },
-  {
     "id": "convento-rico-fermeture-lgbtq",
     "status": "published",
     "order": 6,
