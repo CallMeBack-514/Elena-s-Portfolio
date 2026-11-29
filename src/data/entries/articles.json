@@ -1073,5 +1073,405 @@
       }
     },
     "image": "../../assets/entries/articles/site-institut-sourdes-muettes-accueuillera-projet-800-logements.jpg"
+  },
+  {
+    "id": "architecture-hostile-astral-ville-toronto-crime",
+    "status": "published",
+    "order": 45,
+    "workTitle": "L’architecture de votre ville est-elle hostile?",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2302564/architecture-hostile-astral-ville-toronto-crime",
+    "date": "2026-11-28",
+    "description": {
+      "fr": {
+        "value": "Alors que l'entente entre Astral Media et la Ville de Toronto tire à sa fin, l'occasion se présente de repenser la conception de notre mobilier urbain.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "As the agreement between Astral Media and the City of Toronto nears its end, an opportunity arises to rethink the design of our street furniture.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Mentre l'accordo tra Astral Media e la città di Toronto volge al termine, si presenta l'occasione di ripensare il design dell'arredo urbano.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/architecture-hostile-astral-ville-toronto-crime.jpg"
+  },
+  {
+    "id": "bibliotheque-publique-toronto-ia-google",
+    "status": "published",
+    "order": 46,
+    "workTitle": "Les formations sur l’IA financées par Google dans les bibliothèques contestées",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2301860/bibliotheque-publique-toronto-ia-google",
+    "date": "2026-11-20",
+    "description": {
+      "fr": {
+        "value": "Un groupe écologiste critique des formations sur l'intelligence artificielle offertes dans les bibliothèques publiques de Toronto et financées par Google.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "An environmental group criticizes AI training sessions offered in Toronto public libraries and funded by Google.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un gruppo ambientalista critica i corsi sull'intelligenza artificiale offerti nelle biblioteche pubbliche di Toronto e finanziati da Google.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/bibliotheque-publique-toronto-ia-google.jpg"
+  },
+  {
+    "id": "harbour-sixty-inondation-vin-proces",
+    "status": "published",
+    "order": 47,
+    "workTitle": "10 000 bouteilles de vin sous l’eau : un restaurant réclame 8 M$ à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2274958/harbour-sixty-inondation-vin-proces",
+    "date": "2026-08-13",
+    "description": {
+      "fr": {
+        "value": "Un luxueux restaurant torontois poursuit la Ville après qu'une inondation ait endommagé sa collection de vins rares, dont certaines estimées jusqu'à 28 000 $.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A luxury Toronto restaurant is suing the City after a flood damaged its rare wine collection, some bottles valued at up to $28,000.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un lussuoso ristorante di Toronto fa causa alla città dopo che un'inondazione ha danneggiato la sua collezione di vini rari, alcune bottiglie valutate fino a 28 000 $.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/harbour-sixty-inondation-vin-proces.jpg"
+  },
+  {
+    "id": "juifs-canadien-antisemitisme-refugie",
+    "status": "published",
+    "order": 48,
+    "workTitle": "Antisémitisme : des Juifs canadiens se tournent vers les États-Unis",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2274141/juifs-canadien-antisemitisme-refugie",
+    "date": "2026-08-11",
+    "description": {
+      "fr": {
+        "value": "Face à l'antisémitisme, des Juifs canadiens envisagent un départ vers les États-Unis, mais la voie d'asile réclamée est peu réalisable, jugent les experts.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Facing antisemitism, some Canadian Jews are considering moving to the United States, though experts say the asylum route they're seeking is unrealistic.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Di fronte all'antisemitismo, alcuni ebrei canadesi considerano di trasferirsi negli Stati Uniti, ma gli esperti ritengono poco realistica la via dell'asilo richiesta.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/juifs-canadien-antisemitisme-refugie.jpg"
+  },
+  {
+    "id": "inondations-st-catharines-lincoln-ontario",
+    "status": "published",
+    "order": 49,
+    "workTitle": "Après le choc, l’heure est au nettoyage à la suite d’inondations dans le Niagara",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2273359/inondations-st-catharines-lincoln-ontario",
+    "date": "2026-08-04",
+    "description": {
+      "fr": {
+        "value": "Après des pluies record, la région de Niagara nettoie les dégâts; sans aide financière confirmée, sinistrés et agriculteurs attendent les secours.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "After record rainfall, the Niagara region is cleaning up the damage; with no confirmed financial aid, flood victims and farmers await relief.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Dopo piogge record, la regione del Niagara ripulisce i danni; senza aiuti finanziari confermati, sinistrati e agricoltori attendono i soccorsi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/inondations-st-catharines-lincoln-ontario.jpeg"
+  },
+  {
+    "id": "toronto-promise-cherry-beach-polemique",
+    "status": "published",
+    "order": 50,
+    "workTitle": "Une fête dansante à Toronto tourne en dispute sur la Palestine",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2272610/toronto-promise-cherry-beach-polemique",
+    "date": "2026-08-01",
+    "description": {
+      "fr": {
+        "value": "À Promise Cherry Beach à Toronto, le retrait d'un galet « Free Palestine » provoque des désistements et relance le débat sur la politique dans les fêtes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "At Promise Cherry Beach in Toronto, the removal of a “Free Palestine” pebble sparks withdrawals and reignites the debate over politics at parties.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "A Promise Cherry Beach a Toronto, la rimozione di un sasso «Free Palestine» provoca ritiri e riaccende il dibattito sulla politica nelle feste.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/toronto-promise-cherry-beach-polemique.jpg"
+  },
+  {
+    "id": "cavey-pous-consul-france-toronto",
+    "status": "published",
+    "order": 51,
+    "workTitle": "Un nouveau consul de France à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2272244/cavey-pous-consul-france-toronto",
+    "date": "2026-07-29",
+    "description": {
+      "fr": {
+        "value": "Adrien Cavey succède à Bertrand Pous comme consul général de France à Toronto; il dirigeait la section consulaire de l'ambassade de France à Phnom Penh.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Adrien Cavey succeeds Bertrand Pous as Consul General of France in Toronto; he previously headed the consular section of the French embassy in Phnom Penh.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Adrien Cavey succede a Bertrand Pous come console generale di Francia a Toronto; dirigeva la sezione consolare dell'ambasciata francese a Phnom Penh.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/cavey-pous-consul-france-toronto.jpg"
+  },
+  {
+    "id": "voyageurs-racises-queer-securite-accueil",
+    "status": "published",
+    "order": 52,
+    "workTitle": "Voyager avec son « bagage » : le quotidien de voyageurs issus des minorités",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2271229/voyageurs-racises-queer-securite-accueil",
+    "date": "2026-07-26",
+    "description": {
+      "fr": {
+        "value": "Au retour de vacances, les récits de chalets, de camping et de journées au bord du lac ne manquent pas. Mais des barrières culturelles et psychologiques empêchent encore certaines personnes de se sentir à leur place en plein air.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Back from vacation, stories of cottages, camping and days by the lake abound. But cultural and psychological barriers still keep some people from feeling they belong outdoors.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Di ritorno dalle vacanze, abbondano i racconti di chalet, campeggio e giornate al lago. Ma barriere culturali e psicologiche impediscono ancora ad alcune persone di sentirsi a proprio agio all'aperto.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/voyageurs-racises-queer-securite-accueil.png"
+  },
+  {
+    "id": "guerre-iran-etudiants-ontario-aide",
+    "status": "published",
+    "order": 53,
+    "workTitle": "Droits de scolarité impayables : les étudiants iraniens d’Ontario appellent à l’aide",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2271903/guerre-iran-etudiants-ontario-aide",
+    "date": "2026-07-27",
+    "description": {
+      "fr": {
+        "value": "Privés du soutien de leur famille dû à la guerre, des étudiants iraniens réclament une aide urgente du gouvernement ontarien pour poursuivre leurs études.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Cut off from family support because of the war, Iranian students are calling for urgent help from the Ontario government to continue their studies.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Privati del sostegno familiare a causa della guerra, gli studenti iraniani chiedono un aiuto urgente al governo dell'Ontario per continuare gli studi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/guerre-iran-etudiants-ontario-aide.jpg"
+  },
+  {
+    "id": "ernest-hemingway-toronto-celebrations-evenement",
+    "status": "published",
+    "order": 54,
+    "workTitle": "Ernest Hemingway a vécu au Canada il y a 100 ans, et il n’a pas été enchanté",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2270533/ernest-hemingway-toronto-celebrations-evenement",
+    "date": "2026-07-21",
+    "description": {
+      "fr": {
+        "value": "Toronto accueille pour la première fois la conférence internationale de la Société Hemingway, l'auteur du Vieil homme et la mer ayant vécu à Toronto il y a 100 ans.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Toronto hosts the international Hemingway Society conference for the first time, as the author of The Old Man and the Sea lived in the city 100 years ago.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Toronto ospita per la prima volta la conferenza internazionale della Hemingway Society, poiché l'autore del Vecchio e il mare visse nella città 100 anni fa.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/ernest-hemingway-toronto-celebrations-evenement.jpg"
+  },
+  {
+    "id": "meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog",
+    "status": "published",
+    "order": 55,
+    "workTitle": "Les 6 termes météo à connaître pour comprendre les alertes de l’été",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2269313/meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog",
+    "date": "2026-07-15",
+    "description": {
+      "fr": {
+        "value": "Canicule, dôme de chaleur, smog... les épisodes de chaleur extrême sont plus fréquents au Canada; voici six termes pour mieux comprendre la météo.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Heat wave, heat dome, smog... extreme heat events are more frequent in Canada; here are six terms to better understand summer weather alerts.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ondata di calore, cupola di calore, smog... gli eventi di caldo estremo sono più frequenti in Canada; ecco sei termini per capire meglio le allerte meteo.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog.jpg"
+  },
+  {
+    "id": "canicule-naturisme-chaleur-ontario-bare-oaks",
+    "status": "published",
+    "order": 56,
+    "workTitle": "Naturisme en période de canicule : « un très grand avantage »",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2268998/canicule-naturisme-chaleur-ontario-bare-oaks",
+    "date": "2026-07-15",
+    "description": {
+      "fr": {
+        "value": "Face à la canicule, les naturistes du centre Bare Oaks au nord de Toronto assument pleinement la nudité, tout en adaptant leur protection solaire.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Facing the heat wave, naturists at the Bare Oaks centre north of Toronto fully embrace nudity, while adapting their sun protection.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Di fronte all'ondata di calore, i naturisti del centro Bare Oaks a nord di Toronto abbracciano pienamente la nudità, adattando la protezione solare.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/canicule-naturisme-chaleur-ontario-bare-oaks.jpeg"
+  },
+  {
+    "id": "activites-sorties-fin-de-semaine-spectacle",
+    "status": "published",
+    "order": 57,
+    "workTitle": "Que faire à Toronto ce week-end? (du 9 au 12 juillet 2026)",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2268075/activites-sorties-fin-de-semaine-spectacle",
+    "date": "2026-07-10",
+    "description": {
+      "fr": {
+        "value": "Francophonie, salsa, roller derby, concerts et théâtre: voici les sorties culturelles à ne pas manquer cette fin de semaine dans Toronto et ses environs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Francophone culture, salsa, roller derby, concerts and theatre: here are the cultural outings not to miss this weekend in and around Toronto.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francofonia, salsa, roller derby, concerti e teatro: ecco le uscite culturali da non perdere questo fine settimana a Toronto e dintorni.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/activites-sorties-fin-de-semaine-spectacle.png"
+  },
+  {
+    "id": "declin-insectes-biodiversite-ontario",
+    "status": "published",
+    "order": 58,
+    "workTitle": "Le déclin des insectes inquiète en Ontario",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2267333/declin-insectes-biodiversite-ontario",
+    "date": "2026-07-06",
+    "description": {
+      "fr": {
+        "value": "Le déclin des insectes inquiète des experts en Ontario, qui craignent des effets en chaîne sur les oiseaux, les poissons et les cultures.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The decline of insects worries experts in Ontario, who fear knock-on effects on birds, fish and crops.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il declino degli insetti preoccupa gli esperti in Ontario, che temono effetti a catena su uccelli, pesci e colture.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/declin-insectes-biodiversite-ontario.jpeg"
+  },
+  {
+    "id": "lac-baignade-conseils-ontario-securite",
+    "status": "published",
+    "order": 59,
+    "workTitle": "Canicule : les bons réflexes avant de plonger dans un lac",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2266537/lac-baignade-conseils-ontario-securite",
+    "date": "2026-07-05",
+    "description": {
+      "fr": {
+        "value": "Avec la chaleur, les experts appellent à la prudence sur l'eau et réclament des accès publics plus nombreux, propres et sécuritaires.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "With the heat, experts are calling for caution around water and more numerous, clean and safe public access points.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Con il caldo, gli esperti invitano alla prudenza in acqua e chiedono accessi pubblici più numerosi, puliti e sicuri.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/lac-baignade-conseils-ontario-securite.jpg"
+  },
+  {
+    "id": "fifa-tickets-prix-coupe-monde",
+    "status": "published",
+    "order": 60,
+    "workTitle": "Coupe du monde : les billets toujours hors de prix à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2260420/fifa-tickets-prix-coupe-monde",
+    "date": "2026-06-09",
+    "description": {
+      "fr": {
+        "value": "À quelques jours du premier match de la Coupe du monde de soccer à Toronto, plusieurs amateurs renoncent au stade et prévoient regarder le match ailleurs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Days before the first World Cup soccer match in Toronto, many fans are giving up on attending and plan to watch the match elsewhere.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "A pochi giorni dalla prima partita dei Mondiali di calcio a Toronto, molti tifosi rinunciano allo stadio e prevedono di guardare la partita altrove.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/fifa-tickets-prix-coupe-monde.png"
   }
 ]

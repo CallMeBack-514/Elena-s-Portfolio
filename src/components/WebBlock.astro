@@ -1,0 +1,30 @@
+---
+// The Web Section's Posts (GLOSSARY: Post): Elena's Instagram posts and
+// reels, shown as Instagram's own embed widget in a 2-column grid. Instagram
+// fetches and renders the real image and caption itself — we store only
+// the address (spec: tele-section's sibling approach, no embed we build
+// ourselves, per ADR-0009's allowed-third-party-embeds decision).
+import type { Post } from "../lib/content";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="web-grid">
+  {posts.map((post) => (
+    <li>
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink={post.url}
+        data-instgrm-version="14"
+      >
+        <a href={post.url} target="_blank" rel="noopener">{post.url}</a>
+      </blockquote>
+    </li>
+  ))}
+</ul>
+
+<script is:inline src="https://www.instagram.com/embed.js" async></script>

@@ -120,12 +120,20 @@ export function showSchema<I extends z.ZodType>(image: I) {
  * through Spotify's own player, like an Episode) or an external link
  * (opened in a new tab) — never both, never neither, since Radio-Canada
  * exposes no embed of any kind (checked: no iframe/oEmbed, and its show is
- * not on Spotify) while CIBL/CKUT will embed like Balados does.
+ * not on Spotify) while CIBL/CKUT will embed like Balados does. Shown
+ * dérouable like an Episode either way: an embed reveals its player, a
+ * link reveals a "Listen here" button instead (spec: radio-section).
  */
 const appearanceSchema = z
   .object({
     title: text,
+    // The émission (e.g. "Phare Ouest"), distinct from the Station (the
+    // broadcaster carrying it).
+    show: text,
     date: z.iso.date(),
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
     spotifyEpisodeId: spotifyId.optional(),
     // https only: rejects http:, javascript: and relative addresses.
     url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }).optional(),
@@ -162,6 +170,8 @@ export function stationSchema<I extends z.ZodType>(image: I) {
     // reported under its own path, not as one "description" error.
     description: z.preprocess((value) => value ?? {}, entryLocalized),
     image: image.optional(),
+    // The Station's own site; its cover image links here, in a new tab.
+    url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }),
     // The language(s) a Visitor actually hears, shown as a subtitle under
     // the Station's title — distinct from the site's own fr/en/it Languages.
     languages: entryLocalized,
@@ -170,6 +180,20 @@ export function stationSchema<I extends z.ZodType>(image: I) {
     appearances: z.array(appearanceSchema),
   });
 }
+
+/**
+ * A Post (GLOSSARY: Post): one of Elena's Instagram posts or reels, shown
+ * in the Web Section. Instagram's own embed widget fetches and renders the
+ * real image and caption at runtime, so a Post stores only its address —
+ * no caption or image of our own to keep in sync.
+ */
+export const postSchema = z.object({
+  status: z.enum(["published", "draft"]),
+  order: z.number().int().positive(),
+  // https only, and restricted to Instagram: the embed widget only knows
+  // how to render a Post from instagram.com.
+  url: z.url({ protocol: /^https$/, hostname: /^(www\.)?instagram\.com$/ }),
+});
 
 interface Ordered {
   id: string;

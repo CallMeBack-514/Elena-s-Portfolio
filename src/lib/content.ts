@@ -104,3 +104,16 @@ async function clips() {
 export async function publishedClips(): Promise<Clip[]> {
   return publishedInOrder(await clips());
 }
+
+export type Post = Awaited<ReturnType<typeof posts>>[number];
+
+async function posts() {
+  const all = (await getCollection("web")).map((entry) => ({ ...entry.data, id: entry.id }));
+  assertUniqueOrder(all);
+  return all;
+}
+
+/** Every Published Post, in Elena's Order. */
+export async function publishedPosts(): Promise<Post[]> {
+  return publishedInOrder(await posts());
+}

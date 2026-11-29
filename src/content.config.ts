@@ -4,7 +4,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { textBlockSchema } from "./lib/text-blocks";
-import { articleSchema, clipSchema, showSchema, stationSchema } from "./lib/entries";
+import { articleSchema, clipSchema, postSchema, showSchema, stationSchema } from "./lib/entries";
 
 // Tests point this at tests/fixtures/entries/<case>/ to build with known
 // Drafts (tests/invariants/drafts.test.ts). Never set in a real build.
@@ -35,4 +35,9 @@ const tele = defineCollection({
   schema: ({ image }) => clipSchema(image()),
 });
 
-export const collections = { textBlocks, articles, balados, radio, tele };
+const web = defineCollection({
+  loader: file(`${ENTRIES_DIR}/web.json`),
+  schema: postSchema,
+});
+
+export const collections = { textBlocks, articles, balados, radio, tele, web };

@@ -8,11 +8,13 @@ import EntryCard from "../../components/EntryCard.astro";
 import PortraitBlock from "../../components/PortraitBlock.astro";
 import ShowBlock from "../../components/ShowBlock.astro";
 import StationBlock from "../../components/StationBlock.astro";
+import WebBlock from "../../components/WebBlock.astro";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
 import {
   inLang,
   preview,
   publishedClips,
+  publishedPosts,
   publishedShows,
   publishedStations,
   textBlock,
@@ -26,12 +28,13 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [these, contact, shows, stations, clips] = await Promise.all([
+const [these, contact, shows, stations, clips, posts] = await Promise.all([
   textBlock("these"),
   textBlock("contact"),
   publishedShows(),
   publishedStations(),
   publishedClips(),
+  publishedPosts(),
 ]);
 const clipCards = previewOf(clips).map((clip) => clipCard(clip, lang));
 
@@ -83,11 +86,13 @@ const blocks = await Promise.all(
             )}
           </>
         ) : section === "radio" ? (
-          <>
+          <ul class="station-preview-grid">
             {stations.map((station) => (
-              <StationBlock station={station} lang={lang} level={3} />
+              <li>
+                <StationBlock station={station} lang={lang} level={3} compact />
+              </li>
             ))}
-          </>
+          </ul>
         ) : section === "tele" ? (
           <>
             {clipCards.length > 0 ? (
@@ -98,6 +103,14 @@ const blocks = await Promise.all(
                   </li>
                 ))}
               </ul>
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
+        ) : section === "web" ? (
+          <>
+            {posts.length > 0 ? (
+              <WebBlock posts={previewOf(posts)} />
             ) : (
               <p class="soon">{t(lang, "comingSoon")}</p>
             )}

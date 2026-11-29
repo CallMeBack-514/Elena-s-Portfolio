@@ -1,0 +1,18 @@
+---
+import SectionPage from "../../layouts/SectionPage.astro";
+import WebBlock from "../../components/WebBlock.astro";
+import { LANGUAGES, type Language } from "../../lib/languages";
+import { publishedPosts } from "../../lib/content";
+import { t } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const posts = await publishedPosts();
+---
+
+<SectionPage lang={lang} section="web" path="web/">
+  {posts.length > 0 ? <WebBlock posts={posts} /> : <p class="soon">{t(lang, "comingSoon")}</p>}
+</SectionPage>
