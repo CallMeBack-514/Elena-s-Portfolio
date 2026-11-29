@@ -1,0 +1,71 @@
+[
+  {
+    "id": "devenir-la-personne-quon-pretend",
+    "status": "published",
+    "order": 1,
+    "workTitle": "Devenir la personne qu'on prétend être",
+    "url": "https://elenameyr.substack.com/p/devenir-la-personne-quon-pretend",
+    "date": "2026-07-17",
+    "image": "../../assets/entries/art/devenir-la-personne-quon-pretend.jpg",
+    "description": {
+      "fr": {
+        "value": "Une autrice raconte comment elle a inventé sa pratique du modèle vivant pour impressionner un intérêt romantique, avant de s'y mettre pour de vrai.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A writer describes fabricating her involvement in life modelling to impress a romantic interest, then actually becoming one.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Una scrittrice racconta come abbia inventato la sua pratica di modella dal vivo per impressionare un interesse romantico, per poi iniziare davvero.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "il-est-16h-du-matin",
+    "status": "published",
+    "order": 2,
+    "workTitle": "Il est 16h du matin",
+    "url": "https://elenameyr.substack.com/p/il-est-16h-du-matin",
+    "date": "2026-05-22",
+    "image": "../../assets/entries/art/il-est-16h-du-matin.jpg",
+    "description": {
+      "fr": {
+        "value": "L'after comme espace temporel de défiance, où l'on prolonge la nuit pour résister à l'arrivée du jour et du réel.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The after-party as a space of defiance, where revelers extend the night to resist the arrival of dawn and the mundane.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "L'after come spazio temporale di sfida, dove si prolunga la notte per resistere all'arrivo del giorno e della realtà.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "tout-na-pas-a-survivre-a-la-nuit",
+    "status": "published",
+    "order": 3,
+    "workTitle": "Tout n'a pas à survivre à la nuit",
+    "url": "https://elenameyr.substack.com/p/tout-na-pas-a-survivre-a-la-nuit",
+    "date": "2026-05-22",
+    "image": "../../assets/entries/art/tout-na-pas-a-survivre-a-la-nuit.jpg",
+    "description": {
+      "fr": {
+        "value": "La rave comme espace de transformation par des connexions éphémères et une expérience collective, au-delà des clichés.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The rave as a space of transformation through ephemeral connections and collective experience, beyond the stereotypes.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il rave come spazio di trasformazione attraverso connessioni effimere ed esperienza collettiva, oltre gli stereotipi.",
+        "reviewed": false
+      }
+    }
+  }
+]

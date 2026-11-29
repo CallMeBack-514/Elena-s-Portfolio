@@ -4,7 +4,15 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { textBlockSchema } from "./lib/text-blocks";
-import { articleSchema, clipSchema, postSchema, showSchema, stationSchema } from "./lib/entries";
+import {
+  articleSchema,
+  clipSchema,
+  photoSchema,
+  postSchema,
+  showSchema,
+  stationSchema,
+  substackPostSchema,
+} from "./lib/entries";
 
 // Tests point this at tests/fixtures/entries/<case>/ to build with known
 // Drafts (tests/invariants/drafts.test.ts). Never set in a real build.
@@ -40,4 +48,23 @@ const web = defineCollection({
   schema: postSchema,
 });
 
-export const collections = { textBlocks, articles, balados, radio, tele, web };
+const artSubstack = defineCollection({
+  loader: file(`${ENTRIES_DIR}/art-substack.json`),
+  schema: ({ image }) => substackPostSchema(image()),
+});
+
+const artModeleVivant = defineCollection({
+  loader: file(`${ENTRIES_DIR}/art-modele-vivant.json`),
+  schema: ({ image }) => photoSchema(image()),
+});
+
+export const collections = {
+  textBlocks,
+  articles,
+  balados,
+  radio,
+  tele,
+  web,
+  artSubstack,
+  artModeleVivant,
+};

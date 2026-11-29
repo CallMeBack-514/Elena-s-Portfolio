@@ -3,7 +3,7 @@
 // 2b-2 adds a builder per Entry type (Clip, Show…) without touching it.
 import type { ImageMetadata } from "astro";
 import type { Language, Section } from "./languages";
-import type { Article, Clip } from "./content";
+import type { Article, Clip, SubstackPost } from "./content";
 import { inLang } from "./content";
 import { formatDate } from "./format";
 import { sectionName, t } from "../i18n/ui";
@@ -67,6 +67,23 @@ export function clipCard(clip: Clip, lang: Language): CardView {
     placeholder: sectionName(lang, TELE_SECTION),
     duration: { minutes: clip.durationMinutes, text: `${clip.durationMinutes} min` },
     video: true,
+  };
+}
+
+/** A Substack Post Card (Art › Substack): links out to Substack, like an Article. */
+export function substackPostCard(post: SubstackPost, lang: Language): CardView {
+  return {
+    href: post.url,
+    externalOutlet: "Substack",
+    newTab: true,
+    kicker: "Substack",
+    title: post.workTitle,
+    titleLang: "fr",
+    description: inLang(post.description, lang),
+    outlet: "Substack",
+    date: { iso: post.date, text: formatDate(post.date, lang) },
+    image: post.image,
+    placeholder: "Substack",
   };
 }
 

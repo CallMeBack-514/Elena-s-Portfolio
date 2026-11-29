@@ -117,3 +117,35 @@ async function posts() {
 export async function publishedPosts(): Promise<Post[]> {
   return publishedInOrder(await posts());
 }
+
+export type SubstackPost = Awaited<ReturnType<typeof substackPosts>>[number];
+
+async function substackPosts() {
+  const all = (await getCollection("artSubstack")).map((entry) => ({
+    ...entry.data,
+    id: entry.id,
+  }));
+  assertUniqueOrder(all);
+  return all;
+}
+
+/** Every Published Substack Post, in Elena's Order (Art › Substack). */
+export async function publishedSubstackPosts(): Promise<SubstackPost[]> {
+  return publishedInOrder(await substackPosts());
+}
+
+export type Photo = Awaited<ReturnType<typeof photos>>[number];
+
+async function photos() {
+  const all = (await getCollection("artModeleVivant")).map((entry) => ({
+    ...entry.data,
+    id: entry.id,
+  }));
+  assertUniqueOrder(all);
+  return all;
+}
+
+/** Every Published Photo, in Elena's Order (Art › Modèle vivant). */
+export async function publishedPhotos(): Promise<Photo[]> {
+  return publishedInOrder(await photos());
+}

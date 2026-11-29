@@ -256,3 +256,36 @@ export function publishedInOrder<E extends { status: string; order: number }>(
 export function previewOf<E>(entries: readonly E[]): E[] {
   return entries.slice(0, 3);
 }
+
+/**
+ * A Substack Post (GLOSSARY: Subsection "Substack", under Art): one of
+ * Elena's imported Substack posts, shown as a Card (like an Article) —
+ * title, Description, date, cover image, linking out to Substack. Its own
+ * schema, not a reuse of articleSchema, since the two are expected to
+ * diverge (no Outlet filter, no Original language here).
+ */
+export function substackPostSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    workTitle: text,
+    url: z.url({ protocol: /^https$/, hostname: /(^|\.)substack\.com$/ }),
+    date: z.iso.date(),
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+    image: image.optional(),
+  });
+}
+
+/**
+ * A Photo (GLOSSARY: Subsection "Modèle vivant", under Art): one life-model
+ * photo in a Pinterest-style grid. `image` is required — unlike every other
+ * Entry kind, a Photo with no image has nothing to show.
+ */
+export function photoSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    image,
+    caption: entryLocalized.optional(),
+  });
+}

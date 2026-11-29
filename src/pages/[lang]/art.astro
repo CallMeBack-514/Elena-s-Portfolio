@@ -1,0 +1,58 @@
+---
+// The Art Section page: two Subsections, Substack (Cards, like Articles)
+// and Modèle vivant (a Pinterest-style photo grid, empty until Elena's
+// photos arrive).
+import SectionPage from "../../layouts/SectionPage.astro";
+import EntryCard from "../../components/EntryCard.astro";
+import { Picture } from "astro:assets";
+import { LANGUAGES, type Language } from "../../lib/languages";
+import { publishedSubstackPosts, publishedPhotos } from "../../lib/content";
+import { substackPostCard } from "../../lib/cards";
+import { t } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const [substackPosts, photos] = await Promise.all([publishedSubstackPosts(), publishedPhotos()]);
+const substackCards = substackPosts.map((post) => substackPostCard(post, lang));
+---
+
+<SectionPage lang={lang} section="art" path="art/">
+  <section class="art-subsection" aria-labelledby="art-substack-heading">
+    <h2 id="art-substack-heading">{t(lang, "art.substack")}</h2>
+    {substackCards.length > 0 ? (
+      <ul class="cards">
+        {substackCards.map((card) => (
+          <li>
+            <EntryCard card={card} lang={lang} level={3} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="soon">{t(lang, "comingSoon")}</p>
+    )}
+  </section>
+
+  <section class="art-subsection" aria-labelledby="art-modele-vivant-heading">
+    <h2 id="art-modele-vivant-heading">{t(lang, "art.modeleVivant")}</h2>
+    {photos.length > 0 ? (
+      <div class="photo-grid">
+        {photos.map((photo) => (
+          <div class="photo-grid-item">
+            <Picture
+              src={photo.image}
+              formats={["avif", "webp"]}
+              widths={[400, 800]}
+              sizes="(max-width: 640px) 100vw, 50vw"
+              alt=""
+            />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="soon">{t(lang, "art.noPhotosYet")}</p>
+    )}
+  </section>
+</SectionPage>

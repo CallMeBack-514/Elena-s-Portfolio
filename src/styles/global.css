@@ -794,6 +794,53 @@ section {
   margin: 0 0 30px;
 }
 
+/* Art page: two Subsections, each with its own heading. */
+.art-subsection + .art-subsection {
+  margin-top: 56px;
+}
+
+.art-subsection > h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Modèle vivant: a Pinterest-style masonry grid, via CSS columns — no JS,
+   no fixed row heights, handles photos of any aspect ratio. */
+.photo-grid {
+  column-count: 2;
+  column-gap: 16px;
+}
+
+.photo-grid-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+}
+
+.photo-grid-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 820px) {
+  .photo-grid {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .photo-grid {
+    column-count: 1;
+  }
+}
+
 .filter ul {
   list-style: none;
   margin: 0;
