@@ -108,7 +108,7 @@ to cut. Shipping a good site for Elena is still the result that matters.
 - Analytics of our own. We collect no Visitor data. Third-party embeds may
   track Visitors; that is accepted (ADR-0009).
 - Self-hosted video: video stays on YouTube or Radio-Canada.
-- A custom domain. The site lives on a free `*.pages.dev` subdomain.
+- A custom domain. The site lives on a free `*.workers.dev` subdomain.
 - Search, or tag filtering beyond the Outlet filter.
 - A second sign-in factor (see ADR-0004).
 

@@ -44,13 +44,22 @@ disables scheduled workflows in public repos after 60 days without commits.
 
 ## Hosting / deployment
 
-| Thing               | Version / plan | Why                                                                                                                                                                                                                                                                             |
-| ------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cloudflare Pages    | Free plan      | Free plan permits commercial use (Vercel's Hobby plan does not — ADR-0002), unlimited bandwidth, 500 builds/month, a preview deployment per PR, Astro support. Portal routes run as Cloudflare functions, which cannot reach internal network addresses (relevant to ADR-0005). |
-| @astrojs/cloudflare | 14.4.3         | Adapter for the Portal's per-request routes. Peer-requires `astro@^7.4.0` (satisfied) and `wrangler@^4.125.0`. Installed in build step 3, not before. 14.4.3 was chosen as the newest release more than two weeks old on 2026-11-16.                                            |
+| Thing               | Version / plan | Why                                                                                                                                                                                                                                                                                                      |
+| ------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare Workers  | Free plan      | Free plan permits commercial use (Vercel's Hobby plan does not — ADR-0002), unlimited bandwidth, Astro support. Static assets are served straight from `dist/` (25 MiB per file, 20 000 files). Portal routes will run as Workers, which cannot reach internal network addresses (relevant to ADR-0005). |
+| @astrojs/cloudflare | 14.4.3         | Adapter for the Portal's per-request routes. Peer-requires `astro@^7.4.0` (satisfied) and `wrangler@^4.125.0`. Installed in build step 3, not before. 14.4.3 was chosen as the newest release more than two weeks old on 2026-11-16.                                                                     |
 
-Address: a free `*.pages.dev` subdomain (intended: `elena-meyer.pages.dev`,
-confirmed when the Cloudflare project is created). No custom domain.
+Address: a free `*.workers.dev` subdomain —
+`elena-meyer.alexandre-diaz-rta.workers.dev`, first deployed 2026-12-01. No
+custom domain.
+
+The static site is served by **Workers static assets** (`wrangler.jsonc`
+points at `dist/`; no worker script), rather than Pages: Cloudflare now
+directs new static projects to Workers, and the free-plan reasoning in
+ADR-0002 holds either way. The per-file asset cap is 25 MiB, which is why
+the Thèse documentary audio is encoded at 96 kbps (23 MB, was 30 MB).
+@astrojs/cloudflare is still only needed in build step 3, for the Portal's
+per-request routes.
 
 ## Auth, database, storage (planned — installed in build step 3)
 

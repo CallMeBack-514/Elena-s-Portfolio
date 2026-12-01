@@ -52,23 +52,27 @@ changes.
 
 ## Deploying
 
-The site is hosted on **Cloudflare Pages** (free plan, ADR-0002), connected
-to this GitHub repository. Setting it up is a one-off, by hand, in the
-Cloudflare dashboard:
+The site is hosted on **Cloudflare Workers static assets** (free plan; ADR-0002
+chose Cloudflare over Vercel, and Workers is where Cloudflare now points static
+sites). The deploy is configured by `wrangler.jsonc`, which serves `dist/`
+directly — there is no worker script, so this stays a purely static site.
 
-1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, and
-   pick this repository.
-2. Project name: `elena-meyer`, which gives `elena-meyer.pages.dev`. If that
-   name is taken, see step 5.
-3. Build settings: framework preset **Astro**, build command
-   `npm run build`, output directory `dist`, production branch `main`.
-   Cloudflare reads the Node version from `.nvmrc`. No environment variables
-   or secrets are needed.
-4. Save and deploy. From then on:
-   - every pull request gets its own **preview URL**, posted on the PR;
-   - every merge to `main` deploys to `elena-meyer.pages.dev`.
-5. If the address is not `elena-meyer.pages.dev`, update `site` in
-   `astro.config.mjs` and `SITE_ORIGIN` in `src/config/site.ts` to match.
+Deploy from a checkout:
+
+```bash
+npx wrangler login     # once per machine, opens the browser
+npm run build
+npx wrangler deploy
+```
+
+That publishes to `https://elena-meyer.alexandre-diaz-rta.workers.dev`. If the
+address ever changes (a custom domain, a different account), update `site` in
+`astro.config.mjs` and `SITE_ORIGIN` in `src/config/site.ts` to match — they
+feed every canonical URL, `hreflang` and Open Graph tag, and
+`tests/e2e/metadata.spec.ts` asserts against `SITE_ORIGIN`.
+
+Deploys are manual today. Wiring **Workers Builds** to this repository in the
+Cloudflare dashboard would deploy each merge to `main` automatically.
 
 **Before launch, nothing is indexed.** While `LAUNCHED` is `false` in
 `src/config/site.ts`:
@@ -77,8 +81,9 @@ Cloudflare dashboard:
 - the build writes `dist/_headers` so every response carries
   `X-Robots-Tag: noindex, nofollow`.
 
-Check a deployment with `curl -sI https://elena-meyer.pages.dev/fr/`. The
-site is unlisted, not locked: anyone with the address can open it.
+Check a deployment with
+`curl -sI https://elena-meyer.alexandre-diaz-rta.workers.dev/fr/`. The site is
+unlisted, not locked: anyone with the address can open it.
 
 **Launching** happens through `/sdd-release`, after build step 2b, once
 `npm run check:launch` passes. Flip `LAUNCHED` to `true` in its own PR.
