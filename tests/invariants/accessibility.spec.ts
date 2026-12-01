@@ -12,7 +12,10 @@ async function stayOnRoot(page: Page) {
   await page.route(/\/$/, async (route) => {
     if (new URL(route.request().url()).pathname !== ROOT) return route.continue();
     const response = await route.fetch();
-    const html = (await response.text()).replace(/<script type="module">[\s\S]*?<\/script>/g, "");
+    const html = (await response.text()).replace(
+      /<script type="module">[\s\S]*?<\/script\s*>/gi,
+      "",
+    );
     await route.fulfill({ response, body: html });
   });
 }
@@ -41,7 +44,7 @@ test("the bare address without its scripts has no accessibility violations", asy
   await page.route(/\/$/, async (route) => {
     if (new URL(route.request().url()).pathname !== ROOT) return route.continue();
     const response = await route.fetch();
-    const html = (await response.text()).replace(/<script\b[\s\S]*?<\/script>/g, "");
+    const html = (await response.text()).replace(/<script\b[\s\S]*?<\/script\s*>/gi, "");
     await route.fulfill({ response, body: html });
   });
   await page.goto(ROOT);

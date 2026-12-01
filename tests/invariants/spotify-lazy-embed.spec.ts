@@ -32,10 +32,11 @@ test("Spotify is requested only after an embedded Episode or Appearance is opene
 
     const spotifyRequest = page.waitForRequest((request) => toSpotify(request.url()));
     await firstEmbedded.click();
-    await expect(page.locator("[data-spotify-episode-id] iframe").first()).toHaveAttribute(
-      "src",
-      new RegExp(`^${SPOTIFY_ORIGIN}/embed/episode/`),
-    );
+    const iframeSrc = await page
+      .locator("[data-spotify-episode-id] iframe")
+      .first()
+      .getAttribute("src");
+    expect(iframeSrc?.startsWith(`${SPOTIFY_ORIGIN}/embed/episode/`)).toBe(true);
     // Resolves once a Spotify request actually fires; times out (failing the
     // test) if opening it never triggers one.
     await spotifyRequest;
