@@ -13,6 +13,9 @@ const SPOTIFY_ORIGIN = "https://open.spotify.com";
 test("Spotify is requested only after an embedded Episode or Appearance is opened", async ({
   browser,
 }) => {
+  // Walks every built page to networkidle; the default 30s stopped being
+  // enough once the Sections filled up with real images and media.
+  test.setTimeout(180_000);
   const context = await browser.newContext();
   const page = await context.newPage();
   const toSpotify = (url: string) => new URL(url).origin === SPOTIFY_ORIGIN;
