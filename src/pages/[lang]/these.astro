@@ -138,7 +138,8 @@ const THESE_AUDIO_DURATION_SECONDS = 1955;
   for (const container of document.querySelectorAll<HTMLElement>(".player")) {
     container.addEventListener("waveformplayer:load", () => {
       const speedControl = container.querySelector(".waveform-speed");
-      if (!speedControl || speedControl.previousElementSibling?.classList.contains("player-skip")) return;
+      if (!speedControl || speedControl.previousElementSibling?.classList.contains("player-skip"))
+        return;
       const back = makeSkipButton(-15, container.dataset.back15Label ?? "");
       const forward = makeSkipButton(15, container.dataset.forward15Label ?? "");
       speedControl.before(back, forward);

@@ -26,7 +26,13 @@ const { posts, lang, compact = false } = Astro.props;
     <li class="web-card">
       <div class="web-card-media video-cover">
         {post.image ? (
-          <Picture src={post.image} formats={["avif", "webp"]} widths={[300, 600]} sizes="(max-width: 480px) 50vw, (max-width: 820px) 33vw, 25vw" alt="" />
+          <Picture
+            src={post.image}
+            formats={["avif", "webp"]}
+            widths={[300, 600]}
+            sizes="(max-width: 480px) 50vw, (max-width: 820px) 33vw, 25vw"
+            alt=""
+          />
         ) : (
           <div class="card-placeholder" aria-hidden="true">
             <span>Instagram</span>

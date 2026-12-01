@@ -78,8 +78,18 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
     <Font cssVariable="--font-display" preload={[{ weight: "600", style: "normal" }]} />
   </head>
   <body>
-    <div class="bg-corner bg-corner-tl" aria-hidden="true" transition:persist transition:animate="none"></div>
-    <div class="bg-corner bg-corner-tr" aria-hidden="true" transition:persist transition:animate="none"></div>
+    <div
+      class="bg-corner bg-corner-tl"
+      aria-hidden="true"
+      transition:persist
+      transition:animate="none"
+    ></div>
+    <div
+      class="bg-corner bg-corner-tr"
+      aria-hidden="true"
+      transition:persist
+      transition:animate="none"
+    ></div>
     <div class="bg-band-bottom" aria-hidden="true" transition:persist transition:animate="none">
       <div class="bg-corner-bl"></div>
       <div class="bg-corner-br"></div>
@@ -109,7 +119,11 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
         </div>
       </div>
     </header>
-    <SiteNav lang={lang} current={isMain ? "home" : section} currentKind={isMain ? "page" : sectionCurrent} />
+    <SiteNav
+      lang={lang}
+      current={isMain ? "home" : section}
+      currentKind={isMain ? "page" : sectionCurrent}
+    />
     <main transition:name="content" transition:animate={pageFade}>
       <slot />
     </main>

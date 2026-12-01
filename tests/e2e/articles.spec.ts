@@ -47,8 +47,10 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL("/en/articles/");
     await here.getByRole("link", { name: "All" }).click();
     await expect(page).toHaveURL("/en/articles/all/");
-    await expect(page.getByRole("navigation", { name: "Filter by outlet" }).getByRole("link", {
-      name: "All",
-    })).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("navigation", { name: "Filter by outlet" }).getByRole("link", {
+        name: "All",
+      }),
+    ).toHaveAttribute("aria-current", "page");
   });
 });

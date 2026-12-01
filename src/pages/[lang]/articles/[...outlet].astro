@@ -44,10 +44,12 @@ const outlets = [...new Set(all.map((a) => a.outlet))].sort((a, b) => {
   return a.localeCompare(b, lang);
 });
 const isAll = current === ALL_SLUG;
-const outletName = current === undefined ? DEFAULT_OUTLET : outlets.find((o) => outletSlug(o) === current);
+const outletName =
+  current === undefined ? DEFAULT_OUTLET : outlets.find((o) => outletSlug(o) === current);
 const shown = isAll ? all : all.filter((a) => a.outlet === outletName);
 const base = `/${lang}/articles/`;
-const outletHref = (outlet: string) => (outlet === DEFAULT_OUTLET ? base : `${base}${outletSlug(outlet)}/`);
+const outletHref = (outlet: string) =>
+  outlet === DEFAULT_OUTLET ? base : `${base}${outletSlug(outlet)}/`;
 ---
 
 <SectionPage
@@ -67,7 +69,10 @@ const outletHref = (outlet: string) => (outlet === DEFAULT_OUTLET ? base : `${ba
         </li>
         {outlets.map((outlet) => (
           <li>
-            <a href={outletHref(outlet)} aria-current={!isAll && outlet === outletName ? "page" : undefined}>
+            <a
+              href={outletHref(outlet)}
+              aria-current={!isAll && outlet === outletName ? "page" : undefined}
+            >
               {outlet}
             </a>
           </li>

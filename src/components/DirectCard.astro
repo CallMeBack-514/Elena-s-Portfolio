@@ -57,7 +57,13 @@ const {
     <button type="button" class="direct-trigger" aria-label={playLabel}></button>
   </div>
   <div class="direct-player" hidden>
-    <VideoPlayer lang={lang} src={video} poster={image?.src} width={videoWidth} height={videoHeight} />
+    <VideoPlayer
+      lang={lang}
+      src={video}
+      poster={image?.src}
+      width={videoWidth}
+      height={videoHeight}
+    />
   </div>
   <p class="kicker">{kicker}</p>
   <h2 class="card-title">
@@ -80,17 +86,19 @@ const {
   // every client-side navigation (the ClientRouter swaps <main> without
   // reloading), picking up whichever fresh, unbound cards the new page has.
   function initDirectCards() {
-    document.querySelectorAll<HTMLElement>(".direct-card:not([data-direct-ready])").forEach((card) => {
-      card.dataset.directReady = "true";
-      const trigger = card.querySelector<HTMLButtonElement>(".direct-trigger");
-      const player = card.querySelector<HTMLElement>(".direct-player");
-      trigger?.addEventListener("click", () => {
-        if (!player) return;
-        player.hidden = false;
-        card.classList.add("is-playing");
-        player.querySelector("video")?.play();
+    document
+      .querySelectorAll<HTMLElement>(".direct-card:not([data-direct-ready])")
+      .forEach((card) => {
+        card.dataset.directReady = "true";
+        const trigger = card.querySelector<HTMLButtonElement>(".direct-trigger");
+        const player = card.querySelector<HTMLElement>(".direct-player");
+        trigger?.addEventListener("click", () => {
+          if (!player) return;
+          player.hidden = false;
+          card.classList.add("is-playing");
+          player.querySelector("video")?.play();
+        });
       });
-    });
   }
   document.addEventListener("astro:page-load", initDirectCards);
 </script>

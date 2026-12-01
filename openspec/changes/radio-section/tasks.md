@@ -100,7 +100,7 @@
       consumed by the one shared `src/scripts/spotify-embed.ts` script — a
       second Section-scoped file would just re-prove the same mechanism.
       Updated in `tests/invariants/README.md`. Verify: `npm run
-  test:invariants` passes (confirmed: no Spotify request before
+test:invariants` passes (confirmed: no Spotify request before
       opening, on any page, across all 34 built pages); not re-verified by
       hand against a forced-open Radio fixture specifically, since Radio
       has no real embedded Appearance yet — the forced-open regression

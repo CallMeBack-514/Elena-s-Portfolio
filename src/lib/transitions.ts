@@ -8,7 +8,13 @@ const sectionFade = {
   old: { name: "section-fade-out", duration: HALF, easing: "ease", fillMode: "both" },
   // Unlike `duration`, Astro writes `delay` to CSS as-is, with no unit
   // conversion — a bare number here would render invalid, ignored CSS.
-  new: { name: "section-fade-in", duration: HALF, delay: `${HALF}ms`, easing: "ease", fillMode: "both" },
+  new: {
+    name: "section-fade-in",
+    duration: HALF,
+    delay: `${HALF}ms`,
+    easing: "ease",
+    fillMode: "both",
+  },
 };
 
 export const pageFade = { forwards: sectionFade, backwards: sectionFade };

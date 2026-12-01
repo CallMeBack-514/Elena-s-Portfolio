@@ -45,54 +45,54 @@ const Heading = `h${level}` as const;
     <Heading class="show-preview-name">{show.title}</Heading>
   </a>
 ) : (
-<article class="show-block">
-  <a
-    class="show-media card-media"
-    href={`https://open.spotify.com/show/${show.spotifyShowId}`}
-    target="_blank"
-    rel="noopener"
-  >
-    {show.image ? (
-      <Picture
-        src={show.image}
-        formats={["avif", "webp"]}
-        widths={[300, 600]}
-        sizes="(max-width: 620px) 100vw, 260px"
-        alt=""
-      />
-    ) : (
-      <div class="card-placeholder" aria-hidden="true">
-        <span>{t(lang, "section.balados")}</span>
+  <article class="show-block">
+    <a
+      class="show-media card-media"
+      href={`https://open.spotify.com/show/${show.spotifyShowId}`}
+      target="_blank"
+      rel="noopener"
+    >
+      {show.image ? (
+        <Picture
+          src={show.image}
+          formats={["avif", "webp"]}
+          widths={[300, 600]}
+          sizes="(max-width: 620px) 100vw, 260px"
+          alt=""
+        />
+      ) : (
+        <div class="card-placeholder" aria-hidden="true">
+          <span>{t(lang, "section.balados")}</span>
+        </div>
+      )}
+    </a>
+    <div class="show-content">
+      <div class="show-header">
+        <Heading class="show-title">
+          <span class="show-title-icon" aria-hidden="true"></span>
+          {show.title}
+        </Heading>
+        <p class="show-languages">{inLang(show.languages, lang)}</p>
       </div>
-    )}
-  </a>
-  <div class="show-content">
-    <div class="show-header">
-      <Heading class="show-title">
-        <span class="show-title-icon" aria-hidden="true"></span>
-        {show.title}
-      </Heading>
-      <p class="show-languages">{inLang(show.languages, lang)}</p>
+      <p class="show-desc">{inLang(show.description, lang)}</p>
+      <ul class="episode-list">
+        {show.episodes.map((episode) => (
+          <li>
+            <details class="episode" data-spotify-episode-id={episode.spotifyEpisodeId}>
+              <summary>
+                <span class="episode-title">{episode.title}</span>
+                <span class="episode-meta">
+                  {formatDate(episode.date, lang)} · {episode.durationMinutes} min
+                </span>
+              </summary>
+              <p class="episode-desc">{inLang(episode.description, lang)}</p>
+              <div class="episode-embed"></div>
+            </details>
+          </li>
+        ))}
+      </ul>
     </div>
-    <p class="show-desc">{inLang(show.description, lang)}</p>
-    <ul class="episode-list">
-      {show.episodes.map((episode) => (
-        <li>
-          <details class="episode" data-spotify-episode-id={episode.spotifyEpisodeId}>
-            <summary>
-              <span class="episode-title">{episode.title}</span>
-              <span class="episode-meta">
-                {formatDate(episode.date, lang)} · {episode.durationMinutes} min
-              </span>
-            </summary>
-            <p class="episode-desc">{inLang(episode.description, lang)}</p>
-            <div class="episode-embed"></div>
-          </details>
-        </li>
-      ))}
-    </ul>
-  </div>
-</article>
+  </article>
 )}
 
 <script>

@@ -230,7 +230,11 @@ const linkAppearance = {
   title: "Meta et le ban des comptes LGBTQ+ : Elena Meyer",
   show: "Phare Ouest",
   date: "2026-10-30",
-  description: { fr: tr("Un segment radio."), en: tr("A radio segment."), it: tr("Un segmento radio.") },
+  description: {
+    fr: tr("Un segment radio."),
+    en: tr("A radio segment."),
+    it: tr("Un segmento radio."),
+  },
   url: "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2517056/meta-et-ban-comptes-lgbtq-elena-meyer",
 };
 
@@ -238,7 +242,11 @@ const embedAppearance = {
   title: "On air with CIBL",
   show: "Morning Brew",
   date: "2026-10-01",
-  description: { fr: tr("Un segment radio."), en: tr("A radio segment."), it: tr("Un segmento radio.") },
+  description: {
+    fr: tr("Un segment radio."),
+    en: tr("A radio segment."),
+    it: tr("Un segmento radio."),
+  },
   spotifyEpisodeId: "35ruSaqU18xLtJopMmjQh1",
 };
 
