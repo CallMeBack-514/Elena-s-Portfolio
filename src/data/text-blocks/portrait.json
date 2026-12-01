@@ -8,14 +8,27 @@
   "bio": [
     {
       "fr": {
-        "value": "À Radio-Canada depuis 2024. Collaboratrice au Devoir, voix de balados à Montréal et chercheuse en journalisme à l'Université Concordia, où elle prépare un documentaire audio participatif sur la scène rave."
+        "value": "Journaliste multiplateforme passionnée par la vie des idées, les luttes pour un monde plus juste et la recherche des plaisirs."
       },
       "en": {
-        "value": "At Radio-Canada since 2024. Contributor to Le Devoir, podcast voice in Montréal and journalism researcher at Concordia University, where she is preparing a participatory audio documentary on the rave scene.",
+        "value": "Multiplatform journalist passionate about the life of ideas, struggles for a more just world and the pursuit of pleasure.",
         "reviewed": false
       },
       "it": {
-        "value": "A Radio-Canada dal 2024. Collaboratrice di Le Devoir, voce di podcast a Montréal e ricercatrice in giornalismo alla Concordia University, dove prepara un documentario audio partecipativo sulla scena rave.",
+        "value": "Giornalista multipiattaforma appassionata della vita delle idee, delle lotte per un mondo più giusto e della ricerca dei piaceri.",
+        "reviewed": false
+      }
+    },
+    {
+      "fr": {
+        "value": "Elle s'intéresse particulièrement aux mouvements sociaux, aux cultures alternatives et à la politique. Diplômée de McGill et de Concordia, elle a d'abord travaillé comme recherchiste en radio et en télévision à Montréal, avant d'intégrer le Programme reporter multiplateforme (PRM) à Toronto. Elle vit aujourd'hui entre les deux villes."
+      },
+      "en": {
+        "value": "She is especially interested in social movements, alternative cultures and politics. A graduate of McGill and Concordia, she first worked as a researcher in radio and television in Montréal, before joining the Multiplatform Reporter Program (PRM) in Toronto. She now lives between the two cities.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Si interessa in particolare ai movimenti sociali, alle culture alternative e alla politica. Laureata alla McGill e alla Concordia, ha lavorato dapprima come ricercatrice in radio e in televisione a Montréal, prima di entrare nel Programme reporter multiplateforme (PRM) a Toronto. Oggi vive tra le due città.",
         "reviewed": false
       }
     }
@@ -24,5 +37,27 @@
     "fr": { "value": "Par Elena Meyer · Toronto" },
     "en": { "value": "By Elena Meyer · Toronto", "reviewed": false },
     "it": { "value": "Di Elena Meyer · Toronto", "reviewed": false }
+  },
+  "coverPhoto": {
+    "src": "/images/portrait-studio.webp",
+    "alt": {
+      "fr": { "value": "Un microphone de studio sur une perche, devant une console de mixage" },
+      "en": {
+        "value": "A studio microphone on a boom arm, in front of a mixing console",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un microfono da studio su un'asta, davanti a una console di missaggio",
+        "reviewed": false
+      }
+    }
+  },
+  "photo": {
+    "src": "/images/portrait-elena.webp",
+    "alt": {
+      "fr": { "value": "Portrait d'Elena Meyer" },
+      "en": { "value": "Portrait of Elena Meyer", "reviewed": false },
+      "it": { "value": "Ritratto di Elena Meyer", "reviewed": false }
+    }
   }
 }

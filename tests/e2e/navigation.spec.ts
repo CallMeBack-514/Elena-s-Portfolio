@@ -4,33 +4,107 @@ import { expect, test, type Page } from "@playwright/test";
 const PHONE = { width: 360, height: 740 };
 const nav = (page: Page) => page.locator("nav.nav");
 const menuButton = (page: Page) => nav(page).locator(".menu-toggle");
+const FR_NAV = [
+  "Accueil",
+  "Articles",
+  "Radio",
+  "Télé",
+  "Balados",
+  "Web",
+  "Thèse",
+  "Art",
+  "À propos",
+];
 
-test("the nav links to the Section pages, in order, with the accent colour", async ({ page }) => {
-  await page.goto("/fr/");
+test("the nav starts with Home, then links to every Section page in order", async ({ page }) => {
+  await page.goto("/en/");
   const links = nav(page).getByRole("link");
-  await expect(links).toHaveText(["Articles", "Télé", "Balados", "Thèse", "Art"]);
+  const names = await links.evaluateAll((els) =>
+    els.map((el) => el.getAttribute("aria-label") ?? el.textContent?.trim()),
+  );
+  expect(names).toEqual([
+    "Home",
+    "Articles",
+    "Radio",
+    "TV",
+    "Podcasts",
+    "Web",
+    "Thesis",
+    "Art",
+    "About",
+  ]);
   const hrefs = await links.evaluateAll((els) => els.map((el) => el.getAttribute("href")));
-  expect(hrefs).toEqual(["/fr/articles/", "/fr/tele/", "/fr/balados/", "/fr/these/", "/fr/art/"]);
+  expect(hrefs).toEqual(
+    ["", "articles/", "radio/", "tele/", "balados/", "web/", "these/", "art/", "about/"].map(
+      (p) => `/en/${p}`,
+    ),
+  );
 });
 
-test("on an Outlet filter page, only the Articles link is marked current", async ({ page }) => {
+test("Home is the only current link on the Main page, and shows the pill", async ({ page }) => {
+  await page.goto("/fr/");
+  const current = nav(page).locator("[aria-current]");
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveAttribute("aria-current", "page");
+  await expect(current).toHaveAccessibleName("Accueil");
+  await expect(current.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  expect(await current.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
+    "rgba(0, 0, 0, 0)",
+  );
+});
+
+test("on a Section page its link is the current page, with the pill and no underline", async ({
+  page,
+}) => {
+  await page.goto("/fr/articles/");
+  const current = nav(page).locator("[aria-current]");
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveAttribute("aria-current", "page");
+  await expect(current).toHaveText("Articles");
+  const style = await current.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { background: s.backgroundColor, line: s.textDecorationLine };
+  });
+  expect(style.background).not.toBe("rgba(0, 0, 0, 0)");
+  expect(style.line).toBe("none");
+});
+
+test("on an Outlet filter page, only the Articles link is marked, as the location", async ({
+  page,
+}) => {
   await page.goto("/fr/articles/le-devoir/");
-  const current = nav(page).locator('[aria-current="page"]');
+  const current = nav(page).locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveText("Articles");
+  await expect(current).toHaveAttribute("aria-current", "location");
 });
 
-test("the Main page marks no Section as current", async ({ page }) => {
-  await page.goto("/en/");
-  await expect(nav(page).locator("[aria-current]")).toHaveCount(0);
-});
+test("Home leads to the Main page; the masthead name is neither a link nor a heading", async ({
+  page,
+}) => {
+  await page.goto("/it/articles/");
+  const mast = page.locator(".mast");
+  await expect(mast.getByRole("link")).toHaveCount(0);
+  await expect(mast.getByRole("heading")).toHaveCount(0);
+  await expect(mast.getByText("Elena Meyer")).toBeVisible();
 
-test("the masthead name links to the Main page, and is not a heading there", async ({ page }) => {
   await page.goto("/en/these/");
-  const home = page.locator(".mast").getByRole("link", { name: "Elena Meyer" });
-  await expect(page.locator(".mast h1")).toHaveCount(0);
-  await home.click();
+  await nav(page).getByRole("link", { name: "Home", exact: true }).click();
   await expect(page).toHaveURL("/en/");
+});
+
+test("the nav has one thin rule under it and none above", async ({ page }) => {
+  await page.goto("/fr/");
+  const frame = await page.locator(".nav .wrap > div").evaluate((el) => {
+    const s = getComputedStyle(el);
+    return {
+      bottom: s.borderBottomStyle,
+      bottomWidth: s.borderBottomWidth,
+      top: s.borderTopStyle,
+      shadow: s.boxShadow,
+    };
+  });
+  expect(frame).toEqual({ bottom: "solid", bottomWidth: "1px", top: "none", shadow: "none" });
 });
 
 test.describe("on a phone", () => {
@@ -45,7 +119,7 @@ test.describe("on a phone", () => {
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
     await expect(button).toHaveAccessibleName("Fermer le menu");
-    for (const name of ["Articles", "Télé", "Balados", "Thèse", "Art"]) {
+    for (const name of FR_NAV) {
       await expect(nav(page).getByRole("link", { name, exact: true })).toBeVisible();
     }
     const box = await nav(page).boundingBox();

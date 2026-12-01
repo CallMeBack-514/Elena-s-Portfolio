@@ -1,0 +1,104 @@
+---
+// A Direct, shown like an EntryCard — same cover, circular play button and
+// hover animation as a Clip (spec: entry-cards' video-cover, built "for
+// télé, future") — but played inline on click instead of linking out:
+// nothing hosts these but us, so there's nothing to link to (see
+// src/lib/entries.ts's directSchema comment).
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { Language } from "../lib/languages";
+import VideoPlayer from "./VideoPlayer.astro";
+
+interface Props {
+  lang: Language;
+  kicker: string;
+  title: string;
+  description: string;
+  outlet: string;
+  date: { iso: string; text: string };
+  image?: ImageMetadata;
+  video: string;
+  videoWidth: number;
+  videoHeight: number;
+  playLabel: string;
+}
+
+const {
+  lang,
+  kicker,
+  title,
+  description,
+  outlet,
+  date,
+  image,
+  video,
+  videoWidth,
+  videoHeight,
+  playLabel,
+} = Astro.props;
+---
+
+<article class="card direct-card">
+  <div class="card-media video-cover">
+    {image ? (
+      <Picture
+        src={image}
+        formats={["avif", "webp"]}
+        widths={[400, 800]}
+        sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 400px"
+        alt=""
+      />
+    ) : (
+      <div class="card-placeholder" aria-hidden="true">
+        <span>{kicker}</span>
+      </div>
+    )}
+    <div class="play-button" aria-hidden="true"></div>
+    <button type="button" class="direct-trigger" aria-label={playLabel}></button>
+  </div>
+  <div class="direct-player" hidden>
+    <VideoPlayer
+      lang={lang}
+      src={video}
+      poster={image?.src}
+      width={videoWidth}
+      height={videoHeight}
+    />
+  </div>
+  <p class="kicker">{kicker}</p>
+  <h2 class="card-title">
+    <span class="card-title-text">{title}</span>
+  </h2>
+  {description && <p class="card-desc">{description}</p>}
+  <p class="card-meta">
+    <span>{outlet}</span>
+    <span aria-hidden="true">·</span>
+    <time datetime={date.iso}>{date.text}</time>
+  </p>
+</article>
+
+<script>
+  // Swaps the still cover for the real player and starts it, instead of
+  // navigating anywhere — the whole reason this is a Direct and not a Clip
+  // Card. Astro dedupes this identical module script across every
+  // DirectCard instance on the page, so it only runs once; the per-card
+  // `data-direct-ready` flag is what makes it safe to call again after
+  // every client-side navigation (the ClientRouter swaps <main> without
+  // reloading), picking up whichever fresh, unbound cards the new page has.
+  function initDirectCards() {
+    document
+      .querySelectorAll<HTMLElement>(".direct-card:not([data-direct-ready])")
+      .forEach((card) => {
+        card.dataset.directReady = "true";
+        const trigger = card.querySelector<HTMLButtonElement>(".direct-trigger");
+        const player = card.querySelector<HTMLElement>(".direct-player");
+        trigger?.addEventListener("click", () => {
+          if (!player) return;
+          player.hidden = false;
+          card.classList.add("is-playing");
+          player.querySelector("video")?.play();
+        });
+      });
+  }
+  document.addEventListener("astro:page-load", initDirectCards);
+</script>

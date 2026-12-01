@@ -1,0 +1,120 @@
+---
+// One Station as a full-width block (spec: radio-section, GLOSSARY:
+// Station): cover-or-placeholder, title, language subtitle, Description,
+// and its Appearances as a dérouable list, same shape as Balados'
+// Episodes. An embedded Appearance reveals its own Spotify player on first
+// open (never on load: tests/invariants); a link-only Appearance
+// (Radio-Canada — no embed exists for it) reveals a "Listen here" button
+// instead, opening in a new tab.
+// In `compact` mode (Main page preview), renders as a round logo with the
+// Station's name below it, linking to the Radio section page instead.
+import { Picture } from "astro:assets";
+import type { Language } from "../lib/languages";
+import { inLang, type Station } from "../lib/content";
+import { formatDate } from "../lib/format";
+import { t } from "../i18n/ui";
+
+interface Props {
+  station: Station;
+  lang: Language;
+  /** The title's heading level: 2 under a Section page's h1, 3 under a Main page block's h2. */
+  level: 2 | 3;
+  /** Round logo + name only, linking to the Radio section page (Main page preview). */
+  compact?: boolean;
+}
+
+const { station, lang, level, compact = false } = Astro.props;
+const Heading = `h${level}` as const;
+const visitSiteLabel = t(lang, "radio.visitSite").replace("{station}", station.title);
+---
+
+{compact ? (
+  <a class="station-preview" href={`/${lang}/radio/`}>
+    <span class="station-preview-media">
+      {station.image ? (
+        <Picture
+          src={station.image}
+          formats={["avif", "webp"]}
+          widths={[200, 400]}
+          sizes="160px"
+          alt=""
+        />
+      ) : (
+        <span class="station-preview-icon" aria-hidden="true"></span>
+      )}
+    </span>
+    <Heading class="station-preview-name">{station.title}</Heading>
+  </a>
+) : (
+  <article class="show-block">
+    <a class="show-media card-media" href={station.url} target="_blank" rel="noopener">
+      {station.image ? (
+        <Picture
+          src={station.image}
+          formats={["avif", "webp"]}
+          widths={[300, 600]}
+          sizes="(max-width: 620px) 100vw, 260px"
+          alt=""
+        />
+      ) : (
+        <div class="card-placeholder" aria-hidden="true">
+          <span>{t(lang, "section.radio")}</span>
+        </div>
+      )}
+      <span class="visually-hidden">{visitSiteLabel}</span>
+    </a>
+    <div class="show-content">
+      <div class="show-header">
+        <Heading class="show-title">
+          <span class="station-title-icon" aria-hidden="true"></span>
+          {station.title}
+        </Heading>
+        <p class="show-languages">{inLang(station.languages, lang)}</p>
+      </div>
+      <p class="show-desc">{inLang(station.description, lang)}</p>
+      {station.appearances.length > 0 ? (
+        <ul class="episode-list">
+          {station.appearances.map((appearance) => (
+            <li>
+              <details class="episode" data-spotify-episode-id={appearance.spotifyEpisodeId}>
+                <summary>
+                  <span class="episode-title">{appearance.title}</span>
+                  <span class="episode-meta">
+                    {appearance.show} · {formatDate(appearance.date, lang)}
+                  </span>
+                </summary>
+                <p class="episode-desc">{inLang(appearance.description, lang)}</p>
+                {appearance.spotifyEpisodeId ? (
+                  <div class="episode-embed"></div>
+                ) : (
+                  <a class="listen-button" href={appearance.url} target="_blank" rel="noopener">
+                    {t(lang, "radio.listenHere")}
+                    <svg
+                      class="listen-button-arrow"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M6 18L18 6M9 6h9v9"></path>
+                    </svg>
+                  </a>
+                )}
+              </details>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="soon">{t(lang, "radio.noAppearances")}</p>
+      )}
+    </div>
+  </article>
+)}
+
+<script>
+  import { initSpotifyEmbeds } from "../scripts/spotify-embed";
+  document.addEventListener("astro:page-load", initSpotifyEmbeds);
+</script>

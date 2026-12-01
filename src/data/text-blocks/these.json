@@ -6,26 +6,26 @@
     "it": { "value": "M.A. Giornalismo e innovazione · Concordia", "reviewed": false }
   },
   "question": {
-    "fr": { "value": "Comment raconter une communauté avec elle plutôt qu'à son sujet?" },
+    "fr": { "value": "Panique morale : la rave et ses récits médiatiques" },
     "en": {
-      "value": "How can we tell a community's story with it, rather than about it?",
+      "value": "Moral panic: rave and its media narratives",
       "reviewed": false
     },
     "it": {
-      "value": "Come raccontare una comunità insieme a lei, invece che su di lei?",
+      "value": "Panico morale: il rave e i suoi racconti mediatici",
       "reviewed": false
     }
   },
   "summary": {
     "fr": {
-      "value": "Mémoire en recherche-création sur la couverture médiatique de la culture rave à Montréal. Le projet aboutit à un documentaire audio participatif : entrevues, enregistrements de terrain, paysages sonores et narration partagée avec les participantes et participants."
+      "value": "Dans les nuits montréalaises, les soirées techno sont bien plus que des espaces de fête. Pour certains, elles constituent un refuge, un espace de liberté et de construction identitaire. À travers les trajectoires de deux acteurices de la scène rave, ce projet explore les liens entre la musique électronique et la construction de son identité. Le documentaire interroge ce que signifie, aujourd’hui, appartenir à une communauté encore souvent associée aux excès et à la consommation, et qui se construit en marge des normes sociales."
     },
     "en": {
-      "value": "A research-creation thesis on media coverage of rave culture in Montréal. The project leads to a participatory audio documentary: interviews, field recordings, soundscapes and narration shared with the participants.",
+      "value": "In Montréal's nightlife, techno parties are far more than spaces to party. For some, they are a refuge — a space of freedom and identity-building. Through the journeys of two figures from the rave scene, this project explores the links between electronic music and the construction of identity. The documentary asks what it means, today, to belong to a community still often associated with excess and consumption, and built on the margins of social norms.",
       "reviewed": false
     },
     "it": {
-      "value": "Tesi di ricerca-creazione sulla copertura mediatica della cultura rave a Montréal. Il progetto sfocia in un documentario audio partecipativo: interviste, registrazioni sul campo, paesaggi sonori e narrazione condivisa con le e i partecipanti.",
+      "value": "Nelle notti montrealesi, le serate techno sono molto più che semplici spazi di festa. Per alcune persone, rappresentano un rifugio, uno spazio di libertà e di costruzione identitaria. Attraverso i percorsi di due attori e attrici della scena rave, questo progetto esplora i legami tra la musica elettronica e la costruzione della propria identità. Il documentario si interroga su cosa significhi, oggi, appartenere a una comunità ancora spesso associata agli eccessi e al consumo, e che si costruisce ai margini delle norme sociali.",
       "reviewed": false
     }
   },
@@ -56,5 +56,59 @@
     "fr": { "value": "Prévue en 2027" },
     "en": { "value": "Planned for 2027", "reviewed": false },
     "it": { "value": "Prevista nel 2027", "reviewed": false }
-  }
+  },
+  "note": [
+    {
+      "fr": {
+        "value": "Ce documentaire a été réalisé dans le cadre de mon mémoire de maîtrise en journalisme à l'Université Concordia à Montréal, intitulé Repenser la manière dont on couvre les sous-cultures : un audio documentaire sur la scène techno montréalaise."
+      },
+      "en": {
+        "value": "This documentary was produced as part of my Master's thesis in journalism at Concordia University in Montréal, titled Rethinking How We Cover Subcultures: An Audio Documentary on Montréal's Techno Scene.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Questo documentario è stato realizzato nell'ambito della mia tesi di laurea magistrale in giornalismo all'Università Concordia di Montréal, intitolata Ripensare il modo in cui raccontiamo le sottoculture: un documentario sonoro sulla scena techno montrealese.",
+        "reviewed": false
+      }
+    },
+    {
+      "fr": {
+        "value": "Ce projet de recherche-création est né d'une volonté d'expérimenter d'autres façons de raconter les sous-cultures en journalisme, en s'éloignant des représentations souvent réductrices ou stéréotypées qui leur sont consacrées. À travers la forme du documentaire sonore, j'ai cherché à explorer comment raconter une communauté de l'intérieur en tant que journaliste qui ne fait pas partie de cette sous-culture, en accordant une place centrale à celles et ceux qui la font vivre."
+      },
+      "en": {
+        "value": "This research-creation project grew out of a desire to experiment with other ways of telling the stories of subcultures in journalism, moving away from the often reductive or stereotyped representations devoted to them. Through the sound documentary form, I sought to explore how to tell a community's story from the inside as a journalist who is not part of that subculture, giving a central place to the people who bring it to life.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Questo progetto di ricerca-creazione nasce dal desiderio di sperimentare altri modi di raccontare le sottoculture nel giornalismo, allontanandosi dalle rappresentazioni spesso riduttive o stereotipate che vengono loro dedicate. Attraverso la forma del documentario sonoro, ho cercato di esplorare come raccontare una comunità dall'interno, in quanto giornalista che non fa parte di questa sottocultura, dando un posto centrale a coloro che la fanno vivere.",
+        "reviewed": false
+      }
+    },
+    {
+      "fr": {
+        "value": "Le projet repose sur une démarche de création collaborative. Les participants ont été impliqués dans toutes les étapes du processus, de la réflexion initiale à l'enregistrement et au montage, afin d'expérimenter une forme de coécriture et de remettre en question la hiérarchie traditionnelle entre journaliste et sujets."
+      },
+      "en": {
+        "value": "The project rests on a collaborative creative approach. Participants were involved in every stage of the process, from the initial thinking through to recording and editing, in order to experiment with a form of co-authorship and question the traditional hierarchy between journalist and subjects.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il progetto si basa su un approccio di creazione collaborativa. Le persone coinvolte hanno partecipato a tutte le fasi del processo, dalla riflessione iniziale alla registrazione e al montaggio, per sperimentare una forma di coscrittura e rimettere in discussione la gerarchia tradizionale tra giornalista e soggetti.",
+        "reviewed": false
+      }
+    },
+    {
+      "fr": {
+        "value": "Au-delà de la scène techno montréalaise, ce projet interroge ainsi la responsabilité du journalisme lorsqu'il raconte des communautés souvent marginalisées ou peu représentées, et les possibilités d'une pratique documentaire plus participative et attentive à celles et ceux dont elle raconte les histoires."
+      },
+      "en": {
+        "value": "Beyond Montréal's techno scene, this project thus questions journalism's responsibility when telling the stories of communities that are often marginalized or under-represented, and the possibilities of a more participatory documentary practice, attentive to the people whose stories it tells.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Al di là della scena techno montrealese, questo progetto interroga dunque la responsabilità del giornalismo quando racconta comunità spesso marginalizzate o poco rappresentate, e le possibilità di una pratica documentaria più partecipativa e attenta a coloro di cui racconta le storie.",
+        "reviewed": false
+      }
+    }
+  ]
 }

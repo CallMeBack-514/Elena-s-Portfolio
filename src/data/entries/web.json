@@ -1,0 +1,90 @@
+[
+  {
+    "id": "architecture-hostile-reel",
+    "status": "published",
+    "order": 1,
+    "url": "https://www.instagram.com/reel/DgRXbJqxqwg/",
+    "workTitle": "L'architecture de votre ville est-elle hostile ?",
+    "image": "../../assets/entries/web/architecture-hostile-reel.png",
+    "description": {
+      "fr": {
+        "value": "L'architecture hostile est subtile, mais partout. Loin d'être seulement esthétique, le design permet aussi de restreindre certains comportements dans l'espace public. Et si le design de nos villes servait à exclure?",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Hostile architecture is subtle, but everywhere. Far from being merely aesthetic, design is also used to restrict certain behaviours in public space. What if the design of our cities served to exclude?",
+        "reviewed": false
+      },
+      "it": {
+        "value": "L'architettura ostile è sottile, ma onnipresente. Lungi dall'essere solo estetica, il design serve anche a limitare certi comportamenti nello spazio pubblico. E se il design delle nostre città servisse a escludere?",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "meta-penalise-contenus-queers",
+    "status": "published",
+    "order": 2,
+    "url": "https://www.instagram.com/p/DfKoAb2Kj8E/",
+    "workTitle": "Meta pénalise-t-elle les contenus queers? 🏳️‍🌈🏳️‍⚧️",
+    "image": "../../assets/entries/web/meta-penalise-contenus-queers.png",
+    "description": {
+      "fr": {
+        "value": "Des créateurs de la communauté dénoncent la suspension arbitraire de leurs comptes professionnels sur Instagram.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Creators from the community denounce the arbitrary suspension of their professional accounts on Instagram.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Creator della comunità denunciano la sospensione arbitraria dei loro account professionali su Instagram.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "affronter-canicule-sans-vetements",
+    "status": "published",
+    "order": 3,
+    "url": "https://www.instagram.com/p/DcnFIlaKOa3/",
+    "workTitle": "Affronter la canicule sans vêtements",
+    "image": "../../assets/entries/web/affronter-canicule-sans-vetements.png",
+    "description": {
+      "fr": {
+        "value": "Entrevue avec Leslie Pickett, naturiste, sur la vie en camp naturiste pendant la canicule.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Interview with Leslie Pickett, a naturist, on life at a nudist camp during a heat wave.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Intervista a Leslie Pickett, naturista, sulla vita in un campo naturista durante l'ondata di caldo.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "voyager-avec-son-bagage",
+    "status": "published",
+    "order": 4,
+    "url": "https://www.instagram.com/p/DcnEMNtqyDU/",
+    "workTitle": "Voyager avec son « bagage » : le quotidien de voyageurs issus des minorités",
+    "image": "../../assets/entries/web/voyager-avec-son-bagage.png",
+    "description": {
+      "fr": {
+        "value": "Au retour de vacances, les récits de chalets, de camping et de journées au bord du lac ne manquent pas. Mais des barrières culturelles et psychologiques empêchent encore certaines personnes de se sentir à leur place en plein air.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "After a vacation, stories of cottages, camping and days by the lake abound. But cultural and psychological barriers still keep some people from feeling like they belong outdoors.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Al ritorno dalle vacanze, non mancano i racconti di chalet, campeggi e giornate al lago. Ma barriere culturali e psicologiche impediscono ancora a certe persone di sentirsi a proprio agio all'aperto.",
+        "reviewed": false
+      }
+    }
+  }
+]

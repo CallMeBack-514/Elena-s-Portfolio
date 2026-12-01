@@ -44,9 +44,13 @@ covered with no list to update.
 - `accessibility.spec.ts`: zero automatically detectable a11y violations
   (via `@axe-core/playwright`) on **every built page**, in every Language,
   in light and dark. Promoted at `/sdd-init` and extended by
-  `public-site-shell`.
+  `public-site-shell`. Covers 34 pages since `design-revision` (Radio, Web
+  and About added; it was 25).
 - `languages.spec.ts`: every Visitor-facing page exists under `/fr/`,
   `/en/` and `/it/` with a matching `<html lang>` (spec: site-languages).
+  With JavaScript, the bare address never shows the language list before
+  its redirect: checked on every painted frame and at the end of parsing.
+  Added by `design-revision`.
 - `content-languages.test.ts`: a Text block or an Entry Description
   missing a Language, or with an empty one, is rejected and names the
   field. This is what fails the build (ADR-0006). Was `text-blocks.test.ts`;
@@ -54,6 +58,14 @@ covered with no list to update.
 - `external-resources.spec.ts`: pages load nothing from other origins
   except those on its `ALLOWED_ORIGINS` list, which is empty in 2a. Adding
   an origin is a deliberate, spec-level decision.
+- `spotify-lazy-embed.spec.ts`: no request reaches `open.spotify.com` on
+  load, on any built page; opening an embedded Episode (Balados) or
+  Appearance (Radio) is always followed by one. Not Section-specific: both
+  share the same `[data-spotify-episode-id]` mechanism
+  (`src/scripts/spotify-embed.ts`). Verified by hand to fail when a
+  `<details>` is forced open on load instead of by a Visitor. Added by
+  `balados-podcast-section`; generalized from `balados-lazy-embed.spec.ts`
+  by `radio-section`.
 - `prelaunch.spec.ts`: while `LAUNCHED` is false, every page carries a
   robots noindex meta and `dist/_headers` sends `X-Robots-Tag: noindex`. It
   flips to asserting their absence once launched.
@@ -64,9 +76,9 @@ covered with no list to update.
   is shown so the test can't pass vacuously (spec: section-pages). Added
   by `sections-and-articles`.
 - `navigation.spec.ts`: every nav link on every Language's Main page
-  reaches its Section page. On a phone, the menu keeps keyboard focus,
+  (the home icon, the Section pages and About) reaches its page. On a phone, the menu keeps keyboard focus,
   makes the page inert, closes on Escape with focus back on its button,
-  and passes axe when open, in both themes. Without JavaScript the nav is
+  and passes axe when open. Without JavaScript the nav is
   fully visible (spec: site-navigation). Added by `sections-and-articles`.
 - `articles.spec.ts`: an Article has no detail page. The only pages under
   `/{lang}/articles/` are the Section page and one page per Outlet
@@ -74,3 +86,7 @@ covered with no list to update.
 - `entry-ids.test.ts`: a repeated Entry id fails the build instead of
   silently dropping an Article (`prerenderConflictBehavior: "error"` in
   `astro.config.mjs`). Found in review of PR #17.
+- `new-tab-links.spec.ts`: every link on every built page that opens a new
+  tab (`target="_blank"`) carries `rel="noopener"` (spec:
+  articles-section). Reads `dist/`; a Playwright spec so the build runs
+  first. Added by `design-revision`.

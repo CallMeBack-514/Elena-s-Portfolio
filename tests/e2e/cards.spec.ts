@@ -12,7 +12,7 @@ test("a Card shows image area, kicker, title, Description, Outlet and date, in t
   await page.goto("/fr/articles/");
   const card = page.locator(".card").first();
   await expect(card.locator(".card-media")).toBeVisible();
-  await expect(card.locator(".kicker")).toHaveText("Articles");
+  await expect(card.locator(".kicker")).toHaveText(first.kicker?.fr.value ?? "Articles");
   await expect(card.locator(".card-title-text")).toHaveText(first.workTitle);
   await expect(card.locator(".card-desc")).toHaveText(first.description.fr.value);
   await expect(card.locator(".card-meta")).toContainText(first.outlet);
@@ -79,7 +79,7 @@ test("Card images keep a 3:2 area and do not overflow it", async ({ page }) => {
   expect(img!.height).toBeLessThanOrEqual(box!.height + 1);
 });
 
-test("each Card is one tab stop whose name starts with the title and names the Outlet's site", async ({
+test("each Card is one tab stop whose name starts with the title and says it opens the Outlet's site in a new tab", async ({
   page,
 }) => {
   const list = publishedArticles();
@@ -94,12 +94,12 @@ test("each Card is one tab stop whose name starts with the title and names the O
   const link = page.getByRole("link", { name: first.workTitle });
   await expect(link).toHaveAccessibleName(
     new RegExp(
-      `^${first.workTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*\\(site ${first.outlet}\\)$`,
+      `^${first.workTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*\\(site ${first.outlet}, nouvel onglet\\)$`,
     ),
   );
 });
 
-test("activating anywhere on an Article Card opens the Outlet's page in the same tab", async ({
+test("activating anywhere on an Article Card opens the Outlet's page in a new tab", async ({
   page,
   context,
 }) => {
@@ -109,17 +109,23 @@ test("activating anywhere on an Article Card opens the Outlet's page in the same
     route.fulfill({ contentType: "text/html", body: "<title>Outlet</title>" }),
   );
   await page.goto("/en/articles/");
-  let popup = false;
-  context.on("page", () => (popup = true));
+  const link = page.locator(".card").first().locator(".card-title a");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
   // Click where the Description is drawn: the link's overlay covers the whole
   // Card, so the click must land on the link (Playwright's element click
   // would refuse, rightly reporting that the overlay intercepts it).
   const descLocator = page.locator(".card").first().locator(".card-desc");
   await descLocator.scrollIntoViewIfNeeded();
   const desc = await descLocator.boundingBox();
-  await page.mouse.click(desc!.x + desc!.width / 2, desc!.y + desc!.height / 2);
-  await expect(page).toHaveURL(first.url);
-  expect(popup).toBe(false);
+  const [tab] = await Promise.all([
+    context.waitForEvent("page"),
+    page.mouse.click(desc!.x + desc!.width / 2, desc!.y + desc!.height / 2),
+  ]);
+  await expect(tab).toHaveURL(first.url);
+  await expect(page).toHaveURL("/en/articles/");
+  // noopener: the Outlet's page gets no handle on ours.
+  expect(await tab.evaluate(() => window.opener)).toBeNull();
 });
 
 test("keyboard focus shows the hover feedback and a visible focus indicator", async ({ page }) => {

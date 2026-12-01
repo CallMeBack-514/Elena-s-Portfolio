@@ -1,10 +1,30 @@
 ---
 // The Thèse page (spec: section-pages): the whole Thèse Text block, which
 // the Main page only previews with its research question.
+//
+// The audio player is `@arraypress/waveform-player` (MIT), via its Astro
+// wrapper `@arraypress/waveform-astro`, in its "bars" waveform style. It
+// replaced an earlier hand-rolled player (fixed decorative bars + a native
+// <audio controls> substitute in src/scripts/audio-player.ts): that one drew
+// a static envelope with no real peaks, and its progress colour was hardcoded
+// to --accent-media (a blue meant for photo duotones) instead of the site's
+// actual --accent, clashing with the warm palette everywhere else on the
+// page. This library decodes the real track into peaks.
 import SectionPage from "../../layouts/SectionPage.astro";
 import { LANGUAGES, type Language } from "../../lib/languages";
 import { inLang, textBlock } from "../../lib/content";
 import { t } from "../../i18n/ui";
+import "@arraypress/waveform-player/dist/waveform-player.css";
+import wfpScriptUrl from "@arraypress/waveform-player/dist/waveform-player.min.js?url";
+import WaveformPlayer from "@arraypress/waveform-astro/player";
+// Pre-computed peaks for the 31MB documentary track (ffmpeg -> raw PCM ->
+// same per-window max-abs-amplitude + normalize approach the library's own
+// `extractPeaks` uses), so the waveform draws instantly from this ~10KB file
+// instead of the library fetching and decoding the whole audio up front —
+// which it otherwise does unconditionally on mount, `preload="none"`
+// notwithstanding (that attribute only governs the <audio> element's own
+// playback buffering, not the separate fetch() the peak analysis runs).
+import thesePeaks from "../../data/audio-peaks/panique-morale-montreal-rave.json";
 
 export function getStaticPaths() {
   return LANGUAGES.map((lang) => ({ params: { lang } }));
@@ -12,24 +32,117 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Language;
 const these = await textBlock("these");
+const THESE_AUDIO_DURATION_SECONDS = 1955;
 ---
 
 <SectionPage lang={lang} section="these" path="these/">
   <p class="label programme">{inLang(these.programme, lang)}</p>
-  <div class="thesis">
-    <div>
-      <blockquote>{inLang(these.question, lang)}</blockquote>
-      <p class="lede">{inLang(these.summary, lang)}</p>
+  <blockquote class="thesis-title">{inLang(these.question, lang)}</blockquote>
+  <div class="thesis-split">
+    <p class="lede">{inLang(these.summary, lang)}</p>
+    <div
+      class="player"
+      data-back15-label={t(lang, "player.back15")}
+      data-forward15-label={t(lang, "player.forward15")}
+    >
+      <p class="label player-kicker">{t(lang, "player.kicker")}</p>
+      <WaveformPlayer
+        id="these-player"
+        url="/audio/panique-morale-montreal-rave.mp3"
+        preload="none"
+        duration={THESE_AUDIO_DURATION_SECONDS}
+        waveform={thesePeaks}
+        waveformStyle="mirror"
+        barWidth={3}
+        barSpacing={1.5}
+        showVolume
+        showPlaybackSpeed
+        seekLabel={t(lang, "these.audio")}
+        playPauseLabel={t(lang, "player.playPause")}
+        volumeLabel={t(lang, "player.volume")}
+        speedLabel={t(lang, "player.speed")}
+      />
+      <script src={wfpScriptUrl} is:inline></script>
     </div>
-    <dl class="facts">
-      <dt>{t(lang, "these.terrain")}</dt>
-      <dd>{inLang(these.terrain, lang)}</dd>
-      <dt>{t(lang, "these.cadre")}</dt>
-      <dd>{inLang(these.cadre, lang)}</dd>
-      <dt>{t(lang, "these.livrable")}</dt>
-      <dd>{inLang(these.livrable, lang)}</dd>
-      <dt>{t(lang, "these.soutenance")}</dt>
-      <dd>{inLang(these.soutenance, lang)}</dd>
-    </dl>
+  </div>
+  <div class="thesis-note">
+    {these.note.map((paragraph) => (
+      <p>{inLang(paragraph, lang)}</p>
+    ))}
   </div>
 </SectionPage>
+
+<script>
+  interface WaveformPlayerInstance {
+    destroy(): void;
+    seekTo(seconds: number): void;
+    getSeekCurrentTime(): number;
+    getSeekDuration(): number;
+  }
+
+  interface WaveformPlayerStatic {
+    getAllInstances(): WaveformPlayerInstance[];
+    getInstance(idOrElement: string | HTMLElement): WaveformPlayerInstance | undefined;
+    init(): void;
+  }
+
+  function wfp(): WaveformPlayerStatic | undefined {
+    return (window as typeof window & { WaveformPlayer?: WaveformPlayerStatic }).WaveformPlayer;
+  }
+
+  // The library has no built-in ±15s skip (only play/pause, drag-seek, and
+  // the arrow-key ±5s/±10s it wires to its own seek slider), so these two
+  // buttons drive the instance directly through its public seekTo() /
+  // getSeekCurrentTime() / getSeekDuration() API.
+  function skipBy(seconds: number) {
+    const player = wfp()?.getInstance("these-player");
+    if (!player) return;
+    const duration = player.getSeekDuration();
+    const next = player.getSeekCurrentTime() + seconds;
+    player.seekTo(Math.min(Math.max(next, 0), duration || Infinity));
+  }
+
+  function makeSkipButton(seconds: number, label: string): HTMLButtonElement {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "player-skip" + (seconds < 0 ? " player-skip-back" : " player-skip-forward");
+    button.setAttribute("aria-label", label);
+    // A plain double-chevron (rewind/fast-forward glyph) beside the "15"
+    // label, rather than the number overlaid inside a circular-arrow icon:
+    // that overlay (an absolutely-positioned <svg> and <span> both centred
+    // on the same spot by the button's `place-items: center`) read as an
+    // illegible tangle of arrow strokes crossing the digits.
+    const chevrons =
+      seconds < 0
+        ? '<polygon points="14,5 14,19 5,12" /><polygon points="21,5 21,19 12,12" />'
+        : '<polygon points="10,5 10,19 19,12" /><polygon points="3,5 3,19 12,12" />';
+    const icon = `
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        ${chevrons}
+      </svg>
+    `;
+    const number = `<span>${Math.abs(seconds)}</span>`;
+    // The back button reads "15 ◀◀" (number before the arrow); forward
+    // keeps the arrow leading, "▶▶ 15".
+    button.innerHTML = seconds < 0 ? number + icon : icon + number;
+    button.addEventListener("click", () => skipBy(seconds));
+    return button;
+  }
+
+  // The player's whole info/meta row (speed, volume, time — see
+  // `.waveform-meta` in global.css) is rebuilt from scratch on every load(),
+  // wiping any DOM inserted into it. `waveformplayer:load` fires once that
+  // row exists again, so the skip buttons get re-inserted fresh beside the
+  // speed control each time rather than surviving (they couldn't) across
+  // the rebuild.
+  for (const container of document.querySelectorAll<HTMLElement>(".player")) {
+    container.addEventListener("waveformplayer:load", () => {
+      const speedControl = container.querySelector(".waveform-speed");
+      if (!speedControl || speedControl.previousElementSibling?.classList.contains("player-skip"))
+        return;
+      const back = makeSkipButton(-15, container.dataset.back15Label ?? "");
+      const forward = makeSkipButton(15, container.dataset.forward15Label ?? "");
+      speedControl.before(back, forward);
+    });
+  }
+</script>

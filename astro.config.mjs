@@ -27,19 +27,12 @@ export default defineConfig({
   // Intended free subdomain; confirm when the Cloudflare Pages project is
   // created, and keep in sync with SITE_ORIGIN in src/config/site.ts.
   site: "https://elena-meyer.pages.dev",
-  // Elena's three fonts, committed under src/assets/fonts/ (SIL Open Font
+  // Elena's three fonts (Newsreader, Libre Franklin, Work Sans), committed under src/assets/fonts/ (SIL Open Font
   // License, see the LICENSE-*.txt files there) and served from our own
   // origin (spec: external-resources). They are not downloaded at build time,
   // because a Fontsource CDN fetch failure broke CI on PR #11. Weights follow
   // her mockup.
   fonts: [
-    {
-      name: "Libre Caslon Display",
-      cssVariable: "--font-mast",
-      provider: fontProviders.local(),
-      fallbacks: ["Times New Roman", "Georgia", "serif"],
-      options: { variants: localVariants("libre-caslon-display", [400], ["normal"]) },
-    },
     {
       name: "Newsreader",
       cssVariable: "--font-serif",
@@ -55,6 +48,15 @@ export default defineConfig({
       provider: fontProviders.local(),
       fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
       options: { variants: localVariants("libre-franklin", [400, 500, 600, 700], ["normal"]) },
+    },
+    {
+      // Titles only (spec: visual-identity): Card titles, block and Section
+      // headings, the chooser heading, the Card placeholder.
+      name: "Work Sans",
+      cssVariable: "--font-display",
+      provider: fontProviders.local(),
+      fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
+      options: { variants: localVariants("work-sans", [500, 600, 700], ["normal"]) },
     },
   ],
   i18n: {

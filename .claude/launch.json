@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "elena-portfolio-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 4321,
+      "autoPort": true
+    },
+    {
+      "name": "elena-portfolio-attach",
+      "url": "http://localhost:4321"
+    },
+    {
+      "name": "elena-portfolio-dev-force",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--force", "--port", "4399"],
+      "port": 4399,
+      "autoPort": false
+    },
+    {
+      "name": "elena-portfolio-dev-sideband",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--ignore-lock", "--port", "4398"],
+      "port": 4398,
+      "autoPort": true
+    }
+  ]
+}

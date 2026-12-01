@@ -1,0 +1,16 @@
+{
+  "block": "art",
+  "modeleVivantDescription": {
+    "fr": {
+      "value": "Divers ateliers entre Montréal et Toronto pour des écoles d’art et des cours privés."
+    },
+    "en": {
+      "value": "Various workshops between Montreal and Toronto for art schools and private classes.",
+      "reviewed": false
+    },
+    "it": {
+      "value": "Vari laboratori tra Montreal e Toronto per scuole d’arte e corsi privati.",
+      "reviewed": false
+    }
+  }
+}

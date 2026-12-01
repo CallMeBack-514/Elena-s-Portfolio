@@ -1,0 +1,202 @@
+[
+  {
+    "id": "inclusivite-plein-air-barrieres",
+    "status": "published",
+    "order": 1,
+    "workTitle": "L'inclusivité en plein air : comment faire tomber les barrières",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10747421/inclusivite-en-plein-air-comment-faire-tomber-barrieres",
+    "date": "2026-08-28",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": {
+        "value": "Activités sportives",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Sports",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sport",
+        "reviewed": false
+      }
+    },
+    "description": {
+      "fr": {
+        "value": "Un organisme torontois milite pour des espaces de plein air plus inclusifs et sensibles aux enjeux des minorités.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A Toronto organization is pushing for outdoor spaces that are more inclusive and attuned to the concerns of minorities.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un'organizzazione di Toronto si batte per spazi all'aperto più inclusivi e sensibili alle questioni delle minoranze.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/tele/inclusivite-plein-air-barrieres.jpg"
+  },
+  {
+    "id": "trottinettes-electriques-pediatres",
+    "status": "published",
+    "order": 2,
+    "workTitle": "Trottinettes électriques : les pédiatres tirent la sonnette d'alarme",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10735816/trotinettes-electriques-pediatres-tirent-sonnette-alarme",
+    "date": "2026-08-13",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": {
+        "value": "Accidents de la route",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Road accidents",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Incidenti stradali",
+        "reviewed": false
+      }
+    },
+    "description": {
+      "fr": {
+        "value": "Des pédiatres demandent un meilleur encadrement des trottinettes électriques pour protéger les jeunes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Pediatricians are calling for stricter rules on electric scooters to protect young people.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "I pediatri chiedono regole più severe sui monopattini elettrici per proteggere i giovani.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/tele/trottinettes-electriques-pediatres.jpg"
+  },
+  {
+    "id": "toronto-ruelle-foon-hay-lum",
+    "status": "published",
+    "order": 3,
+    "workTitle": "Toronto nomme une ruelle en hommage à Foon Hay Lum",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10724147/toronto-nomme-une-ruelle-en-hommage-a-foon-hay-lum",
+    "date": "2026-07-28",
+    "durationMinutes": 3,
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    },
+    "description": {
+      "fr": {
+        "value": "Le quartier de Parkdale a baptisé de son nom une ruelle située à deux pas de la maison où la militante sino-canadienne a vécu avec son mari, après 3 décennies de séparation forcée par la Loi de l'immigration chinoise au Canada.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The Parkdale neighbourhood has named a laneway after her, steps from the house where the Chinese-Canadian activist lived with her husband, after three decades of forced separation under Canada's Chinese Immigration Act.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il quartiere di Parkdale le ha intitolato un vicolo, a pochi passi dalla casa dove l'attivista sino-canadese visse con il marito, dopo tre decenni di separazione forzata imposta dalla legge canadese sull'immigrazione cinese.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/tele/toronto-ruelle-foon-hay-lum.jpg"
+  },
+  {
+    "id": "ernest-hemingway-journaliste-toronto",
+    "status": "published",
+    "order": 4,
+    "workTitle": "Ernest Hemingway : de journaliste à Toronto à écrivain célèbre",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10718982/ernest-hemingway-journaliste-a-toronto-a-ecrivain-celebre",
+    "date": "2026-07-22",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": {
+        "value": "Histoire",
+        "reviewed": false
+      },
+      "en": {
+        "value": "History",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Storia",
+        "reviewed": false
+      }
+    },
+    "description": {
+      "fr": {
+        "value": "Un siècle plus tard, Toronto honore Ernest Hemingway, l'un de ses plus célèbres détracteurs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A century later, Toronto honours Ernest Hemingway, one of its most famous critics.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un secolo dopo, Toronto rende omaggio a Ernest Hemingway, uno dei suoi critici più celebri.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/tele/ernest-hemingway-journaliste-toronto.jpg"
+  },
+  {
+    "id": "canicule-affronter-35-degres",
+    "status": "published",
+    "order": 5,
+    "workTitle": "Canicule : affronter plus de 35 degrés sans vêtements",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/videos/1-10715284/canicule-affronter-plus-35-degres-sans-vetements",
+    "date": "2026-07-16",
+    "durationMinutes": 2,
+    "kicker": {
+      "fr": {
+        "value": "Modes de vie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Lifestyle",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Stili di vita",
+        "reviewed": false
+      }
+    },
+    "description": {
+      "fr": {
+        "value": "Entre nudité intégrale et crème solaire, voici comment ce centre naturiste compose avec la canicule.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Between going fully nude and sunscreen, here's how this naturist centre copes with the heat wave.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Tra nudità integrale e crema solare, ecco come questo centro naturista affronta l'ondata di caldo.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/tele/canicule-affronter-35-degres.jpg"
+  }
+]

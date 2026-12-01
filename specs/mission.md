@@ -52,23 +52,30 @@ to cut. Shipping a good site for Elena is still the result that matters.
   falling back to French.
 - The **Main page** shows Elena's Text blocks and a Preview of every Section.
 - Each **Section** also has its own full page, listing its Entries as
-  Cards. Every Entry except an Article has its own Detail page. An
-  Article's Card links to the Outlet, which keeps its text.
+  Cards. Every Entry has its own Detail page, except an Article or a Clip
+  (Télé), whose Card links straight to the Outlet instead, which keeps
+  its content.
 - Entry images, including the share image an Outlet publishes for an
   Article, are stored by us and never loaded from another site
   (ADR-0010).
 - The Sections:
   - **Articles**: Articles, filterable by Outlet.
-  - **Télé**: Clips. Video plays behind our own cover that loads the
-    platform's player only on click.
+  - **Radio**: radio work; its Entry kind is defined when the content
+    arrives.
+  - **Télé**: Clips. Radio-Canada, Elena's only video Outlet, has no
+    embeddable player (confirmed by inspection); a Clip's Card links
+    directly to the video, same as an Article links to its Outlet.
   - **Balados**: Shows, each listing its Episodes, played in Spotify's
     embedded player (ADR-0009).
+  - **Web**: web work; its Entry kind is defined when the content arrives.
   - **Thèse**: a single Text block for now.
   - **Art**: three Subsections, which are Portraits (photo Series, nudes
     shown directly), Poésie (Poems, each with its own page) and Substack
     (Imported Posts).
-- An About part (portrait/bio, collaborations, contact email and social
-  links as plain text and links). There is no contact form.
+  - **About**: the portrait/bio and collaborations Text blocks in full; the
+    Main page's Portrait block is its Preview.
+- Contact email and social links as plain text and links. There is no
+  contact form.
 - Light and dark themes. The site follows the Visitor's device setting and
   has a toggle, remembered only on that device.
 - Elena's own text (Text blocks and Descriptions) exists in all three
@@ -123,6 +130,9 @@ Each step is its own feature through `/sdd-start`:
    - **2b, Sections**, in the design brief's Card design, split in two:
      - **2b-1** (done, PR #17): Cards, Section pages, the Main page in blocks with
        Previews, the mobile menu, and Articles with the Outlet filter.
+     - **Design revision**: accent, typefaces, rounded images, home icon,
+       the Radio, Web and About Sections, Articles in a new tab, and the
+       bare-address loading screen.
      - **2b-2**: Télé (video cover), Balados (Spotify), Art (Series,
        Poems, Substack) and their Detail pages.
 3. **Portal core**: sign-in, Entries, Order, Draft/Published, Text blocks,

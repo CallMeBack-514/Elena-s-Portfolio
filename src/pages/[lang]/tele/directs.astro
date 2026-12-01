@@ -1,0 +1,65 @@
+---
+// The Directs tab of Télé (GLOSSARY: Direct): Elena's live TV hits,
+// self-hosted and played inline (no detail page, same as a Clip — see
+// src/lib/entries.ts's directSchema comment for why these reverse
+// ADR-0007/0009). Same shape as the Topos tab ([...outlet].astro): one
+// static page per Language, no client-side tab switching.
+import SectionPage from "../../../layouts/SectionPage.astro";
+import DirectCard from "../../../components/DirectCard.astro";
+import { LANGUAGES, type Language } from "../../../lib/languages";
+import { inLang, publishedDirects } from "../../../lib/content";
+import { formatDate } from "../../../lib/format";
+import { sectionName, t } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const directs = await publishedDirects();
+const base = `/${lang}/tele/`;
+---
+
+<SectionPage
+  lang={lang}
+  section="tele"
+  path="tele/directs/"
+  title={`${sectionName(lang, "tele")} · ${t(lang, "tele.directs")}`}
+  sectionCurrent="location"
+>
+  <nav class="filter" aria-label={t(lang, "tele.formatFilter")}>
+    <ul>
+      <li>
+        <a href={base}>{t(lang, "tele.topos")}</a>
+      </li>
+      <li>
+        <a href={`${base}directs/`} aria-current="page">
+          {t(lang, "tele.directs")}
+        </a>
+      </li>
+    </ul>
+  </nav>
+  {directs.length > 0 ? (
+    <ul class="cards">
+      {directs.map((direct) => (
+        <li>
+          <DirectCard
+            lang={lang}
+            kicker={direct.kicker ? inLang(direct.kicker, lang) : sectionName(lang, "tele")}
+            title={direct.workTitle}
+            description={inLang(direct.description, lang)}
+            outlet={direct.outlet}
+            date={{ iso: direct.date, text: formatDate(direct.date, lang) }}
+            image={direct.image}
+            video={direct.video}
+            videoWidth={direct.videoWidth}
+            videoHeight={direct.videoHeight}
+            playLabel={t(lang, "tele.playDirect").replace("{title}", direct.workTitle)}
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="soon">{t(lang, "comingSoon")}</p>
+  )}
+</SectionPage>

@@ -2,9 +2,14 @@
 // The bare address (spec: site-languages): sends the Visitor to the first
 // of their browser's languages we support, otherwise French. Without
 // JavaScript, it is a plain chooser with a link to each Language.
+//
+// With JavaScript, the chooser must never paint: the redirect below is a
+// module script, which runs only after parsing. So an inline script in
+// <head> marks <html> as loading before the first paint, and the CSS shows
+// the loading screen instead of the chooser. If the redirect never happens
+// (the module failed), the mark comes off after 3 s and the chooser shows.
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import ThemeInit from "../components/ThemeInit.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { LAUNCHED, NAME, SITE_ORIGIN } from "../config/site";
 import { LANGUAGES } from "../lib/languages";
@@ -14,7 +19,10 @@ import { LANGUAGE_NAMES } from "../i18n/ui";
 <!doctype html>
 <html lang="fr">
   <head>
-    <ThemeInit />
+    <script is:inline>
+      document.documentElement.classList.add("js-loading");
+      setTimeout(() => document.documentElement.classList.remove("js-loading"), 3000);
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
@@ -24,21 +32,33 @@ import { LANGUAGE_NAMES } from "../i18n/ui";
       <link rel="alternate" hreflang={l} href={`${SITE_ORIGIN}/${l}/`} />
     ))}
     <link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/`} />
-    <Font cssVariable="--font-mast" preload />
+    <Font cssVariable="--font-display" preload={[{ weight: "600", style: "normal" }]} />
+    <Font cssVariable="--font-serif" />
     <Font cssVariable="--font-sans" />
   </head>
   <body>
-    <main class="wrap chooser">
-      <h1>{NAME}</h1>
-      <ul>
-        {LANGUAGES.map((lang) => (
-          <li>
-            <a href={`/${lang}/`} hreflang={lang} lang={lang}>
-              {LANGUAGE_NAMES[lang]}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <main class="wrap">
+      <!-- One of these two shows at a time, each with the page's h1. -->
+      <div class="loader">
+        <h1 class="loader-name">{NAME}</h1>
+        <span class="loader-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </div>
+      <div class="chooser">
+        <h1>{NAME}</h1>
+        <ul>
+          {LANGUAGES.map((lang) => (
+            <li>
+              <a href={`/${lang}/`} hreflang={lang} lang={lang}>
+                {LANGUAGE_NAMES[lang]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
     <SiteFooter />
     <script>

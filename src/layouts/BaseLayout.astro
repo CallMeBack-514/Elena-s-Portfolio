@@ -4,14 +4,14 @@
 // Language switcher and theme toggle, masthead, Section nav and footer.
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import ThemeInit from "../components/ThemeInit.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import { ClientRouter } from "astro:transitions";
 import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { LAUNCHED, NAME, SITE_ORIGIN } from "../config/site";
-import { LANGUAGES, type Language, type Section } from "../lib/languages";
+import { LANGUAGES, type Language, type PageId } from "../lib/languages";
 import { inLang, textBlock } from "../lib/content";
+import { pageFade } from "../lib/transitions";
 
 interface Props {
   lang: Language;
@@ -20,13 +20,23 @@ interface Props {
   /** Page title; the site name is appended unless this is the Main page. */
   title?: string;
   description?: string;
-  /** The Main page: the masthead name is its level-1 heading. Elsewhere it links home. */
+  /** The Main page: the masthead name is its level-1 heading, and Home is current in the nav. */
   isMain?: boolean;
   /** The Section this page belongs to, marked as current in the nav. */
-  section?: Section;
+  section?: PageId;
+  /** "location" when this page sits inside that Section (an Outlet filter page). */
+  sectionCurrent?: "page" | "location";
 }
 
-const { lang, path, title, description, isMain = false, section } = Astro.props;
+const {
+  lang,
+  path,
+  title,
+  description,
+  isMain = false,
+  section,
+  sectionCurrent = "page",
+} = Astro.props;
 const site = await textBlock("site");
 
 const pageTitle = title ? `${title} · ${NAME}` : `${NAME} · ${inLang(site.tagline, lang)}`;
@@ -38,7 +48,7 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
 <!doctype html>
 <html lang={lang}>
   <head>
-    <ThemeInit />
+    <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
@@ -63,36 +73,58 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${NAME} · ${site.location.value}`} />
-    <Font cssVariable="--font-mast" preload />
     <Font cssVariable="--font-serif" preload={[{ weight: "400", style: "normal" }]} />
     <Font cssVariable="--font-sans" />
+    <Font cssVariable="--font-display" preload={[{ weight: "600", style: "normal" }]} />
   </head>
   <body>
-    <header>
+    <div
+      class="bg-corner bg-corner-tl"
+      aria-hidden="true"
+      transition:persist
+      transition:animate="none"
+    ></div>
+    <div
+      class="bg-corner bg-corner-tr"
+      aria-hidden="true"
+      transition:persist
+      transition:animate="none"
+    ></div>
+    <div class="bg-band-bottom" aria-hidden="true" transition:persist transition:animate="none">
+      <div class="bg-corner-bl"></div>
+      <div class="bg-corner-br"></div>
+    </div>
+    <script>
+      import { initBgPattern } from "../scripts/bg-pattern";
+      import { syncMasthead, syncLanguageLinks } from "../scripts/header-sync";
+      initBgPattern();
+      document.addEventListener("astro:page-load", () => {
+        syncMasthead();
+        syncLanguageLinks();
+      });
+    </script>
+    <header transition:persist transition:name={`header-${lang}`} transition:animate="none">
       <div class="strip">
         <div class="wrap">
           <span>{site.location.value}</span>
           <div class="strip-tools">
             <LanguageSwitcher lang={lang} path={path} />
-            <ThemeToggle lang={lang} />
           </div>
         </div>
       </div>
       <div class="mast">
         <div class="wrap">
-          {isMain ? (
-            <h1>{NAME}</h1>
-          ) : (
-            <p class="mast-name">
-              <a href={`/${lang}/`}>{NAME}</a>
-            </p>
-          )}
+          {isMain ? <h1>{NAME}</h1> : <p class="mast-name">{NAME}</p>}
           <p class="motto">{inLang(site.tagline, lang)}</p>
         </div>
       </div>
     </header>
-    <SiteNav lang={lang} current={section} />
-    <main>
+    <SiteNav
+      lang={lang}
+      current={isMain ? "home" : section}
+      currentKind={isMain ? "page" : sectionCurrent}
+    />
+    <main transition:name="content" transition:animate={pageFade}>
       <slot />
     </main>
     <SiteFooter />

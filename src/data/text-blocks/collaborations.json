@@ -44,6 +44,15 @@
         "it": { "value": "Podcast The Sleepwalker", "reviewed": false }
       },
       "years": "2022–2024"
+    },
+    {
+      "outlet": "CIBL",
+      "role": {
+        "fr": { "value": "Radio" },
+        "en": { "value": "Radio", "reviewed": false },
+        "it": { "value": "Radio", "reviewed": false }
+      },
+      "placeholder": true
     }
   ]
 }

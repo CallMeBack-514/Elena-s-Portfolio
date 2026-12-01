@@ -1,0 +1,438 @@
+[
+  {
+    "id": "emergence",
+    "status": "published",
+    "order": 1,
+    "title": "Emergence",
+    "spotifyShowId": "6HNzwnk53rxLqcAIMeuyLA",
+    "image": "../../assets/entries/balados/emergence.jpg",
+    "description": {
+      "fr": {
+        "value": "Une série du Festival Émergence. Dans cette série réalisée par Elena Meyer, découvrez des extraits de conversations avec les cinéastes primé·e·s de l’édition 2024. Entre récits intimes, démarches engagées et expérimentations formelles, chaque épisode explore un univers singulier du cinéma émergent québécois.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A series from Festival Émergence. In this series produced by Elena Meyer, discover excerpts of conversations with the award-winning filmmakers of the 2024 edition. Between intimate stories, committed approaches, and formal experimentation, each episode explores a singular universe of emerging Quebec cinema.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Una serie del Festival Émergence. In questa serie realizzata da Elena Meyer, scopri estratti di conversazioni con i cineasti premiati dell’edizione 2024. Tra racconti intimi, approcci impegnati e sperimentazioni formali, ogni episodio esplora un universo singolare del cinema emergente quebecchese.",
+        "reviewed": false
+      }
+    },
+    "languages": {
+      "fr": {
+        "value": "Français",
+        "reviewed": false
+      },
+      "en": {
+        "value": "French",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francese",
+        "reviewed": false
+      }
+    },
+    "episodes": [
+      {
+        "title": "S1E8 - Le rêve du capitaine",
+        "date": "2025-03-24",
+        "durationMinutes": 30,
+        "spotifyEpisodeId": "0nE7pxZoT52IMVxOBhNECV",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, on plonge dans Le Rêve du capitaine, un court métrage poétique de Charles Gourde et Yuan Zha. Un capitaine en quête d'un poisson mythique est confronté aux fantômes de son passé. Charles et Yuan nous parlent de la genèse de ce projet primé au Festival Émergence, et des questions existentielles qu'il soulève : la réussite, le dépassement de soi… et ce qu'on risque d'y perdre.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we dive into Le Rêve du capitaine (The Captain's Dream), a poetic short film by Charles Gourde and Yuan Zha. A captain in search of a mythical fish is confronted with the ghosts of his past. Charles and Yuan talk about the genesis of this award-winning project at the Festival Émergence, and the existential questions it raises: success, self-transcendence… and what we risk losing.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio ci immergiamo in Le Rêve du capitaine (Il sogno del capitano), un cortometraggio poetico di Charles Gourde e Yuan Zha. Un capitano in cerca di un pesce mitico si confronta con i fantasmi del suo passato. Charles e Yuan ci parlano della genesi di questo progetto premiato al Festival Émergence, e delle domande esistenziali che solleva: il successo, il superamento di sé… e ciò che si rischia di perdere.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E7 - Médium Saignant",
+        "date": "2025-03-24",
+        "durationMinutes": 10,
+        "spotifyEpisodeId": "7so7Qu2zIRAJD2iOebJJmJ",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous mettons en lumière Médium Saignant, un court métrage d'animation hilarant et inventif réalisé par Marie Esther Durocher. Inspiré d'un événement autobiographique, le film retrace avec humour une crise de panique déclenchée par un simple saignement de nez. Marie Esther nous parle de son exploration des techniques d'animation 2D, 3D et cut-out, et de l'équilibre entre humour et vulnérabilité dans son récit.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we spotlight Médium Saignant (Medium Rare), a hilarious and inventive animated short film by Marie Esther Durocher. Inspired by an autobiographical event, the film humorously recounts a panic attack triggered by a simple nosebleed. Marie Esther talks about her exploration of 2D, 3D and cut-out animation techniques, and the balance between humour and vulnerability in her storytelling.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio mettiamo in luce Médium Saignant (Al sangue), un cortometraggio d'animazione esilarante e inventivo diretto da Marie Esther Durocher. Ispirato a un evento autobiografico, il film racconta con umorismo un attacco di panico scatenato da un semplice sangue dal naso. Marie Esther ci parla della sua esplorazione delle tecniche di animazione 2D, 3D e cut-out, e dell'equilibrio tra umorismo e vulnerabilità nel suo racconto.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E6 - Le monde est à elles",
+        "date": "2025-03-24",
+        "durationMinutes": 20,
+        "spotifyEpisodeId": "1FErzoDkMczlqc5bhlyVEZ",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous explorons Le Monde est à elles, un court métrage profondément touchant réalisé par Nadia Louis-Desmarchais, qui suit six adolescentes montréalaises lors de leur première expédition en canot-camping. Nadia nous parle de son engagement pour démocratiser l'accès au plein air pour les jeunes marginalisés et des liens de confiance tissés avec ses protagonistes.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we explore Le Monde est à elles (The World Is Theirs), a deeply moving short film by Nadia Louis-Desmarchais, following six Montreal teenage girls on their first canoe-camping expedition. Nadia talks about her commitment to democratizing access to the outdoors for marginalized youth and the bonds of trust built with her protagonists.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio esploriamo Le Monde est à elles (Il mondo è loro), un cortometraggio profondamente toccante diretto da Nadia Louis-Desmarchais, che segue sei adolescenti di Montreal durante la loro prima spedizione in canoa-campeggio. Nadia ci parla del suo impegno per democratizzare l'accesso alla natura per i giovani emarginati e dei legami di fiducia costruiti con le sue protagoniste.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E5 - Sentence Vie",
+        "date": "2025-03-24",
+        "durationMinutes": 35,
+        "spotifyEpisodeId": "4LUHlbCgDYSJxbFyAyNs52",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous explorons Sentence Vie, un court métrage bouleversant réalisé par Alexandre Sarkis en collaboration avec le journaliste Urbania Hugo Meunier et Marc Fortin du service Oxygène, qui suit Serge, un ex-détenu libéré après 30 ans derrière les barreaux. Une réflexion poignante sur le temps, la résilience et la réhabilitation sociale.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we explore Sentence Vie (Life Sentence), a devastating short film by Alexandre Sarkis in collaboration with Urbania journalist Hugo Meunier and Marc Fortin of the Oxygène service, following Serge, a former inmate released after 30 years behind bars. A poignant reflection on time, resilience and social rehabilitation.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio esploriamo Sentence Vie (Condanna a vita), un cortometraggio sconvolgente diretto da Alexandre Sarkis in collaborazione con il giornalista di Urbania Hugo Meunier e Marc Fortin del servizio Oxygène, che segue Serge, un ex detenuto rilasciato dopo 30 anni dietro le sbarre. Una riflessione toccante sul tempo, la resilienza e il reinserimento sociale.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E4 - Artifice",
+        "date": "2025-03-24",
+        "durationMinutes": 34,
+        "spotifyEpisodeId": "2Z8aYWSzAhBLD5myxvpGo2",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous plongeons dans L'Artifice, un documentaire touchant et mélancolique réalisé par Isabelle Grignon-Francke, qui suit Kim, un jeune forain en quête de sens, dans l'univers coloré mais contrasté des fêtes foraines. Isabelle nous parle de son immersion dans cet univers fascinant et de sa démarche de laisser la vie guider son récit.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we dive into L'Artifice, a touching and melancholic documentary by Isabelle Grignon-Francke, following Kim, a young carnival worker in search of meaning, in the colourful yet contrasted world of travelling fairs. Isabelle talks about her immersion in this fascinating world and her approach of letting life guide her storytelling.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio ci immergiamo in L'Artifice, un documentario toccante e malinconico diretto da Isabelle Grignon-Francke, che segue Kim, un giovane giostraio in cerca di senso, nell'universo colorato ma contrastato delle fiere itineranti. Isabelle ci parla della sua immersione in questo affascinante universo e del suo approccio di lasciare che sia la vita a guidare il suo racconto.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E3 - D'ici d'ailleurs",
+        "date": "2025-03-24",
+        "durationMinutes": 33,
+        "spotifyEpisodeId": "7vlEEKYrwkfZ7NYB9BOyVE",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode du podcast du Festival Émergence, nous explorons D'ici, d'ailleurs, un court métrage poignant réalisé par Chadi Bennani en collaboration avec Adam, Ana et Dahlia, qui interroge le sentiment d'appartenance et les identités plurielles issues de l'immigration au Québec.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode of the Festival Émergence podcast, we explore D'ici, d'ailleurs (From Here, From Elsewhere), a poignant short film by Chadi Bennani in collaboration with Adam, Ana and Dahlia, questioning the sense of belonging and plural identities stemming from immigration in Quebec.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio del podcast del Festival Émergence, esploriamo D'ici, d'ailleurs (Da qui, da altrove), un cortometraggio toccante diretto da Chadi Bennani in collaborazione con Adam, Ana e Dahlia, che interroga il senso di appartenenza e le identità plurali legate all'immigrazione in Quebec.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E2 - Cement",
+        "date": "2025-03-24",
+        "durationMinutes": 25,
+        "spotifyEpisodeId": "4PN2SIJ7vnJpgViUwsOJWL",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous découvrons Cement, un court métrage percutant de la réalisatrice gaspésienne Lucile Parry-Canet, qui explore l'impact des changements climatiques à travers la vie d'une créature piégée dans un sarcophage de ciment. Lucile partage sa vision d'un cinéma engagé, qui allie performance et réflexion.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we discover Cement, a striking short film by Gaspésie-based director Lucile Parry-Canet, exploring the impact of climate change through the life of a creature trapped in a cement sarcophagus. Lucile shares her vision of a committed cinema, combining performance and reflection.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio scopriamo Cement, un cortometraggio incisivo della regista gaspesiana Lucile Parry-Canet, che esplora l'impatto dei cambiamenti climatici attraverso la vita di una creatura intrappolata in un sarcofago di cemento. Lucile condivide la sua visione di un cinema impegnato, che unisce performance e riflessione.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "S1E1 - Art du dernier soir",
+        "date": "2025-03-24",
+        "durationMinutes": 25,
+        "spotifyEpisodeId": "3tg6UcEU9Qn4kXxDjdq0C8",
+        "description": {
+          "fr": {
+            "value": "Dans cet épisode, nous plongeons dans L'Art du dernier soir, un court-métrage intime et audacieux de Nicolas Leclair, qui explore la culture des rencontres éphémères dans la communauté queer et les micro-agressions souvent banalisées. Nicolas nous parle de la vulnérabilité derrière ce projet et de ce que signifie redécouvrir l'amour après une période trouble.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "In this episode, we dive into L'Art du dernier soir (The Art of the Last Night), an intimate and bold short film by Nicolas Leclair, exploring the culture of fleeting encounters in the queer community and the micro-aggressions that are often trivialized. Nicolas talks about the vulnerability behind this project and what it means to rediscover love after a troubled period.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "In questo episodio ci immergiamo in L'Art du dernier soir (L'arte dell'ultima sera), un cortometraggio intimo e audace di Nicolas Leclair, che esplora la cultura degli incontri effimeri nella comunità queer e le micro-aggressioni spesso banalizzate. Nicolas ci parla della vulnerabilità dietro questo progetto e di cosa significhi riscoprire l'amore dopo un periodo difficile.",
+            "reviewed": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "the-sleepwalker",
+    "status": "published",
+    "order": 2,
+    "title": "The Sleepwalker",
+    "spotifyShowId": "7Dx5Ohw7KHnhgQGWOVKqP7",
+    "image": "../../assets/entries/balados/the-sleepwalker.jpg",
+    "description": {
+      "fr": {
+        "value": "Ce sentiment d'être pleinement présent au cœur d'un rave, dénué de toute notion de temps, de lieu ou d'ego, est difficile à saisir dans une forme d'art strictement représentative. Documenter le rave est un exercice délicat : ces événements sont perçus comme l'un des derniers refuges épargnés par les grandes entreprises, qui préfèrent souvent rester anonymes et ne pas être médiatisées. Ici, je donne la parole à celles et ceux qui façonnent et font vivre cette scène, pour explorer en profondeur la culture rave montréalaise et décortiquer les dynamiques complexes de pouvoir, ainsi que les enjeux d'identité, de genre, de race et d'éthique qui traversent une communauté qui s'éveille à la tombée du jour.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "This mid-rave feeling of being utterly present, devoid of any sense of time, place, or ego, is difficult to capture in a strictly representational art form. Documenting the rave is a tricky process. Raves are seen as one of the few places left untouched by big corporations, that often don't want to be named or publicized. Here, I give a voice to those who shape and sustain this scene, to delve deeper into the Montreal rave culture and unpack the complex dynamics of power, along with issues of identity, gender, race, and ethics that riddle a community that comes to life at dusk.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Quella sensazione di essere pienamente presenti nel cuore di un rave, priva di ogni nozione di tempo, luogo o ego, è difficile da cogliere in una forma d'arte strettamente rappresentativa. Documentare il rave è un processo delicato: questi eventi sono visti come uno degli ultimi luoghi rimasti intatti dalle grandi aziende, che spesso preferiscono restare anonime e non essere divulgate. Qui do voce a chi plasma e sostiene questa scena, per approfondire la cultura rave di Montreal e analizzare le complesse dinamiche di potere, insieme alle questioni di identità, genere, razza ed etica che attraversano una comunità che prende vita al calar della notte.",
+        "reviewed": false
+      }
+    },
+    "languages": {
+      "fr": {
+        "value": "Anglais / Français",
+        "reviewed": false
+      },
+      "en": {
+        "value": "English / French",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Inglese / Francese",
+        "reviewed": false
+      }
+    },
+    "episodes": [
+      {
+        "title": "Ep.10 - Mixer pour faire danser... et penser",
+        "date": "2024-05-15",
+        "durationMinutes": 42,
+        "spotifyEpisodeId": "35ruSaqU18xLtJopMmjQh1",
+        "description": {
+          "fr": {
+            "value": "Réclamer son espace, démocratiser la sécurité sur le dance floor, mixer pour faire danser ET penser, Boilerroom — une convo avec BitterCaress.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Reclaiming one's space, democratizing safety on the dance floor, mixing to foster dance AND thought, Boilerroom — a conversation with Montreal local DJ and label-owner BitterCaress.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Rivendicare il proprio spazio, democratizzare la sicurezza sulla pista da ballo, mixare per far ballare E riflettere, Boilerroom — una conversazione con la DJ e label-owner montrealese BitterCaress.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.9 - Should we stop partying when the world faces a crisis?",
+        "date": "2024-05-06",
+        "durationMinutes": 27,
+        "spotifyEpisodeId": "6rQ6Jvk8HT2AHhOJ29EhP7",
+        "description": {
+          "fr": {
+            "value": "Doit-on arrêter de faire la fête quand le monde traverse une crise? Quelle responsabilité la culture rave porte-t-elle réellement en période de bouleversements politiques et sociaux? Le dancefloor est-il politique? Ce sont les questions auxquelles nous répondons avec la DJ ukrainienne Nastya Nvrslp, étoile montante de la scène électronique montréalaise, née et élevée en Ukraine avant de s'installer à Montréal.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Should we stop partying when the world faces a crisis? What responsibility does rave culture really hold during times of political and social upheaval? Is the dancefloor political? These are the questions we'll be answering with Ukrainian DJ Nastya Nvrslp, a rising star of the Montreal electronic music scene, born and raised in Ukraine before relocating to Montreal.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Dovremmo smettere di festeggiare quando il mondo affronta una crisi? Quale responsabilità ha davvero la cultura rave nei periodi di sconvolgimenti politici e sociali? La pista da ballo è politica? Sono le domande a cui rispondiamo con la DJ ucraina Nastya Nvrslp, stella nascente della scena elettronica di Montreal, nata e cresciuta in Ucraina prima di trasferirsi a Montreal.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.8 - Raving in the 80s - In Pursuit of repetitive Beats",
+        "date": "2024-03-07",
+        "durationMinutes": 45,
+        "spotifyEpisodeId": "6gvWRggmWpwJVSpRdJORfG",
+        "description": {
+          "fr": {
+            "value": "1989 : la culture rave est à son apogée en Angleterre, entre entrepôts abandonnés et jeu du chat et de la souris avec la police. In Pursuit of Repetitive Beats vous transporte sur la scène d'une rave typique, au son de l'Acid House old-school. Une discussion avec le créateur VR primé et cofondateur de @eastcityfilms, Darren Emerson, en collaboration avec le centre PHI.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "1989: rave culture is at its peak in England, between abandoned warehouses and a cat-and-mouse game with the police. In Pursuit of Repetitive Beats transports you to the scene of a typical rave, accompanied by old-school Acid House. A talk with award-winning VR creator and co-founder of @eastcityfilms, Darren Emerson, in collaboration with the PHI centre.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "1989: la cultura rave è al suo apice in Inghilterra, tra magazzini abbandonati e un gioco del gatto e del topo con la polizia. In Pursuit of Repetitive Beats vi trasporta sulla scena di un rave tipico, al suono dell'Acid House old-school. Una conversazione con il premiato creatore VR e co-fondatore di @eastcityfilms, Darren Emerson, in collaborazione con il centro PHI.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.7 - Nabiha Iqbal",
+        "date": "2024-02-12",
+        "durationMinutes": 31,
+        "spotifyEpisodeId": "5njfueIZfRvUSjmIs8hHbF",
+        "description": {
+          "fr": {
+            "value": "Autrefois connue sous le nom de Throwing Shade, Nabihah Iqbal s'est forgé une réputation de musicienne électronique, DJ et collaboratrice recherchée. Privée de son équipement de studio après un cambriolage, puis une urgence familiale au Pakistan, elle a développé les sonorités de « Dreamer » à l'harmonium et à la guitare acoustique. Une discussion sur son approche musicale et les sonorités envoûtantes de sa terre natale.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "Once known as Throwing Shade, Nabihah Iqbal has forged a reputation as an electronic musician, DJ and in-demand collaborator. Deprived of her studio equipment after a burglary, followed by a family emergency in Pakistan, she grew the sounds of 'Dreamer' on harmonium and acoustic guitar. A conversation about her approach to music and the mesmerizing sounds of her motherland.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "Un tempo conosciuta come Throwing Shade, Nabihah Iqbal si è costruita una reputazione come musicista elettronica, DJ e collaboratrice molto richiesta. Privata della sua attrezzatura da studio dopo un furto, seguito da un'emergenza familiare in Pakistan, ha sviluppato i suoni di «Dreamer» con harmonium e chitarra acustica. Una conversazione sul suo approccio alla musica e sui suoni incantevoli della sua terra natale.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.6 - Ferias ft Guthrie",
+        "date": "2023-11-02",
+        "durationMinutes": 52,
+        "spotifyEpisodeId": "1rz0QYOVpDtUAzQzqLGvQa",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, un balado sur ce qui se passe après la tombée de la nuit. Avec Guthrie Drake, membre du collectif Ferias, qu'on peut retrouver lors de leurs soirées mensuelles à travers la ville et pour leurs débuts à Igloofest. Une plongée dans les subtilités de la scène underground montréalaise.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, a podcast about what goes down after dusk. Featuring Guthrie Drake, a member of the Ferias crew, who you can catch at their monthly parties around town and for their Igloofest debut. A deep dive into the subtleties of Montreal's underground scene.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, un podcast su ciò che accade dopo il tramonto. Con Guthrie Drake, membro del collettivo Ferias, che potete trovare alle loro feste mensili in città e al loro debutto all'Igloofest. Un tuffo nelle sottigliezze della scena underground di Montreal.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.5 - The Holy",
+        "date": "2023-10-11",
+        "durationMinutes": 31,
+        "spotifyEpisodeId": "5LMdXZ9eyFrvDzV27d1qOY",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, un balado sur ce qui se passe après la tombée de la nuit. Avec The Holy, DJ et producteur montréalais, dont le son unique mêle des éléments avant-gardistes à la nostalgie rave industrielle des années 90.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, a podcast about what goes down after dusk. Featuring The Holy, a Montreal-based DJ and producer, whose unique sound blends avant-garde elements with 90s industrial rave nostalgia.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, un podcast su ciò che accade dopo il tramonto. Con The Holy, DJ e produttore di Montreal, il cui suono unico mescola elementi avanguardistici alla nostalgia rave industriale anni '90.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.4 - Lia Plutonic",
+        "date": "2023-03-03",
+        "durationMinutes": 42,
+        "spotifyEpisodeId": "1PoivOOA1VMcgq12hnJb4h",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, un balado sur ce qui se passe après la tombée de la nuit. Une plongée dans le parcours sonore de Lia Plutonic, DJ montante basée à Montréal. Des morceaux intemporels qui touchent l'âme et font bouger les corps.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, a podcast about what goes down after dusk. A deep dive into Lia Plutonic's journey into sound as a rising DJ based in Montreal. Timeless tracks that touch the soul and move bodies.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, un podcast su ciò che accade dopo il tramonto. Un tuffo nel percorso sonoro di Lia Plutonic, DJ emergente di base a Montreal. Tracce senza tempo che toccano l'anima e fanno muovere i corpi.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.3 - Groovy Castle",
+        "date": "2022-10-21",
+        "durationMinutes": 39,
+        "spotifyEpisodeId": "61nqF7S0eH2Z15Arhryh7u",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, un balado sur ce qui se passe après la tombée de la nuit. Avec Groovy Castle, un collectif de french house, funk et soul actuellement basé à Montréal.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, a podcast about what goes down after dusk. Featuring Groovy Castle, a French house, funk and soul collective currently based in Montreal.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, un podcast su ciò che accade dopo il tramonto. Con Groovy Castle, un collettivo di french house, funk e soul attualmente di base a Montreal.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.2 - Kris Guilty",
+        "date": "2022-09-14",
+        "durationMinutes": 48,
+        "spotifyEpisodeId": "2CPTjLKSy4gDVJH9v3i9uF",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker, un balado sur ce qui se passe après la tombée de la nuit. Avec Kris Guilty.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker, a podcast about what goes down after dusk. Featuring Kris Guilty.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker, un podcast su ciò che accade dopo il tramonto. Con Kris Guilty.",
+            "reviewed": false
+          }
+        }
+      },
+      {
+        "title": "Ep.1 - The Fella Q Tips",
+        "date": "2022-07-28",
+        "durationMinutes": 50,
+        "spotifyEpisodeId": "30oZLxbM1pP0vrqYJU0117",
+        "description": {
+          "fr": {
+            "value": "The Sleepwalker. Un balado sur ce qui se passe après la tombée de la nuit. Avec the Fella Q Tips. Tout est une question de feeling.",
+            "reviewed": false
+          },
+          "en": {
+            "value": "The Sleepwalker. A podcast about what goes down after dusk. Featuring the Fella Q Tips. It's all about a feeling.",
+            "reviewed": false
+          },
+          "it": {
+            "value": "The Sleepwalker. Un podcast su ciò che accade dopo il tramonto. Con the Fella Q Tips. È tutta una questione di sensazione.",
+            "reviewed": false
+          }
+        }
+      }
+    ]
+  }
+]

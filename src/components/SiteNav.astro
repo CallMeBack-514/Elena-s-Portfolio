@@ -1,21 +1,31 @@
 ---
-// The Section nav (spec: site-navigation). It is rendered once: on wide
+// The Section nav (spec: site-navigation): the home icon, then every Section
+// page, About last. It is rendered once: on wide
 // screens, and without JavaScript, it is a plain bar of links. Under 820 px
 // the script below collapses it behind a menu button and opens it as a
 // full-screen menu, with the rest of the page made `inert` while it is open.
-import { SECTIONS, type Language, type Section } from "../lib/languages";
+import { PAGES, type Language, type PageId } from "../lib/languages";
 import { sectionName, t } from "../i18n/ui";
 
 interface Props {
   lang: Language;
-  /** The Section whose page (or Outlet filter page) this is. */
-  current?: Section;
+  /** The page this is: "home" on the Main page, else the Section it belongs to. */
+  current?: PageId | "home";
+  /** "location" on a page inside the current Section (an Outlet filter page). */
+  currentKind?: "page" | "location";
 }
 
-const { lang, current } = Astro.props;
+const { lang, current, currentKind = "page" } = Astro.props;
+const mark = (page: PageId | "home") => (page === current ? currentKind : undefined);
 ---
 
-<nav class="nav" aria-label={t(lang, "nav.label")}>
+<nav
+  class="nav"
+  aria-label={t(lang, "nav.label")}
+  transition:persist
+  transition:name={`nav-${lang}`}
+  transition:animate="none"
+>
   <div class="wrap">
     <div>
       <button
@@ -34,13 +44,28 @@ const { lang, current } = Astro.props;
         </svg>
       </button>
       <ul id="nav-links">
-        {SECTIONS.map((section) => (
+        <li>
+          <a
+            class="nav-home"
+            href={`/${lang}/`}
+            aria-label={t(lang, "nav.home")}
+            aria-current={mark("home")}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"></path>
+              <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"></path>
+            </svg>
+          </a>
+        </li>
+        {PAGES.map((page) => (
           <li>
             <a
-              href={`/${lang}/${section}/`}
-              aria-current={section === current ? "page" : undefined}
+              href={`/${lang}/${page}/`}
+              aria-current={mark(page)}
+              data-page={page}
+              data-astro-reload={page === "these" ? true : undefined}
             >
-              {sectionName(lang, section)}
+              {sectionName(lang, page)}
             </a>
           </li>
         ))}
@@ -50,63 +75,111 @@ const { lang, current } = Astro.props;
 </nav>
 
 <script>
-  const root = document.documentElement;
-  const nav = document.querySelector<HTMLElement>("nav.nav");
-  const button = nav?.querySelector<HTMLButtonElement>(".menu-toggle");
+  // The nav is transition:persist (scoped per Language, see BaseLayout), so
+  // it never blips between pages in the same Language — but that also means
+  // the ClientRouter never re-renders its aria-current, which this
+  // recomputes from the URL instead. This module's top-level code only
+  // ever runs once; everything that needs the current nav/button queries it
+  // fresh inside setup(), rerun on every "astro:page-load" (first load
+  // included), since a Language switch does swap in a fresh, unbound nav.
 
-  if (nav && button) {
-    const wide = window.matchMedia("(min-width: 821px)");
+  function currentNavAndButton() {
+    const nav = document.querySelector<HTMLElement>("nav.nav");
+    const button = nav?.querySelector<HTMLButtonElement>(".menu-toggle");
+    return nav && button ? { nav, button } : undefined;
+  }
+
+  const isOpen = () => document.documentElement.dataset.menu === "open";
+
+  function setOpen(button: HTMLButtonElement, open: boolean, restoreFocus = false) {
+    document.documentElement.dataset.menu = open ? "open" : "closed";
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute(
+      "aria-label",
+      (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
+    );
     // Everything but the nav: made inert while the menu is open, so focus
     // and the accessibility tree stay inside it.
-    const rest = () =>
-      document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer");
-    const isOpen = () => root.dataset.menu === "open";
+    for (const element of document.querySelectorAll<HTMLElement>(
+      "body > header, body > main, body > footer",
+    )) {
+      element.inert = open;
+    }
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open && restoreFocus) button.focus();
+  }
 
-    const setOpen = (open: boolean, restoreFocus = false) => {
-      root.dataset.menu = open ? "open" : "closed";
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute(
-        "aria-label",
-        (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
-      );
-      for (const element of rest()) element.inert = open;
-      document.body.style.overflow = open ? "hidden" : "";
-      if (!open && restoreFocus) button.focus();
-    };
+  const wide = window.matchMedia("(min-width: 821px)");
+  wide.addEventListener("change", () => {
+    const refs = currentNavAndButton();
+    if (refs && wide.matches && isOpen()) setOpen(refs.button, false);
+  });
 
-    button.addEventListener("click", () => setOpen(!isOpen()));
+  // A page restored from the back/forward cache must not come back open.
+  window.addEventListener("pageshow", () => {
+    const refs = currentNavAndButton();
+    if (refs) setOpen(refs.button, false);
+  });
 
+  document.addEventListener("keydown", (event) => {
+    if (!isOpen()) return;
+    const refs = currentNavAndButton();
+    if (!refs) return;
+    const { nav, button } = refs;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(button, false, true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items: HTMLElement[] = [button, ...nav.querySelectorAll<HTMLElement>("a")];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  });
+
+  // Mirrors BaseLayout's current/currentKind props, but read from the live
+  // URL: "/fr/" is home, "/fr/articles/" marks Articles as the current
+  // page, "/fr/articles/le-devoir/" (an Outlet filter page, one segment
+  // deeper) marks it as the current location instead.
+  function syncCurrent(nav: HTMLElement) {
+    const segments = location.pathname.split("/").filter(Boolean);
+    const page = segments[1];
+    const kind: "page" | "location" = segments.length > 2 ? "location" : "page";
+    for (const link of nav.querySelectorAll<HTMLAnchorElement>("a[data-page], .nav-home")) {
+      const isHome = link.classList.contains("nav-home");
+      const matches = isHome ? !page : link.dataset.page === page;
+      if (matches) link.setAttribute("aria-current", kind);
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function setup() {
+    const refs = currentNavAndButton();
+    if (!refs) return;
+    const { nav, button } = refs;
+
+    syncCurrent(nav);
+
+    // A Language switch swaps in a fresh, unbound nav each time; staying in
+    // one Language keeps this same persisted nav (and button) across every
+    // navigation, so binding again here would double them up.
+    if (button.dataset.ready) return;
+    button.dataset.ready = "true";
+
+    button.addEventListener("click", () => setOpen(button, !isOpen()));
     nav.addEventListener("click", (event) => {
-      if (isOpen() && (event.target as Element).closest("a")) setOpen(false);
+      if (isOpen() && (event.target as Element).closest("a")) setOpen(button, false);
     });
-
-    document.addEventListener("keydown", (event) => {
-      if (!isOpen()) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false, true);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const items: HTMLElement[] = [button, ...nav.querySelectorAll<HTMLElement>("a")];
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    });
-
-    wide.addEventListener("change", () => {
-      if (wide.matches && isOpen()) setOpen(false);
-    });
-    // A page restored from the back/forward cache must not come back open.
-    window.addEventListener("pageshow", () => setOpen(false));
-
-    setOpen(false);
+    setOpen(button, false);
     button.hidden = false;
   }
+
+  document.addEventListener("astro:page-load", setup);
 </script>

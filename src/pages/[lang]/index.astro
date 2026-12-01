@@ -1,13 +1,32 @@
 ---
-// The Main page, one per Language (spec: main-page): Elena's portrait and
-// Collaborations, then one block per Section, in nav order: a Preview of
+// The Main page, one per Language (spec: main-page): the Portrait Preview
+// and Collaborations, then one block per Section, in nav order: a Preview of
 // Cards with "Tout voir →", the Thèse question, or "coming soon". Contact
 // closes the page.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
 import EntryCard from "../../components/EntryCard.astro";
+import PortraitBlock from "../../components/PortraitBlock.astro";
+import ShowBlock from "../../components/ShowBlock.astro";
+import StationBlock from "../../components/StationBlock.astro";
+import WebBlock from "../../components/WebBlock.astro";
+import "@arraypress/waveform-player/dist/waveform-player.css";
+import wfpScriptUrl from "@arraypress/waveform-player/dist/waveform-player.min.js?url";
+import WaveformPlayer from "@arraypress/waveform-astro/player";
+import thesePeaks from "../../data/audio-peaks/panique-morale-montreal-rave.json";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
-import { inLang, preview, textBlock } from "../../lib/content";
-import { articleCard } from "../../lib/cards";
+import {
+  inLang,
+  preview,
+  publishedClips,
+  publishedPosts,
+  publishedShows,
+  publishedStations,
+  publishedSubstackPosts,
+  textBlock,
+} from "../../lib/content";
+import { articleCard, clipCard, substackPostCard } from "../../lib/cards";
+import { previewOf } from "../../lib/entries";
 import { sectionName, t } from "../../i18n/ui";
 
 export function getStaticPaths() {
@@ -15,12 +34,17 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [portrait, collaborations, these, contact] = await Promise.all([
-  textBlock("portrait"),
-  textBlock("collaborations"),
+const [these, shows, stations, clips, posts, substackPosts] = await Promise.all([
   textBlock("these"),
-  textBlock("contact"),
+  publishedShows(),
+  publishedStations(),
+  publishedClips(),
+  publishedPosts(),
+  publishedSubstackPosts(),
 ]);
+const clipCards = previewOf(clips).map((clip) => clipCard(clip, lang));
+const artCards = previewOf(substackPosts).map((post) => substackPostCard(post, lang));
+const THESE_AUDIO_DURATION_SECONDS = 1955;
 
 const blocks = await Promise.all(
   SECTIONS.map(async (section) => ({
@@ -33,52 +57,117 @@ const blocks = await Promise.all(
 ---
 
 <BaseLayout lang={lang} path="" isMain>
-  <div class="wrap front">
-    <div class="lead">
-      <span class="label">{t(lang, "portrait.heading")}</span>
-      <h2>{inLang(portrait.heading, lang)}</h2>
-      {portrait.photo && (
-        <img
-          class="portrait-photo"
-          src={portrait.photo.src}
-          alt={inLang(portrait.photo.alt, lang)}
-        />
-      )}
-      {portrait.bio.map((paragraph) => (
-        <p class="stand">{inLang(paragraph, lang)}</p>
-      ))}
-      <p class="by">{inLang(portrait.byline, lang)}</p>
-    </div>
-    <aside aria-labelledby="collaborations-heading">
-      <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
-      <ul>
-        {collaborations.items.map((item) => (
-          <li>
-            <span class="outlet">{item.outlet}</span>
-            <span class="role">
-              {inLang(item.role, lang)}
-              {item.years && `, ${item.years}`}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </aside>
-  </div>
+  <PortraitBlock lang={lang} full={false} />
 
   {blocks.map(({ section, name, href, cards }) => (
     <section id={section} aria-labelledby={`${section}-heading`}>
       <div class="wrap">
         <div class="seghead">
           <h2 id={`${section}-heading`}>{name}</h2>
+          <a class="more" href={href} data-astro-reload={section === "these" ? true : undefined}>
+            {t(lang, section === "these" ? "readMore" : "seeAll")}
+            <span class="visually-hidden"> ({name})</span>
+            <svg
+              class="arrow"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h15M14 5l7 7-7 7"></path>
+            </svg>
+          </a>
         </div>
         {section === "these" ? (
           <div class="thesis-preview">
-            <blockquote>{inLang(these.question, lang)}</blockquote>
-            <a class="more" href={href}>
-              {t(lang, "readMore")}
-              <span class="visually-hidden"> ({name})</span> →
-            </a>
+            <blockquote>
+              <a class="thesis-title-link" href={href} data-astro-reload>
+                <span class="card-title-text">{inLang(these.question, lang)}</span>
+              </a>
+            </blockquote>
+            <div class="player player-preview">
+              <p class="label player-kicker">{t(lang, "player.kicker")}</p>
+              <WaveformPlayer
+                id="these-preview-player"
+                url="/audio/panique-morale-montreal-rave.mp3"
+                preload="none"
+                duration={THESE_AUDIO_DURATION_SECONDS}
+                waveform={thesePeaks}
+                waveformStyle="mirror"
+                barWidth={3}
+                barSpacing={1.5}
+                showVolume
+                showPlaybackSpeed
+                seekLabel={t(lang, "these.audio")}
+                playPauseLabel={t(lang, "player.playPause")}
+                volumeLabel={t(lang, "player.volume")}
+                speedLabel={t(lang, "player.speed")}
+              />
+              <script src={wfpScriptUrl} is:inline></script>
+              <a class="player-preview-link" href={href} aria-label={t(lang, "these.audio")}></a>
+            </div>
           </div>
+        ) : section === "balados" ? (
+          <>
+            {shows.length > 0 ? (
+              <ul class="show-preview-grid">
+                {shows.map((show) => (
+                  <li>
+                    <ShowBlock show={show} lang={lang} level={3} compact />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
+        ) : section === "radio" ? (
+          <ul class="station-preview-grid">
+            {stations.map((station) => (
+              <li>
+                <StationBlock station={station} lang={lang} level={3} compact />
+              </li>
+            ))}
+          </ul>
+        ) : section === "tele" ? (
+          <>
+            {clipCards.length > 0 ? (
+              <ul class="cards">
+                {clipCards.map((card) => (
+                  <li>
+                    <EntryCard card={card} lang={lang} level={3} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
+        ) : section === "web" ? (
+          <>
+            {posts.length > 0 ? (
+              <WebBlock posts={previewOf(posts)} lang={lang} compact />
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
+        ) : section === "art" ? (
+          <>
+            {artCards.length > 0 ? (
+              <ul class="cards">
+                {artCards.map((card) => (
+                  <li>
+                    <EntryCard card={card} lang={lang} level={3} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
         ) : (
           <>
             {cards.length > 0 ? (
@@ -92,33 +181,11 @@ const blocks = await Promise.all(
             ) : (
               <p class="soon">{t(lang, "comingSoon")}</p>
             )}
-            <a class="more" href={href}>
-              {t(lang, "seeAll")}
-              <span class="visually-hidden"> ({name})</span> →
-            </a>
           </>
         )}
       </div>
     </section>
   ))}
 
-  <section id="contact" class="contact" aria-labelledby="contact-heading">
-    <div class="wrap">
-      <div class="seghead">
-        <h2 id="contact-heading">{t(lang, "contact.heading")}</h2>
-      </div>
-      <p>
-        {t(lang, "contact.email")} <span class="email">{contact.email.value}</span>
-      </p>
-      <ul>
-        {contact.links.map((link) => (
-          <li>
-            <a href={link.url} target="_blank" rel="noopener">
-              {inLang(link.label, lang)} ↗
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <ContactBlock lang={lang} />
 </BaseLayout>

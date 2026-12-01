@@ -1,0 +1,111 @@
+---
+// The Art Section page: three Subsections — Substack (Cards, like
+// Articles), Collaborations (Cards, for outside projects), and Modèle
+// vivant (a Pinterest-style photo grid, hidden behind an eye-icon toggle).
+import SectionPage from "../../layouts/SectionPage.astro";
+import EntryCard from "../../components/EntryCard.astro";
+import { Picture } from "astro:assets";
+import { LANGUAGES, type Language } from "../../lib/languages";
+import {
+  publishedSubstackPosts,
+  publishedCollaborations,
+  publishedPhotos,
+  textBlock,
+  inLang,
+} from "../../lib/content";
+import { substackPostCard, collaborationCard } from "../../lib/cards";
+import { t } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const [substackPosts, collaborations, photos, art] = await Promise.all([
+  publishedSubstackPosts(),
+  publishedCollaborations(),
+  publishedPhotos(),
+  textBlock("art"),
+]);
+const substackCards = substackPosts.map((post) => substackPostCard(post, lang));
+const collaborationCards = collaborations.map((c) => collaborationCard(c, lang));
+const modeleVivantDescription = inLang(art.modeleVivantDescription, lang);
+---
+
+<SectionPage lang={lang} section="art" path="art/">
+  <section class="art-subsection" aria-labelledby="art-substack-heading">
+    <h2 id="art-substack-heading">{t(lang, "art.substack")}</h2>
+    {substackCards.length > 0 ? (
+      <ul class="cards">
+        {substackCards.map((card) => (
+          <li>
+            <EntryCard card={card} lang={lang} level={3} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="soon">{t(lang, "comingSoon")}</p>
+    )}
+  </section>
+
+  <section class="art-subsection" aria-labelledby="art-collaborations-heading">
+    <h2 id="art-collaborations-heading">{t(lang, "art.collaborations")}</h2>
+    {collaborationCards.length > 0 ? (
+      <ul class="cards">
+        {collaborationCards.map((card) => (
+          <li>
+            <EntryCard card={card} lang={lang} level={3} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="soon">{t(lang, "comingSoon")}</p>
+    )}
+  </section>
+
+  <details class="art-subsection photo-reveal">
+    <summary>
+      <div class="photo-reveal-row">
+        <h2>{t(lang, "art.modeleVivant")}</h2>
+        <span class="visually-hidden">{t(lang, "art.togglePhotos")}</span>
+        <svg
+          class="eye-icon"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+          <line class="eye-closed-path" x1="2.5" y1="21.5" x2="21.5" y2="2.5"></line>
+        </svg>
+      </div>
+      <p class="photo-reveal-desc">{modeleVivantDescription}</p>
+    </summary>
+    {photos.length > 0 ? (
+      <div class="photo-grid">
+        {photos.map((photo) => (
+          <div class="photo-grid-item">
+            <Picture
+              src={photo.image}
+              formats={["avif", "webp"]}
+              widths={[400, 800]}
+              sizes="(max-width: 640px) 100vw, 50vw"
+              alt=""
+            />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="soon">{t(lang, "art.noPhotosYet")}</p>
+    )}
+  </details>
+</SectionPage>
+
+<script>
+  import { initPhotoGrids } from "../../scripts/photo-grid";
+  initPhotoGrids();
+</script>

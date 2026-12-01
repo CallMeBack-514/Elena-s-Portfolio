@@ -78,13 +78,13 @@ reset Elena's password from the Supabase dashboard.
 
 ## Media
 
-- **Video** (Télé Clips): our own cover image and play button; the
-  platform's player (YouTube, or Radio-Canada's if it allows embedding)
-  loads only on click. Since ADR-0009 the cover exists for page weight, not
-  privacy; build step 2b-2 decides whether to keep it. Whether Radio-Canada's
-  player embeds is checked in build step 2b-2; if it doesn't, the Clip's
-  Card still links to its Detail page, which links to the Clip on
-  Radio-Canada instead of playing it.
+- **Video** (Télé Clips): Radio-Canada, Elena's only video Outlet, exposes
+  no `og:video` or `oEmbed` and no documented embed of any kind (confirmed
+  by inspection, same conclusion Radio's build already reached for
+  Radio-Canada audio). A Clip's Card links straight to the video on
+  Radio-Canada and opens it in a new tab — no cover-and-player mechanism,
+  no Detail page, same shape as an Article's Card. Revisit only if a
+  future video Outlet actually supports embedding.
 - **Images** (Entry images, including Outlets' share images): stored by us
   and never hotlinked (ADR-0010); the build generates the served sizes
   with Astro's image tooling.
@@ -93,8 +93,9 @@ reset Elena's password from the Supabase dashboard.
   one exists (build step 6). An Episode with no Spotify embed is shown as
   a link to where it is published; how feed Episodes are matched to their
   Spotify embeds is decided in build step 6.
-- **Fonts**: self-hosted through Astro's built-in fonts support; no Google
-  Fonts requests.
+- **Fonts**: Newsreader (body and masthead), Libre Franklin (interface) and
+  Work Sans (titles), all OFL and self-hosted through Astro's built-in fonts
+  support; no Google Fonts requests.
 - **Photos**: resized in the browser to max 2560 px before upload; the
   build generates the smaller sizes with Astro's image tooling (ADR-0008).
 

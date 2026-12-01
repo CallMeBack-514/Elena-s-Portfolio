@@ -1,0 +1,85 @@
+---
+// The Télé page and its Outlet filter pages (spec: tele-section). `outlet`
+// is undefined for /{lang}/tele/ and an Outlet's slug for
+// /{lang}/tele/{outlet}/, so both share one list and one filter — same
+// shape as Articles, even though every Clip is Radio-Canada today.
+import SectionPage from "../../../layouts/SectionPage.astro";
+import EntryCard from "../../../components/EntryCard.astro";
+import { LANGUAGES, type Language } from "../../../lib/languages";
+import { publishedClips } from "../../../lib/content";
+import { outletSlug } from "../../../lib/entries";
+import { clipCard } from "../../../lib/cards";
+import { t } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const clips = await publishedClips();
+  const outlets = [...new Set(clips.map((c) => c.outlet))];
+  // One page per Outlet, and only when there is a choice to make.
+  const slugs = outlets.length >= 2 ? outlets.map(outletSlug) : [];
+  return LANGUAGES.flatMap((lang) => [
+    { params: { lang, outlet: undefined } },
+    ...slugs.map((outlet) => ({ params: { lang, outlet } })),
+  ]);
+}
+
+const lang = Astro.params.lang as Language;
+const current = Astro.params.outlet;
+const all = await publishedClips();
+const outlets = [...new Set(all.map((c) => c.outlet))].sort((a, b) => a.localeCompare(b, lang));
+const outletName = outlets.find((o) => outletSlug(o) === current);
+const shown = current ? all.filter((c) => c.outlet === outletName) : all;
+const base = `/${lang}/tele/`;
+---
+
+<SectionPage
+  lang={lang}
+  section="tele"
+  path={current ? `tele/${current}/` : "tele/"}
+  title={outletName ? `${t(lang, "section.tele")} · ${outletName}` : undefined}
+  sectionCurrent={current ? "location" : "page"}
+>
+  <nav class="filter" aria-label={t(lang, "tele.formatFilter")}>
+    <ul>
+      <li>
+        <a href={base} aria-current="page">
+          {t(lang, "tele.topos")}
+        </a>
+      </li>
+      <li>
+        <a href={`${base}directs/`}>{t(lang, "tele.directs")}</a>
+      </li>
+    </ul>
+  </nav>
+  {outlets.length >= 2 && (
+    <nav class="filter" aria-label={t(lang, "filter.label")}>
+      <ul>
+        <li>
+          <a href={base} aria-current={current ? undefined : "page"}>
+            {t(lang, "filter.all")}
+          </a>
+        </li>
+        {outlets.map((outlet) => (
+          <li>
+            <a
+              href={`${base}${outletSlug(outlet)}/`}
+              aria-current={outlet === outletName ? "page" : undefined}
+            >
+              {outlet}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  {shown.length > 0 ? (
+    <ul class="cards">
+      {shown.map((clip, index) => (
+        <li>
+          <EntryCard card={clipCard(clip, lang)} lang={lang} level={2} eager={index < 3} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="soon">{t(lang, "comingSoon")}</p>
+  )}
+</SectionPage>

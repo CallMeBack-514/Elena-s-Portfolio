@@ -3,226 +3,313 @@
     "id": "vols-vehicule-peel-police",
     "status": "published",
     "order": 1,
-    "workTitle": "La police de Peel retrouve plus de 90 véhicules volés",
+    "workTitle": "La police de Peel retrouve plus de 90 véhicules volés, d’une valeur de 4,5 M$",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2301062/vols-vehicule-peel-police",
     "date": "2026-11-16",
     "description": {
       "fr": {
-        "value": "La police de Peel démantèle un réseau de vols de véhicules dans le Grand Toronto : douze arrestations et plus de 90 véhicules retrouvés.",
+        "value": "Douze personnes ont été arrêtées et plus de 90 véhicules volés ont été retrouvés après le démantèlement d’un réseau de vols de véhicules dans le Grand Toronto.",
         "reviewed": false
       },
       "en": {
-        "value": "Peel police take down a vehicle theft ring in the Greater Toronto Area: twelve arrests and more than 90 vehicles recovered.",
+        "value": "Twelve people were arrested and more than 90 stolen vehicles were recovered after a vehicle theft ring was dismantled in the Greater Toronto Area.",
         "reviewed": false
       },
       "it": {
-        "value": "La polizia di Peel smantella una rete di furti d'auto nella Grande Toronto: dodici arresti e oltre 90 veicoli ritrovati.",
+        "value": "Dodici persone sono state arrestate e oltre 90 veicoli rubati sono stati ritrovati dopo lo smantellamento di una rete di furti d'auto nella Grande Toronto.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/vols-vehicule-peel-police.jpg"
+    "image": "../../assets/entries/articles/vols-vehicule-peel-police.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Giustizia",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "comptes-instagram-suspendus-lgbtq-meta",
     "status": "published",
     "order": 2,
-    "workTitle": "Instagram suspend des comptes de créateurs LGBTQ+",
+    "workTitle": "La modération de Meta pénalise-t-elle davantage les contenus queers?",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2294014/comptes-instagram-suspendus-lgbtq-meta",
     "date": "2026-10-30",
     "description": {
       "fr": {
-        "value": "Des créateurs LGBTQ+ voient leurs comptes Instagram suspendus sans explication et peinent à joindre Meta, tandis que des groupes s'inquiètent du projet de loi C-34.",
+        "value": "Privés de leurs comptes Instagram sans explication, des créateurs LGBTQ+ peinent à joindre un humain chez Meta, et des groupes s’inquiètent de C-34.",
         "reviewed": false
       },
       "en": {
-        "value": "LGBTQ+ creators lose their Instagram accounts without explanation and struggle to reach anyone at Meta, as advocacy groups raise concerns about Bill C-34.",
+        "value": "Cut off from their Instagram accounts without explanation, LGBTQ+ creators struggle to reach a human at Meta, and groups are worried about C-34.",
         "reviewed": false
       },
       "it": {
-        "value": "Creatori LGBTQ+ si vedono sospendere l'account Instagram senza spiegazioni e faticano a contattare Meta, mentre alcune associazioni si preoccupano del progetto di legge C-34.",
+        "value": "Privati dei loro account Instagram senza spiegazioni, i creator LGBTQ+ faticano a raggiungere una persona in carne e ossa da Meta, e alcuni gruppi si preoccupano di C-34.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/comptes-instagram-suspendus-lgbtq-meta.jpg"
+    "image": "../../assets/entries/articles/comptes-instagram-suspendus-lgbtq-meta.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "elections-milton-kratz-zainab-respect",
     "status": "published",
     "order": 3,
-    "workTitle": "Le lait frappé du respect politique servi par une ancienne organisatrice de Mamdani",
+    "workTitle": "Miser sur le respect en politique, est-ce payant?",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2292547/elections-milton-kratz-zainab-respect",
     "date": "2026-10-14",
     "description": {
       "fr": {
-        "value": "À Milton, en Ontario, deux candidats à la mairie, dont une ancienne organisatrice de Mamdani, misent sur un lait frappé pour débattre dans le respect.",
+        "value": "Le lait frappé pour illustrer les désaccords politiques dans le respect, voilà la recette de deux candidats à la mairie de Milton, en Ontario.",
         "reviewed": false
       },
       "en": {
-        "value": "In Milton, Ontario, two mayoral candidates, one a former Mamdani organizer, use a milkshake to show they can disagree respectfully.",
+        "value": "Using a milkshake to illustrate political disagreement with respect: that is the recipe of two candidates for mayor of Milton, Ontario.",
         "reviewed": false
       },
       "it": {
-        "value": "A Milton, in Ontario, due candidati sindaco, tra cui un'ex organizzatrice di Mamdani, usano un frappè per mostrare che si può dissentire con rispetto.",
+        "value": "Il frappè per illustrare i disaccordi politici nel rispetto: ecco la ricetta di due candidati a sindaco di Milton, in Ontario.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/elections-milton-kratz-zainab-respect.jpg"
+    "image": "../../assets/entries/articles/elections-milton-kratz-zainab-respect.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Politique municipale",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Municipal politics",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Politica municipale",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "action-grace-scott-mission-charite",
     "status": "published",
     "order": 4,
-    "workTitle": "Action de grâce à Scott Mission : l’image de la crise",
+    "workTitle": "L’Action de grâce à Scott Mission : un havre de chaleur face à la détresse financière",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2292396/action-grace-scott-mission-charite",
     "date": "2026-10-12",
     "description": {
       "fr": {
-        "value": "Devant l'explosion de la demande d'aide alimentaire, Scott Mission a servi son repas de l'Action de grâce à plus de 600 personnes.",
+        "value": "Face à l'explosion de la demande d'aide alimentaire, Scott Mission a servi son traditionnel repas de l’Action de grâce à plus de 600 personnes.",
         "reviewed": false
       },
       "en": {
-        "value": "With demand for food aid soaring, Scott Mission served its Thanksgiving meal to more than 600 people.",
+        "value": "Faced with a surge in demand for food aid, Scott Mission served its traditional Thanksgiving meal to more than 600 people.",
         "reviewed": false
       },
       "it": {
-        "value": "Con la domanda di aiuti alimentari in forte crescita, la Scott Mission ha servito il pranzo del Ringraziamento a più di 600 persone.",
+        "value": "Di fronte all'esplosione della domanda di aiuti alimentari, la Scott Mission ha servito il suo tradizionale pranzo del Ringraziamento a più di 600 persone.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/action-grace-scott-mission-charite.jpg"
-  },
-  {
-    "id": "parcs-automne-ontario-couleurs-feuilles",
-    "status": "published",
-    "order": 5,
-    "workTitle": "El Niño changera-t-il les couleurs d’automne?",
-    "originalLanguage": "fr",
-    "outlet": "Radio-Canada",
-    "url": "https://ici.radio-canada.ca/article/info/2291129/parcs-automne-ontario-couleurs-feuilles",
-    "date": "2026-10-11",
-    "description": {
+    "image": "../../assets/entries/articles/action-grace-scott-mission-charite.jpg",
+    "kicker": {
       "fr": {
-        "value": "Les couleurs d'automne culminent déjà dans plusieurs parcs ontariens, et selon des spécialistes, El Niño ne devrait rien y changer.",
+        "value": "Société",
         "reviewed": false
       },
       "en": {
-        "value": "Fall colours are already peaking in several Ontario parks, and experts say El Niño should make no difference.",
+        "value": "Society",
         "reviewed": false
       },
       "it": {
-        "value": "I colori dell'autunno sono già al culmine in diversi parchi dell'Ontario e, secondo gli esperti, El Niño non dovrebbe cambiare nulla.",
+        "value": "Società",
         "reviewed": false
       }
-    },
-    "image": "../../assets/entries/articles/parcs-automne-ontario-couleurs-feuilles.jpg"
+    }
   },
   {
     "id": "convento-rico-fermeture-lgbtq",
     "status": "published",
     "order": 6,
-    "workTitle": "Le club queer El Convento Rico ferme ses portes à Toronto",
+    "workTitle": "Le populaire club queer El Convento Rico ferme ses portes à Toronto",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2289513/convento-rico-fermeture-lgbtq",
     "date": "2026-10-03",
     "description": {
       "fr": {
-        "value": "Après plus de trente ans, le club queer El Convento Rico ferme ses portes à Toronto.",
+        "value": "Après plus de trois décennies à faire danser les Torontois, El Convento Rico a fermé ses portes hier soir. Le club a publié une annonce sur ses réseaux sociaux.",
         "reviewed": false
       },
       "en": {
-        "value": "After more than thirty years, the queer club El Convento Rico closes its doors in Toronto.",
+        "value": "After more than three decades of getting Torontonians dancing, El Convento Rico closed its doors last night. The club posted an announcement on its social media.",
         "reviewed": false
       },
       "it": {
-        "value": "Dopo più di trent'anni, il locale queer El Convento Rico chiude i battenti a Toronto.",
+        "value": "Dopo più di tre decenni passati a far ballare i torontesi, El Convento Rico ha chiuso i battenti ieri sera. Il locale ha pubblicato un annuncio sui suoi social.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/convento-rico-fermeture-lgbtq.jpg"
+    "image": "../../assets/entries/articles/convento-rico-fermeture-lgbtq.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Communauté LGBTQ+",
+        "reviewed": false
+      },
+      "en": {
+        "value": "LGBTQ+ community",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Comunità LGBTQ+",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "pib-guerre-tarifs-etats-unis",
     "status": "published",
     "order": 7,
-    "workTitle": "Le PIB de juillet est resté stable malgré la crise tarifaire",
+    "workTitle": "Le PIB de juillet est resté stable, malgré la crise tarifaire",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2288445/pib-guerre-tarifs-etats-unis",
     "date": "2026-09-29",
     "description": {
       "fr": {
-        "value": "Le PIB canadien est resté stable en juillet malgré la crise tarifaire, mais Deloitte prévoit une croissance plus faible l'an prochain.",
+        "value": "Deloitte avertit que la croissance du PIB continuera l'an prochain mais de moindre mesure, et qu'une escalade des tensions pourrait empirer la situation",
         "reviewed": false
       },
       "en": {
-        "value": "Canada's GDP held steady in July despite the tariff crisis, but Deloitte expects slower growth next year.",
+        "value": "Deloitte warns that GDP growth will continue next year but to a lesser extent, and that an escalation of tensions could make the situation worse",
         "reviewed": false
       },
       "it": {
-        "value": "A luglio il PIL canadese è rimasto stabile nonostante la crisi dei dazi, ma Deloitte prevede una crescita più debole l'anno prossimo.",
+        "value": "Deloitte avverte che la crescita del PIL proseguirà l'anno prossimo ma in misura minore, e che un'escalation delle tensioni potrebbe peggiorare la situazione",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/pib-guerre-tarifs-etats-unis.jpg"
+    "image": "../../assets/entries/articles/pib-guerre-tarifs-etats-unis.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Économie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Economy",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Economia",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "nature-acces-racisees-barrieres-ontario",
     "status": "published",
     "order": 8,
-    "workTitle": "Redéfinir le visage du plein air canadien",
+    "workTitle": "L’inclusivité en plein air : briser le « mur blanc » de la nature",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2278088/nature-acces-racisees-barrieres-ontario",
     "date": "2026-08-28",
     "description": {
       "fr": {
-        "value": "Des barrières culturelles et psychologiques tiennent encore des personnes racisées, notamment des femmes, à l'écart du plein air au Canada.",
+        "value": "Des barrières culturelles et psychologiques empêchent encore certaines personnes, donc des femmes racisées, de se sentir à leur place en plein air.",
         "reviewed": false
       },
       "en": {
-        "value": "Cultural and psychological barriers still keep racialized people, especially women, from feeling at home in Canada's outdoors.",
+        "value": "Cultural and psychological barriers still keep some people, including racialized women, from feeling they belong outdoors.",
         "reviewed": false
       },
       "it": {
-        "value": "Barriere culturali e psicologiche tengono ancora le persone razzializzate, in particolare le donne, lontane dalla vita all'aria aperta in Canada.",
+        "value": "Barriere culturali e psicologiche impediscono ancora ad alcune persone, tra cui donne razzializzate, di sentirsi al proprio posto all'aria aperta.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/nature-acces-racisees-barrieres-ontario.jpg"
+    "image": "../../assets/entries/articles/nature-acces-racisees-barrieres-ontario.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "anne-marie-couffin-deces-francophonie",
     "status": "published",
     "order": 9,
-    "workTitle": "Francophonie : Anne-Marie Couffin s’éteint à 84 ans",
+    "workTitle": "Anne-Marie Couffin, pionnière de la francophonie torontoise, s’éteint à 84 ans",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2277226/anne-marie-couffin-deces-francophonie",
     "date": "2026-08-24",
     "description": {
       "fr": {
-        "value": "Hommage à Anne-Marie Couffin, première directrice générale du COFTM, qui laisse un héritage durable à la francophonie torontoise. Coécrit avec Hadrien Volle.",
+        "value": "Première directrice générale du COFTM, et militante pour la francophonie, Anne-Marie Couffin laisse un héritage durable à la francophonie torontoise.",
         "reviewed": false
       },
       "en": {
-        "value": "A tribute to Anne-Marie Couffin, the first executive director of COFTM, who leaves a lasting legacy for Toronto's French-speaking community. Co-written with Hadrien Volle.",
+        "value": "The first executive director of COFTM and a campaigner for the French-speaking community, Anne-Marie Couffin leaves a lasting legacy to Toronto's francophonie.",
         "reviewed": false
       },
       "it": {
-        "value": "Omaggio ad Anne-Marie Couffin, prima direttrice generale del COFTM, che lascia un'eredità duratura alla comunità francofona di Toronto. Scritto con Hadrien Volle.",
+        "value": "Prima direttrice generale del COFTM e militante per la francofonia, Anne-Marie Couffin lascia un'eredità duratura alla francofonia torontina.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/anne-marie-couffin-deces-francophonie.jpg"
+    "image": "../../assets/entries/articles/anne-marie-couffin-deces-francophonie.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Francophonie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Francophone community",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francofonia",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "universite-ontario-francais-record-rentree",
@@ -235,19 +322,33 @@
     "date": "2026-08-20",
     "description": {
       "fr": {
-        "value": "L'Université de l'Ontario français s'attend à sa plus grande cohorte depuis son ouverture en 2021, avec environ 900 étudiants.",
+        "value": "L’Université de l’Ontario français (UOF) prévoit accueillir environ 900 étudiants cet automne, sa plus grande cohorte depuis son ouverture en 2021.",
         "reviewed": false
       },
       "en": {
-        "value": "The Université de l'Ontario français expects its largest intake since opening in 2021, with about 900 students.",
+        "value": "The Université de l'Ontario français (UOF) expects to welcome about 900 students this fall, its largest cohort since it opened in 2021.",
         "reviewed": false
       },
       "it": {
-        "value": "L'Université de l'Ontario français prevede la sua coorte più numerosa dall'apertura nel 2021, con circa 900 studenti.",
+        "value": "L'Université de l'Ontario français (UOF) prevede di accogliere circa 900 studenti quest'autunno, la coorte più numerosa dall'apertura nel 2021.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/universite-ontario-francais-record-rentree.jpg"
+    "image": "../../assets/entries/articles/universite-ontario-francais-record-rentree.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Éducation",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Education",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Istruzione",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "tarifs-douaniers-ontario-usa",
@@ -260,44 +361,72 @@
     "date": "2026-08-19",
     "description": {
       "fr": {
-        "value": "Le report de trois jours des tarifs américains de 50 % laisse l'Ontario dans l'incertitude pendant que les négociations se poursuivent.",
+        "value": "Les négociations canado-américaines se poursuivent grâce au report de trois jours des tarifs de 50 %. L'incertitude persiste en Ontario.",
         "reviewed": false
       },
       "en": {
-        "value": "A three-day delay of the 50% US tariffs leaves Ontario in limbo as negotiations continue.",
+        "value": "Canada-US negotiations continue thanks to a three-day delay of the 50% tariffs. Uncertainty persists in Ontario.",
         "reviewed": false
       },
       "it": {
-        "value": "Il rinvio di tre giorni dei dazi americani del 50% lascia l'Ontario nell'incertezza mentre i negoziati proseguono.",
+        "value": "I negoziati canado-americani proseguono grazie al rinvio di tre giorni dei dazi del 50%. L'incertezza persiste in Ontario.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/tarifs-douaniers-ontario-usa.jpg"
+    "image": "../../assets/entries/articles/tarifs-douaniers-ontario-usa.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Économie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Economy",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Economia",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "manifestations-bob-rae-conseil-tmu",
     "status": "published",
     "order": 12,
-    "workTitle": "TMU : Un conseil formé pour mieux gérer les manifestations",
+    "workTitle": "Arrestations à TMU : un conseil est formé pour mieux encadrer les manifestations",
     "originalLanguage": "fr",
     "outlet": "Radio-Canada",
     "url": "https://ici.radio-canada.ca/article/info/2276056/manifestations-bob-rae-conseil-tmu",
     "date": "2026-08-18",
     "description": {
       "fr": {
-        "value": "L'Université métropolitaine de Toronto crée un groupe de travail chargé d'un plan d'action sur les manifestations sur son campus.",
+        "value": "L'université métropolitaine de Toronto forme un groupe de travail qui élaborera un plan d’action sur la manière de gérer les manifestations sur le campus.",
         "reviewed": false
       },
       "en": {
-        "value": "Toronto Metropolitan University sets up a working group to draft an action plan on handling protests on campus.",
+        "value": "Toronto Metropolitan University is forming a working group that will draw up an action plan on how to handle protests on campus.",
         "reviewed": false
       },
       "it": {
-        "value": "La Toronto Metropolitan University istituisce un gruppo di lavoro per un piano d'azione sulla gestione delle proteste nel campus.",
+        "value": "La Toronto Metropolitan University costituisce un gruppo di lavoro che elaborerà un piano d'azione su come gestire le proteste nel campus.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/manifestations-bob-rae-conseil-tmu.jpg"
+    "image": "../../assets/entries/articles/manifestations-bob-rae-conseil-tmu.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Enseignement universitaire",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Higher education",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Istruzione universitaria",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "virus-nil-occidental-moustique",
@@ -310,19 +439,33 @@
     "date": "2026-08-18",
     "description": {
       "fr": {
-        "value": "Une piqûre de moustique a bouleversé la vie d'André Gagné, 60 ans : portrait d'un homme qui réapprend à vivre après le virus du Nil occidental.",
+        "value": "À 60 ans, André Gagné travaillait pour Postes Canada, rénovait des maisons et menait une vie active. Puis, un jour, une piqûre de moustique a changé sa vie.",
         "reviewed": false
       },
       "en": {
-        "value": "A mosquito bite upended the life of André Gagné, 60: the story of a man rebuilding his life after West Nile virus.",
+        "value": "At 60, André Gagné worked for Canada Post, renovated houses and led an active life. Then, one day, a mosquito bite changed his life.",
         "reviewed": false
       },
       "it": {
-        "value": "Una puntura di zanzara ha sconvolto la vita di André Gagné, 60 anni: il ritratto di un uomo che ricomincia a vivere dopo il virus del Nilo occidentale.",
+        "value": "A 60 anni, André Gagné lavorava per Poste Canada, ristrutturava case e conduceva una vita attiva. Poi, un giorno, la puntura di una zanzara gli ha cambiato la vita.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/virus-nil-occidental-moustique.jpg"
+    "image": "../../assets/entries/articles/virus-nil-occidental-moustique.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Santé",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Health",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Salute",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "vladimir-korneev-refugie-trouve-musique-maison",
@@ -335,15 +478,30 @@
     "date": "2025-12-22",
     "description": {
       "fr": {
-        "value": "Portrait de Vladimir Kornéev, chanteur d'origine géorgienne et réfugié, qui trouve sa place sur les scènes québécoises.",
+        "value": "Portrait du chanteur d’origine géorgienne, qui se taille une place sur les scènes québécoises.",
         "reviewed": false
       },
       "en": {
-        "value": "A portrait of Vladimir Kornéev, a Georgian-born singer and refugee finding his place on Quebec stages.",
+        "value": "A portrait of the Georgian-born singer, who is carving out a place for himself on Quebec stages.",
         "reviewed": false
       },
       "it": {
-        "value": "Ritratto di Vladimir Kornéev, cantante di origine georgiana e rifugiato, che si fa strada sui palchi del Québec.",
+        "value": "Ritratto del cantante di origine georgiana, che si sta ritagliando un posto sui palchi del Québec.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/vladimir-korneev-refugie-trouve-musique-maison.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Musique",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Music",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Musica",
         "reviewed": false
       }
     }
@@ -359,15 +517,30 @@
     "date": "2025-12-19",
     "description": {
       "fr": {
-        "value": "Anas Hassouna et Oussama Fares présentent « Noël des autres », un spectacle qui prend le contre-pied de l'esprit des Fêtes.",
+        "value": "Anas Hassouna et Oussama Fares proposent «Noël des autres», un spectacle en décalage avec l’esprit du temps des Fêtes.",
         "reviewed": false
       },
       "en": {
-        "value": "Anas Hassouna and Oussama Fares present \"Noël des autres\", a show that runs against the holiday spirit.",
+        "value": "Anas Hassouna and Oussama Fares offer «Noël des autres», a show out of step with the spirit of the holiday season.",
         "reviewed": false
       },
       "it": {
-        "value": "Anas Hassouna e Oussama Fares presentano «Noël des autres», uno spettacolo controcorrente rispetto allo spirito delle feste.",
+        "value": "Anas Hassouna e Oussama Fares propongono «Noël des autres», uno spettacolo fuori sintonia con lo spirito delle feste.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/noel-ceux-ne-fetent-pas.webp",
+    "kicker": {
+      "fr": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Cultura",
         "reviewed": false
       }
     }
@@ -383,19 +556,33 @@
     "date": "2025-10-14",
     "description": {
       "fr": {
-        "value": "L'ancien garde des Sceaux Éric Dupond-Moretti revient sur ses quatre années au ministère de la Justice en France.",
+        "value": "L’ex-garde des sceaux français revient sur ses quatre années à la tête du ministère de la Justice.",
         "reviewed": false
       },
       "en": {
-        "value": "Former French justice minister Éric Dupond-Moretti looks back on his four years at the ministry.",
+        "value": "The former French justice minister looks back on his four years at the head of the Ministry of Justice.",
         "reviewed": false
       },
       "it": {
-        "value": "L'ex ministro della Giustizia francese Éric Dupond-Moretti ripercorre i suoi quattro anni al ministero.",
+        "value": "L'ex ministro della Giustizia francese ripercorre i suoi quattro anni alla guida del ministero della Giustizia.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/j-ai-dit-oui-coulisses-pouvoir-eric-dupond-moretti.jpg"
+    "image": "../../assets/entries/articles/j-ai-dit-oui-coulisses-pouvoir-eric-dupond-moretti.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Théâtre",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Theatre",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Teatro",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "affronter-ecoanxiete-grace-art",
@@ -408,19 +595,33 @@
     "date": "2025-09-11",
     "description": {
       "fr": {
-        "value": "L'exposition « Panic Room… Pièces de survie » met en images l'écoanxiété, une peur bien de notre temps.",
+        "value": "L’exposition «Panic Room… Pièces de survie» réunit des œuvres qui traduisent en images une peur bien contemporaine.",
         "reviewed": false
       },
       "en": {
-        "value": "The exhibition \"Panic Room… Pièces de survie\" turns eco-anxiety, a very contemporary fear, into images.",
+        "value": "The exhibition «Panic Room… Pièces de survie» brings together works that turn a very contemporary fear into images.",
         "reviewed": false
       },
       "it": {
-        "value": "La mostra «Panic Room… Pièces de survie» trasforma in immagini l'ecoansia, una paura tutta contemporanea.",
+        "value": "La mostra «Panic Room… Pièces de survie» riunisce opere che traducono in immagini una paura tutta contemporanea.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/affronter-ecoanxiete-grace-art.jpg"
+    "image": "../../assets/entries/articles/affronter-ecoanxiete-grace-art.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Arts visuels",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Visual arts",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Arti visive",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "entreprises-quebecoises-veulent-creer-filiere-recyclage-textile",
@@ -433,19 +634,33 @@
     "date": "2025-09-09",
     "description": {
       "fr": {
-        "value": "Trois entrepreneurs québécois proposent des solutions pour créer une filière de recyclage textile et réduire le gaspillage.",
+        "value": "Trois entrepreneurs proposent des solutions novatrices au gaspillage textile.",
         "reviewed": false
       },
       "en": {
-        "value": "Three Quebec entrepreneurs propose ways to build a textile recycling industry and cut waste.",
+        "value": "Three entrepreneurs propose innovative solutions to textile waste.",
         "reviewed": false
       },
       "it": {
-        "value": "Tre imprenditori del Québec propongono soluzioni per creare una filiera del riciclo tessile e ridurre gli sprechi.",
+        "value": "Tre imprenditori propongono soluzioni innovative allo spreco tessile.",
         "reviewed": false
       }
     },
-    "image": "../../assets/entries/articles/entreprises-quebecoises-veulent-creer-filiere-recyclage-textile.jpg"
+    "image": "../../assets/entries/articles/entreprises-quebecoises-veulent-creer-filiere-recyclage-textile.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Environnement",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Environment",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ambiente",
+        "reviewed": false
+      }
+    }
   },
   {
     "id": "serie-fiers-etre-entre-communaute-lgbtq-spvm-fosse-demeure",
@@ -458,15 +673,30 @@
     "date": "2025-08-05",
     "description": {
       "fr": {
-        "value": "Les répressions policières du passé laissent encore une cicatrice entre la communauté LGBTQ+ de Montréal et le SPVM.",
+        "value": "La cicatrice des répressions policières du passé est encore douloureuse.",
         "reviewed": false
       },
       "en": {
-        "value": "Past police crackdowns still leave a scar between Montreal's LGBTQ+ community and the city's police.",
+        "value": "The scar left by past police crackdowns is still painful.",
         "reviewed": false
       },
       "it": {
-        "value": "Le repressioni della polizia del passato lasciano ancora una cicatrice tra la comunità LGBTQ+ di Montréal e la polizia cittadina.",
+        "value": "La cicatrice delle repressioni poliziesche del passato fa ancora male.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/serie-fiers-etre-entre-communaute-lgbtq-spvm-fosse-demeure.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
         "reviewed": false
       }
     }
@@ -482,15 +712,30 @@
     "date": "2025-08-05",
     "description": {
       "fr": {
-        "value": "L'exposition « Titanic. Un voyage immersif », à la Place Bonaventure, s'appuie sur des centaines d'artefacts.",
+        "value": "L’exposition «Titanic. Un voyage immersif» s’articule autour d’une collection de centaines d’artefacts.",
         "reviewed": false
       },
       "en": {
-        "value": "The exhibition \"Titanic. Un voyage immersif\" at Place Bonaventure is built around hundreds of artifacts.",
+        "value": "The exhibition «Titanic. Un voyage immersif» is built around a collection of hundreds of artifacts.",
         "reviewed": false
       },
       "it": {
-        "value": "La mostra «Titanic. Un voyage immersif», alla Place Bonaventure, si basa su centinaia di reperti.",
+        "value": "La mostra «Titanic. Un voyage immersif» è costruita attorno a una collezione di centinaia di reperti.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/replonger-histoire-titanic-place-bonaventure.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Cultura",
         "reviewed": false
       }
     }
@@ -506,15 +751,30 @@
     "date": "2025-08-04",
     "description": {
       "fr": {
-        "value": "Le Bistro à Jojo fête ses 50 ans de blues avec une programmation spéciale tout le mois d'août.",
+        "value": "Pour souligner son demi-siècle d’existence, le bar offrira une programmation spéciale tout au long du mois d’août.",
         "reviewed": false
       },
       "en": {
-        "value": "Le Bistro à Jojo marks 50 years of blues with a special line-up all through August.",
+        "value": "To mark its half-century, the bar will offer a special line-up throughout the month of August.",
         "reviewed": false
       },
       "it": {
-        "value": "Le Bistro à Jojo festeggia 50 anni di blues con una programmazione speciale per tutto il mese di agosto.",
+        "value": "Per celebrare il suo mezzo secolo di vita, il locale offrirà una programmazione speciale per tutto il mese di agosto.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/bistro-jojo-50-ans-blues.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Musique",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Music",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Musica",
         "reviewed": false
       }
     }
@@ -530,15 +790,30 @@
     "date": "2025-07-29",
     "description": {
       "fr": {
-        "value": "Lou-Adriane Cassidy, Yves Jarvis et Ribbon Skirt sont en lice pour le Prix de la chanson Polaris.",
+        "value": "Lou-Adriane Cassidy, Yves Jarvis et Ribbon Skirt sont en lice pour le Prix de la chanson.",
         "reviewed": false
       },
       "en": {
-        "value": "Lou-Adriane Cassidy, Yves Jarvis and Ribbon Skirt are in the running for the Polaris Heritage song prize.",
+        "value": "Lou-Adriane Cassidy, Yves Jarvis and Ribbon Skirt are in the running for the song prize.",
         "reviewed": false
       },
       "it": {
-        "value": "Lou-Adriane Cassidy, Yves Jarvis e Ribbon Skirt sono in gara per il premio Polaris alla canzone.",
+        "value": "Lou-Adriane Cassidy, Yves Jarvis e Ribbon Skirt sono in gara per il premio alla canzone.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/trois-chansons-quebecoises-lice-prix-chanson-polaris.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Musique",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Music",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Musica",
         "reviewed": false
       }
     }
@@ -554,15 +829,1459 @@
     "date": "2025-07-28",
     "description": {
       "fr": {
-        "value": "Le milieu de la nuit juge insuffisant le nouveau règlement sur le bruit du Plateau-Mont-Royal.",
+        "value": "Des mesures jugées insuffisantes par le monde nocturne de l’arrondissement du Plateau-Mont-Royal.",
         "reviewed": false
       },
       "en": {
-        "value": "Nightlife venues find the Plateau-Mont-Royal's new noise bylaw falls short.",
+        "value": "Measures judged insufficient by the nightlife world of the Plateau-Mont-Royal borough.",
         "reviewed": false
       },
       "it": {
-        "value": "Il mondo della notte giudica insufficiente il nuovo regolamento sul rumore del Plateau-Mont-Royal.",
+        "value": "Misure giudicate insufficienti dal mondo notturno del quartiere Plateau-Mont-Royal.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/scene-nocturne-accueille-tiedement-nouveau-reglement-bruit-plateau-mont-royal.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Transports",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Transportation",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Trasporti",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "montreal-mother-goose-program",
+    "status": "published",
+    "order": 24,
+    "workTitle": "Childhood language program helps Montreal families find community through song and story",
+    "originalLanguage": "en",
+    "outlet": "CBC",
+    "url": "https://www.cbc.ca/news/canada/montreal/montreal-community-song-and-story-mother-goose-1.7170843",
+    "date": "2024-04-27",
+    "description": {
+      "fr": {
+        "value": "Les exercices musicaux et de mouvement du programme Mère l'Oie parent-enfant visent à stimuler le développement du langage et à renforcer le lien parent-enfant. Mais le groupe montréalais a aussi constaté un autre bénéfice : la création d'une communauté entre les familles qui y participent.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The musical and movement exercises of the Parent-Child Mother Goose Program are designed to encourage language development and strengthen parent-child bonds. But the Montreal group has also noticed another benefit: the development of community between the families that attend.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Gli esercizi musicali e di movimento del programma Mamma Oca genitore-bambino sono pensati per stimolare lo sviluppo del linguaggio e rafforzare il legame tra genitore e figlio. Ma il gruppo di Montreal ha notato anche un altro beneficio: la nascita di una comunità tra le famiglie che vi partecipano.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/montreal-mother-goose-program.jpg"
+  },
+  {
+    "id": "alexandre-duval-animera-premiere-heure-rentree",
+    "status": "published",
+    "order": 25,
+    "workTitle": "Alexandre Duval animera «Première heure» dès la rentrée",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/medias/904594/alexandre-duval-animera-premiere-heure-rentree",
+    "date": "2025-07-28",
+    "description": {
+      "fr": {
+        "value": "Le nouvel animateur reviendra en ondes sur l’émission matinale d’ICI Première à Québec dès le 2 septembre.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The new host will return on air for ICI Première’s morning show in Quebec City starting September 2.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il nuovo conduttore tornerà in onda per il programma mattutino di ICI Première a Quebec City a partire dal 2 settembre.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/alexandre-duval-animera-premiere-heure-rentree.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Médias",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Media",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Media",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "cirque-soleil-face-defi-recyclage-textile",
+    "status": "published",
+    "order": 26,
+    "workTitle": "Le Cirque du Soleil face au défi du recyclage textile",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/904288/cirque-soleil-face-defi-recyclage-textile",
+    "date": "2025-07-28",
+    "description": {
+      "fr": {
+        "value": "Des quantités importantes de textiles sont détruites au nom de la propriété intellectuelle.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Significant quantities of textiles are destroyed in the name of intellectual property.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Grandi quantità di tessuti vengono distrutte in nome della proprietà intellettuale.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/cirque-soleil-face-defi-recyclage-textile.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Cultura",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "just-for-you-performance-tete-tete",
+    "status": "published",
+    "order": 27,
+    "workTitle": "«Just for You»: performance en tête-à-tête",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/theatre/903184/just-for-you-performance-tete-tete",
+    "date": "2025-07-24",
+    "description": {
+      "fr": {
+        "value": "PHI présente une œuvre en réalité virtuelle qui veut réconcilier public et artistes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "PHI presents a virtual-reality piece that aims to reconcile audiences and performers.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "PHI presenta un'opera in realtà virtuale che vuole riconciliare pubblico e artisti.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/just-for-you-performance-tete-tete.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Théâtre",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Theatre",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Teatro",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "symboles-criminels-collent-peau",
+    "status": "published",
+    "order": 28,
+    "workTitle": "Des symboles criminels qui collent à la peau",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/902056/symboles-criminels-collent-peau",
+    "date": "2025-07-21",
+    "description": {
+      "fr": {
+        "value": "Emblèmes criminels, certains tatouages entraînent un coût social élevé et envoient un signal fort.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "As criminal emblems, some tattoos carry a high social cost and send a powerful signal.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Come emblemi criminali, alcuni tatuaggi comportano un alto costo sociale e inviano un segnale forte.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/symboles-criminels-collent-peau.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "waly-dia-franc-tireur-humour-politique-francais",
+    "status": "published",
+    "order": 29,
+    "workTitle": "Waly Dia, franc-tireur de l’humour politique français",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/901765/waly-dia-franc-tireur-humour-politique-francais",
+    "date": "2025-07-18",
+    "description": {
+      "fr": {
+        "value": "L’humoriste d’outre-Atlantique présente «Une heure à tuer» samedi soir à l’Olympia de Montréal.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The French comedian presents “Une heure à tuer” Saturday night at the Olympia in Montreal.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il comico francese presenta «Une heure à tuer» sabato sera all'Olympia di Montréal.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/waly-dia-franc-tireur-humour-politique-francais.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Cultura",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "femme-60-ans-retrouvee-morte-anjou",
+    "status": "published",
+    "order": 30,
+    "workTitle": "Meurtre d’une sexagénaire à Anjou",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/justice/900607/femme-60-ans-retrouvee-morte-anjou",
+    "date": "2025-07-15",
+    "description": {
+      "fr": {
+        "value": "Le suspect a ensuite été retrouvé sans vie dans sa résidence de l’île Perrot lors d’une intervention policière.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The suspect was later found dead at his residence on Île Perrot during a police intervention.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il sospettato è stato poi trovato morto nella sua residenza a Île Perrot durante un intervento della polizia.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/femme-60-ans-retrouvee-morte-anjou.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Giustizia",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "ottawa-finance-destruction-biens-neufs-invendus-denonce-equiterre",
+    "status": "published",
+    "order": 31,
+    "workTitle": "Ottawa finance la destruction de biens neufs invendus, dénonce Équiterre",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/environnement/900385/ottawa-finance-destruction-biens-neufs-invendus-denonce-equiterre",
+    "date": "2025-07-14",
+    "description": {
+      "fr": {
+        "value": "Une loi fédérale permet aux entreprises de récupérer leurs droits de douane si les invendus ont été détruits.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A federal law lets companies recover their customs duties if unsold goods are destroyed.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Una legge federale consente alle aziende di recuperare i dazi doganali se i beni invenduti vengono distrutti.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/ottawa-finance-destruction-biens-neufs-invendus-denonce-equiterre.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Environnement",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Environment",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ambiente",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "adepte-simulation-militaire-non-terroriste-selon-proches",
+    "status": "published",
+    "order": 32,
+    "workTitle": "Un «adepte de simulation militaire» et non un terroriste, selon ses proches",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/899137/adepte-simulation-militaire-non-terroriste-selon-proches",
+    "date": "2025-07-09",
+    "description": {
+      "fr": {
+        "value": "Marc-Aurèle Chabot est soupçonné de vouloir créer une milice antigouvernementale.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Marc-Aurèle Chabot is suspected of wanting to create an anti-government militia.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Marc-Aurèle Chabot è sospettato di voler creare una milizia antigovernativa.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/adepte-simulation-militaire-non-terroriste-selon-proches.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc",
+    "status": "published",
+    "order": 33,
+    "workTitle": "Des militaires soupçonnés d’activités terroristes comparaissent en justice",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/898438/quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc",
+    "date": "2025-07-08",
+    "description": {
+      "fr": {
+        "value": "Le père d’un des accusés qualifie ces allégations de «très exagérées».",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The father of one of the accused calls the allegations “greatly exaggerated.”",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il padre di uno degli accusati definisce le accuse «molto esagerate».",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/quatre-quebecois-soupconnes-avoir-voulu-creer-milice-antigouvernementale-arretes-grc.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "lundi-matin-accroc-absence-rem",
+    "status": "published",
+    "order": 34,
+    "workTitle": "Confusion en soirée en l’absence du REM",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/transports-urbanisme/898189/lundi-matin-accroc-absence-rem",
+    "date": "2025-07-07",
+    "description": {
+      "fr": {
+        "value": "Le service du train est suspendu jusqu’au 17 août pour permettre l’intégration des nouvelles antennes du réseau.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Train service is suspended until August 17 to allow the integration of the network's new branch lines.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il servizio ferroviario è sospeso fino al 17 agosto per permettere l'integrazione delle nuove diramazioni della rete.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/lundi-matin-accroc-absence-rem.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Transports",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Transportation",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Trasporti",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "heures-prolongees-contenants-transparents-sqdc",
+    "status": "published",
+    "order": 35,
+    "workTitle": "Heures prolongées et contenants transparents à la SQDC",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/897592/heures-prolongees-contenants-transparents-sqdc",
+    "date": "2025-07-04",
+    "description": {
+      "fr": {
+        "value": "La Société québécoise du cannabis a annoncé vendredi que ses heures d’ouverture seront prolongées dès le 3 août.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The Société québécoise du cannabis announced Friday that its opening hours will be extended starting August 3.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La Société québécoise du cannabis ha annunciato venerdì che i suoi orari di apertura saranno estesi a partire dal 3 agosto.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/heures-prolongees-contenants-transparents-sqdc.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "dpj-souhaite-arrimer-recherche-pratiques",
+    "status": "published",
+    "order": 36,
+    "workTitle": "La DPJ souhaite arrimer sa recherche et ses pratiques",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/897337/dpj-souhaite-arrimer-recherche-pratiques",
+    "date": "2025-07-03",
+    "description": {
+      "fr": {
+        "value": "Un nouveau comité vise à améliorer la formation des jeunes intervenants et à harmoniser les pratiques cliniques.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A new committee aims to improve the training of young caseworkers and to harmonize clinical practices.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un nuovo comitato mira a migliorare la formazione dei giovani operatori e ad armonizzare le pratiche cliniche.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/dpj-souhaite-arrimer-recherche-pratiques.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "derriere-animaux-abandonnes-humains-dechires",
+    "status": "published",
+    "order": 37,
+    "workTitle": "Derrière les animaux abandonnés, des humains déchirés",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/896389/derriere-animaux-abandonnes-humains-dechires",
+    "date": "2025-07-01",
+    "description": {
+      "fr": {
+        "value": "En pleine crise du logement, le 1ᵉʳ juillet est particulièrement éprouvant pour les équipes de la SPCA.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "In the middle of the housing crisis, July 1st is especially gruelling for SPCA teams.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Nel pieno della crisi abitativa, il 1° luglio è particolarmente duro per le squadre della SPCA.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/derriere-animaux-abandonnes-humains-dechires.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "recommandations-saluees-protection-enfants-malgre-optimisme-prudent",
+    "status": "published",
+    "order": 38,
+    "workTitle": "Des recommandations pour la protection des enfants saluées, malgré un optimisme prudent",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/894778/recommandations-saluees-protection-enfants-malgre-optimisme-prudent",
+    "date": "2025-06-25",
+    "description": {
+      "fr": {
+        "value": "Des outils existent, mais des médiateurs familiaux s’inquiètent que leur application se heurte à un manque de moyens.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Tools exist, but family mediators worry their application will run into a lack of resources.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Gli strumenti esistono, ma i mediatori familiari temono che la loro applicazione si scontri con una mancanza di risorse.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/recommandations-saluees-protection-enfants-malgre-optimisme-prudent.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "personnes-itinerantes-confrontees-canicule",
+    "status": "published",
+    "order": 39,
+    "workTitle": "Les personnes itinérantes confrontées à la canicule",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/894457/personnes-itinerantes-confrontees-canicule",
+    "date": "2025-06-24",
+    "description": {
+      "fr": {
+        "value": "La Ville a déclenché son plan d’intervention et des organismes communautaires s’activent pour les aider.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The City has activated its response plan and community organizations are mobilizing to help.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La città ha attivato il suo piano di intervento e le organizzazioni comunitarie si stanno mobilitando per aiutare.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/personnes-itinerantes-confrontees-canicule.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "amour-moderne-amour-ere-doute",
+    "status": "published",
+    "order": 40,
+    "workTitle": "«L’amour moderne»: l’amour à l’ère du doute",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/culture/ecrans/893683/amour-moderne-amour-ere-doute",
+    "date": "2025-06-21",
+    "description": {
+      "fr": {
+        "value": "Émile Roy brosse le portrait de la fatigue sentimentale dans le documentaire «L’amour moderne».",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Émile Roy portrays emotional fatigue in the documentary “L’amour moderne.”",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Émile Roy ritrae la fatica sentimentale nel documentario «L'amour moderne».",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/amour-moderne-amour-ere-doute.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Écrans",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Screens",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Schermi",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale",
+    "status": "published",
+    "order": 41,
+    "workTitle": "Le coroner dénonce l’absence de mécanismes pour protéger les enfants exposés à la violence conjugale",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892870/coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale",
+    "date": "2025-06-18",
+    "description": {
+      "fr": {
+        "value": "Il recommande qu’on outille les médiateurs et les policiers pour assurer leur sécurité avant qu’il ne soit trop tard.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "He recommends equipping mediators and police officers to ensure their safety before it’s too late.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Raccomanda di dotare i mediatori e le forze dell'ordine degli strumenti necessari per garantire la loro sicurezza prima che sia troppo tardi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/coroner-denonce-absence-mecanismes-proteger-enfants-exposes-violence-conjugale.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "upac-mene-perquisition-siege-social-saaq",
+    "status": "published",
+    "order": 42,
+    "workTitle": "L’UPAC mène une perquisition au siège social de la SAAQ",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892561/upac-mene-perquisition-siege-social-saaq",
+    "date": "2025-06-18",
+    "description": {
+      "fr": {
+        "value": "La ministre Geneviève Guilbault s’est dite «scandalisée» par ce qu’elle entend à la commission Gallant.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Minister Geneviève Guilbault said she was “outraged” by what she’s hearing at the Gallant commission.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "La ministra Geneviève Guilbault si è detta «scandalizzata» da quanto emerso alla commissione Gallant.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/upac-mene-perquisition-siege-social-saaq.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete",
+    "status": "published",
+    "order": 43,
+    "workTitle": "Travaux à l’aéroport de Montréal : des mesures pour limiter la congestion cet été",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/actualites/societe/892231/travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete",
+    "date": "2025-06-17",
+    "description": {
+      "fr": {
+        "value": "Stationnements gratuits, nouveaux débarcadères, mais aussi embouteillages et accès restreints attendent les voyageurs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Free parking and new drop-off areas, but also traffic jams and restricted access await travellers.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Parcheggi gratuiti e nuove aree di discesa, ma anche ingorghi e accessi limitati attendono i viaggiatori.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/travaux-montreal-trudeau-serie-mesures-mises-place-limiter-congestion-cet-ete.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "site-institut-sourdes-muettes-accueuillera-projet-800-logements",
+    "status": "published",
+    "order": 44,
+    "workTitle": "Le site de l’Institut des sourdes-muettes accueillera un projet de 800 logements",
+    "originalLanguage": "fr",
+    "outlet": "Le Devoir",
+    "url": "https://www.ledevoir.com/politique/montreal/891790/site-institut-sourdes-muettes-accueuillera-projet-800-logements",
+    "date": "2025-06-16",
+    "description": {
+      "fr": {
+        "value": "Soutenu par Le Plateau-Mont-Royal et Québec, le projet préservera le patrimoine existant.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Backed by Le Plateau-Mont-Royal and Quebec, the project will preserve the existing heritage building.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sostenuto dal Plateau-Mont-Royal e dal Québec, il progetto preserverà l'edificio storico esistente.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/site-institut-sourdes-muettes-accueuillera-projet-800-logements.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Politique municipale",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Municipal politics",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Politica municipale",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "architecture-hostile-astral-ville-toronto-crime",
+    "status": "published",
+    "order": 45,
+    "workTitle": "L’architecture de votre ville est-elle hostile?",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2302564/architecture-hostile-astral-ville-toronto-crime",
+    "date": "2026-11-28",
+    "description": {
+      "fr": {
+        "value": "Alors que l’entente entre Astral Media et la Ville de Toronto tire à sa fin, l’occasion se présente de repenser la conception de notre mobilier urbain.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "As the agreement between Astral Media and the City of Toronto nears its end, an opportunity arises to rethink the design of our street furniture.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Mentre l'accordo tra Astral Media e la città di Toronto volge al termine, si presenta l'occasione di ripensare il design dell'arredo urbano.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/architecture-hostile-astral-ville-toronto-crime.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Société",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Society",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Società",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "bibliotheque-publique-toronto-ia-google",
+    "status": "published",
+    "order": 46,
+    "workTitle": "Les formations sur l’IA financées par Google dans les bibliothèques contestées",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2301860/bibliotheque-publique-toronto-ia-google",
+    "date": "2026-11-20",
+    "description": {
+      "fr": {
+        "value": "Un groupe écologiste critique des formations sur l'intelligence artificielle offertes dans les bibliothèques publiques de Toronto et financées par Google.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "An environmental group criticizes AI training sessions offered in Toronto public libraries and funded by Google.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un gruppo ambientalista critica i corsi sull'intelligenza artificiale offerti nelle biblioteche pubbliche di Toronto e finanziati da Google.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/bibliotheque-publique-toronto-ia-google.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Politique municipale",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Municipal politics",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Politica municipale",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "harbour-sixty-inondation-vin-proces",
+    "status": "published",
+    "order": 47,
+    "workTitle": "10 000 bouteilles de vin sous l’eau : un restaurant réclame 8 M$ à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2274958/harbour-sixty-inondation-vin-proces",
+    "date": "2026-08-13",
+    "description": {
+      "fr": {
+        "value": "Un luxueux restaurant torontois poursuit la Ville après qu’une inondation ait endommagé sa collection de vins rares, dont certaines estimées jusqu’à 28 000 $.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A luxury Toronto restaurant is suing the City after a flood damaged its rare wine collection, some bottles valued at up to $28,000.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un lussuoso ristorante di Toronto fa causa alla città dopo che un'inondazione ha danneggiato la sua collezione di vini rari, alcune bottiglie valutate fino a 28 000 $.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/harbour-sixty-inondation-vin-proces.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Justice",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Giustizia",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "juifs-canadien-antisemitisme-refugie",
+    "status": "published",
+    "order": 48,
+    "workTitle": "Antisémitisme : des Juifs canadiens se tournent vers les États-Unis",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2274141/juifs-canadien-antisemitisme-refugie",
+    "date": "2026-08-11",
+    "description": {
+      "fr": {
+        "value": "Face à l’antisémitisme, des Juifs canadiens envisagent un départ vers les États-Unis, mais la voie d’asile réclamée est peu réalisable, jugent les experts.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Facing antisemitism, some Canadian Jews are considering moving to the United States, though experts say the asylum route they're seeking is unrealistic.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Di fronte all'antisemitismo, alcuni ebrei canadesi considerano di trasferirsi negli Stati Uniti, ma gli esperti ritengono poco realistica la via dell'asilo richiesta.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/juifs-canadien-antisemitisme-refugie.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Politique américaine",
+        "reviewed": false
+      },
+      "en": {
+        "value": "American politics",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Politica americana",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "inondations-st-catharines-lincoln-ontario",
+    "status": "published",
+    "order": 49,
+    "workTitle": "Après le choc, l’heure est au nettoyage à la suite d’inondations dans le Niagara",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2273359/inondations-st-catharines-lincoln-ontario",
+    "date": "2026-08-04",
+    "description": {
+      "fr": {
+        "value": "Après des pluies record, la région de Niagara nettoie les dégâts. Sans aide financière confirmée, sinistrés et agriculteurs attendent les secours.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "After record rainfall, the Niagara region is cleaning up the damage; with no confirmed financial aid, flood victims and farmers await relief.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Dopo piogge record, la regione del Niagara ripulisce i danni; senza aiuti finanziari confermati, sinistrati e agricoltori attendono i soccorsi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/inondations-st-catharines-lincoln-ontario.jpeg",
+    "kicker": {
+      "fr": {
+        "value": "Environnement",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Environment",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ambiente",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "toronto-promise-cherry-beach-polemique",
+    "status": "published",
+    "order": 50,
+    "workTitle": "Une fête dansante à Toronto tourne en dispute sur la Palestine",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2272610/toronto-promise-cherry-beach-polemique",
+    "date": "2026-08-01",
+    "description": {
+      "fr": {
+        "value": "À Promise Cherry Beach à Toronto, le retrait d’un galet « Free Palestine » provoque des désistements et relance le débat sur la politique dans les fêtes.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "At Promise Cherry Beach in Toronto, the removal of a “Free Palestine” pebble sparks withdrawals and reignites the debate over politics at parties.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "A Promise Cherry Beach a Toronto, la rimozione di un sasso «Free Palestine» provoca ritiri e riaccende il dibattito sulla politica nelle feste.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/toronto-promise-cherry-beach-polemique.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Musique",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Music",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Musica",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "cavey-pous-consul-france-toronto",
+    "status": "published",
+    "order": 51,
+    "workTitle": "Un nouveau consul de France à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2272244/cavey-pous-consul-france-toronto",
+    "date": "2026-07-29",
+    "description": {
+      "fr": {
+        "value": "Adrien Cavey succède à Bertrand Pous comme consul général de France à Toronto. Il dirigeait la section consulaire de l’ambassade de France à Phnom Penh.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Adrien Cavey succeeds Bertrand Pous as Consul General of France in Toronto; he previously headed the consular section of the French embassy in Phnom Penh.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Adrien Cavey succede a Bertrand Pous come console generale di Francia a Toronto; dirigeva la sezione consolare dell'ambasciata francese a Phnom Penh.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/cavey-pous-consul-france-toronto.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Francophonie",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Francophone community",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francofonia",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "voyageurs-racises-queer-securite-accueil",
+    "status": "published",
+    "order": 52,
+    "workTitle": "Voyager avec son « bagage » : le quotidien de voyageurs issus des minorités",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2271229/voyageurs-racises-queer-securite-accueil",
+    "date": "2026-07-26",
+    "description": {
+      "fr": {
+        "value": "Pour les voyageurs racisés ou queers, choisir une destination de voyage est une question de sécurité et d’accueil bien avant la météo et le prix du billet.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "For racialized or queer travellers, choosing a destination is a question of safety and welcome long before weather and ticket price.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Per i viaggiatori razzializzati o queer, scegliere una destinazione è una questione di sicurezza e di accoglienza ben prima del meteo e del prezzo del biglietto.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/voyageurs-racises-queer-securite-accueil.png",
+    "kicker": {
+      "fr": {
+        "value": "Voyage",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Travel",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Viaggi",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "guerre-iran-etudiants-ontario-aide",
+    "status": "published",
+    "order": 53,
+    "workTitle": "Droits de scolarité impayables : les étudiants iraniens d’Ontario appellent à l’aide",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2271903/guerre-iran-etudiants-ontario-aide",
+    "date": "2026-07-27",
+    "description": {
+      "fr": {
+        "value": "Privés du soutien de leur famille dû à la guerre, des étudiants iraniens réclament une aide urgente du gouvernement ontarien pour poursuivre leurs études.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Cut off from family support because of the war, Iranian students are calling for urgent help from the Ontario government to continue their studies.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Privati del sostegno familiare a causa della guerra, gli studenti iraniani chiedono un aiuto urgente al governo dell'Ontario per continuare gli studi.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/guerre-iran-etudiants-ontario-aide.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Éducation",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Education",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Istruzione",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "ernest-hemingway-toronto-celebrations-evenement",
+    "status": "published",
+    "order": 54,
+    "workTitle": "Ernest Hemingway a vécu au Canada il y a 100 ans, et il n’a pas été enchanté",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2270533/ernest-hemingway-toronto-celebrations-evenement",
+    "date": "2026-07-21",
+    "description": {
+      "fr": {
+        "value": "Toronto accueille pour la première fois la conférence internationale de la Société Hemingway. L'auteur du Vieil homme et la mer a vécu à Toronto il y a 100 ans.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Toronto hosts the international Hemingway Society conference for the first time, as the author of The Old Man and the Sea lived in the city 100 years ago.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Toronto ospita per la prima volta la conferenza internazionale della Hemingway Society, poiché l'autore del Vecchio e il mare visse nella città 100 anni fa.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/ernest-hemingway-toronto-celebrations-evenement.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Culture",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Cultura",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog",
+    "status": "published",
+    "order": 55,
+    "workTitle": "Les 6 termes météo à connaître pour comprendre les alertes de l’été",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2269313/meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog",
+    "date": "2026-07-15",
+    "description": {
+      "fr": {
+        "value": "Canicule, dôme de chaleur, smog... Les épisodes de chaleur extrême sont plus fréquents au Canada. Voici six termes pour mieux comprendre la météo.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Heat wave, heat dome, smog... extreme heat events are more frequent in Canada; here are six terms to better understand summer weather alerts.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ondata di calore, cupola di calore, smog... gli eventi di caldo estremo sono più frequenti in Canada; ecco sei termini per capire meglio le allerte meteo.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/meteo-vague-chaleur-canicule-dome-humidex-qualite-air-smog.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Environnement",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Environment",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ambiente",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "canicule-naturisme-chaleur-ontario-bare-oaks",
+    "status": "published",
+    "order": 56,
+    "workTitle": "Naturisme en période de canicule : « un très grand avantage »",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2268998/canicule-naturisme-chaleur-ontario-bare-oaks",
+    "date": "2026-07-15",
+    "description": {
+      "fr": {
+        "value": "Face à la canicule, les naturistes du centre Bare Oaks au nord de Toronto assument pleinement la nudité, tout en adaptant leur protection solaire.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Facing the heat wave, naturists at the Bare Oaks centre north of Toronto fully embrace nudity, while adapting their sun protection.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Di fronte all'ondata di calore, i naturisti del centro Bare Oaks a nord di Toronto abbracciano pienamente la nudità, adattando la protezione solare.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/canicule-naturisme-chaleur-ontario-bare-oaks.jpeg",
+    "kicker": {
+      "fr": {
+        "value": "Environnement",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Environment",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Ambiente",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "activites-sorties-fin-de-semaine-spectacle",
+    "status": "published",
+    "order": 57,
+    "workTitle": "Que faire à Toronto ce week-end? (du 9 au 12 juillet 2026)",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2268075/activites-sorties-fin-de-semaine-spectacle",
+    "date": "2026-07-10",
+    "description": {
+      "fr": {
+        "value": "Francophonie, salsa, roller derby, concerts et théâtre, voici les sorties culturelles à ne pas manquer cette fin de semaine dans Toronto et ses environs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Francophone culture, salsa, roller derby, concerts and theatre: here are the cultural outings not to miss this weekend in and around Toronto.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Francofonia, salsa, roller derby, concerti e teatro: ecco le uscite culturali da non perdere questo fine settimana a Toronto e dintorni.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/activites-sorties-fin-de-semaine-spectacle.png",
+    "kicker": {
+      "fr": {
+        "value": "Loisirs",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Leisure",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Tempo libero",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "declin-insectes-biodiversite-ontario",
+    "status": "published",
+    "order": 58,
+    "workTitle": "Le déclin des insectes inquiète en Ontario",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2267333/declin-insectes-biodiversite-ontario",
+    "date": "2026-07-06",
+    "description": {
+      "fr": {
+        "value": "Le déclin des insectes inquiète des experts en Ontario, qui craignent des effets en chaîne sur les oiseaux, les poissons et les cultures.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "The decline of insects worries experts in Ontario, who fear knock-on effects on birds, fish and crops.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Il declino degli insetti preoccupa gli esperti in Ontario, che temono effetti a catena su uccelli, pesci e colture.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/declin-insectes-biodiversite-ontario.jpeg",
+    "kicker": {
+      "fr": {
+        "value": "Science",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Science",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Scienza",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "lac-baignade-conseils-ontario-securite",
+    "status": "published",
+    "order": 59,
+    "workTitle": "Canicule : les bons réflexes avant de plonger dans un lac",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2266537/lac-baignade-conseils-ontario-securite",
+    "date": "2026-07-05",
+    "description": {
+      "fr": {
+        "value": "Avec la chaleur, les experts appellent à la prudence sur l’eau et réclament des accès publics plus nombreux, propres et sécuritaires.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "With the heat, experts are calling for caution around water and more numerous, clean and safe public access points.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Con il caldo, gli esperti invitano alla prudenza in acqua e chiedono accessi pubblici più numerosi, puliti e sicuri.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/lac-baignade-conseils-ontario-securite.jpg",
+    "kicker": {
+      "fr": {
+        "value": "Prévention et sécurité",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Safety",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sicurezza",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "fifa-tickets-prix-coupe-monde",
+    "status": "published",
+    "order": 60,
+    "workTitle": "Coupe du monde : les billets toujours hors de prix à Toronto",
+    "originalLanguage": "fr",
+    "outlet": "Radio-Canada",
+    "url": "https://ici.radio-canada.ca/article/info/2260420/fifa-tickets-prix-coupe-monde",
+    "date": "2026-06-09",
+    "description": {
+      "fr": {
+        "value": "À quelques jours du premier match de la Coupe du monde de soccer à Toronto, plusieurs amateurs renoncent au stade et prévoient regarder le match ailleurs.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Days before the first World Cup soccer match in Toronto, many fans are giving up on attending and plan to watch the match elsewhere.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "A pochi giorni dalla prima partita dei Mondiali di calcio a Toronto, molti tifosi rinunciano allo stadio e prevedono di guardare la partita altrove.",
+        "reviewed": false
+      }
+    },
+    "image": "../../assets/entries/articles/fifa-tickets-prix-coupe-monde.png",
+    "kicker": {
+      "fr": {
+        "value": "Sports",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Sports",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Sport",
         "reviewed": false
       }
     }

@@ -27,6 +27,21 @@ describe("textBlockSchema", () => {
     expect(issuePaths({ ...portrait, heading })).toContain("heading.en.reviewed");
   });
 
+  it("keeps a Collaborations item's placeholder flag, and defaults it to false", () => {
+    const role = { fr: { value: "Radio" }, en: tr("Radio"), it: tr("Radio") };
+    const result = textBlockSchema.parse({
+      block: "collaborations",
+      items: [
+        { outlet: "CHOQ Radio", role },
+        { outlet: "CIBL", role, placeholder: true },
+      ],
+    });
+    expect(result.block === "collaborations" && result.items.map((i) => i.placeholder)).toEqual([
+      false,
+      true,
+    ]);
+  });
+
   it("rejects an unknown block", () => {
     expect(textBlockSchema.safeParse({ block: "unknown" }).success).toBe(false);
   });

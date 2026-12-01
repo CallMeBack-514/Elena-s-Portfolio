@@ -1,0 +1,44 @@
+---
+// The email line and social links (spec: main-page): shared by the Main
+// page's Contact section and the Collaborations aside on About, so the two
+// cannot drift.
+import type { Language } from "../lib/languages";
+import { inLang, textBlock } from "../lib/content";
+import { t } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const contact = await textBlock("contact");
+---
+
+<div class="contact-links">
+  <p>
+    {t(lang, "contact.email")} <span class="email">{contact.email.value}</span>
+  </p>
+  <ul>
+    {contact.links.map((link) => {
+      // A social link reads "Label : @handle", mirroring the email line
+      // above it; anything else stays a plain link with a ↗.
+      const handle = /(?:instagram\.com\/|linkedin\.com\/in\/)([^/?#]+)/.exec(link.url)?.[1];
+      return (
+        <li>
+          {handle ? (
+            <>
+              {inLang(link.label, lang)} :{" "}
+              <a href={link.url} target="_blank" rel="noopener">
+                @{handle}
+              </a>
+            </>
+          ) : (
+            <a href={link.url} target="_blank" rel="noopener">
+              {inLang(link.label, lang)} ↗
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</div>

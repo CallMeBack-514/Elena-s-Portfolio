@@ -1,0 +1,25 @@
+---
+// The Radio Section page (spec: radio-section, section-pages): every
+// Published Station as its own full-width block, not Cards — mirrors
+// balados.astro's layout, chosen at /sdd-start to reuse the pattern.
+import SectionPage from "../../layouts/SectionPage.astro";
+import StationBlock from "../../components/StationBlock.astro";
+import { LANGUAGES, type Language } from "../../lib/languages";
+import { publishedStations } from "../../lib/content";
+import { t } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const stations = await publishedStations();
+---
+
+<SectionPage lang={lang} section="radio" path="radio/">
+  {stations.length > 0 ? (
+    stations.map((station) => <StationBlock station={station} lang={lang} level={2} />)
+  ) : (
+    <p class="soon">{t(lang, "comingSoon")}</p>
+  )}
+</SectionPage>

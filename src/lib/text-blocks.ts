@@ -33,12 +33,24 @@ const portrait = z.object({
   heading: localized,
   bio: z.array(localized).min(1),
   byline: localized,
+  coverPhoto: z.object({ src: text, alt: localized }).optional(),
   photo: z.object({ src: text, alt: localized }).optional(),
 });
 
 const collaborations = z.object({
   block: z.literal("collaborations"),
-  items: z.array(z.object({ outlet: text, role: localized, years: text.optional() })).min(1),
+  items: z
+    .array(
+      z.object({
+        outlet: text,
+        role: localized,
+        years: text.optional(),
+        // A collaboration we listed from the brief that Elena still has to
+        // confirm; check:launch reports it.
+        placeholder: z.boolean().default(false),
+      }),
+    )
+    .min(1),
 });
 
 const these = z.object({
@@ -50,6 +62,7 @@ const these = z.object({
   cadre: localized,
   livrable: localized,
   soutenance: localized,
+  note: z.array(localized).min(1),
 });
 
 const contact = z.object({
@@ -58,12 +71,18 @@ const contact = z.object({
   links: z.array(z.object({ label: localized, url: z.url() })),
 });
 
+const art = z.object({
+  block: z.literal("art"),
+  modeleVivantDescription: localized,
+});
+
 export const textBlockSchema = z.discriminatedUnion("block", [
   site,
   portrait,
   collaborations,
   these,
   contact,
+  art,
 ]);
 export type TextBlock = z.infer<typeof textBlockSchema>;
 export type TextBlockOf<B extends TextBlock["block"]> = Extract<TextBlock, { block: B }>;

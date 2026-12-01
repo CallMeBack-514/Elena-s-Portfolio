@@ -20,7 +20,7 @@ const Heading = `h${level}` as const;
 ---
 
 <article class="card">
-  <div class="card-media">
+  <div class:list={["card-media", { "video-cover": card.video, "media-contain": card.contain }]}>
     {card.image ? (
       <Picture
         src={card.image}
@@ -35,28 +35,49 @@ const Heading = `h${level}` as const;
         <span>{card.placeholder}</span>
       </div>
     )}
+    {card.video && <div class="play-button" aria-hidden="true"></div>}
   </div>
   <p class="kicker">{card.kicker}</p>
   <Heading class="card-title">
-    <a href={card.href}>
+    <a
+      href={card.href}
+      target={card.newTab ? "_blank" : undefined}
+      rel={card.newTab ? "noopener" : undefined}
+    >
       <span class="card-title-text" lang={card.titleLang}>
         {card.title}
       </span>
       {card.externalOutlet && (
         <>
-          <span class="card-arrow" aria-hidden="true">
-            ↗
-          </span>
+          {" "}
+          <svg
+            class="card-arrow"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18L18 6M9 6h9v9"></path>
+          </svg>
           <span class="visually-hidden">{externalSiteText(lang, card.externalOutlet)}</span>
         </>
       )}
     </a>
   </Heading>
-  <p class="card-desc">{card.description}</p>
+  {card.description && <p class="card-desc">{card.description}</p>}
   <p class="card-meta">
     <span>{card.outlet}</span>
     <span aria-hidden="true">·</span>
     <time datetime={card.date.iso}>{card.date.text}</time>
+    {card.duration && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>{card.duration.text}</span>
+      </>
+    )}
     {card.badge && <span class="badge">{card.badge}</span>}
   </p>
 </article>

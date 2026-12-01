@@ -1,0 +1,96 @@
+---
+// Elena's Portrait and the Collaborations list, side by side in the .front
+// grid. The About page shows it in full (spec: section-pages); the Main page
+// shows its Preview (spec: main-page): the first bio paragraph, no byline,
+// and a "Read more →" link to About. One component, so the two cannot drift.
+import type { Language } from "../lib/languages";
+import ContactLinks from "./ContactLinks.astro";
+import { inLang, textBlock } from "../lib/content";
+import { sectionName, t } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+  /** Every bio paragraph and the byline (About), or the Preview (Main page). */
+  full: boolean;
+}
+
+const { lang, full } = Astro.props;
+const [portrait, collaborations] = await Promise.all([
+  textBlock("portrait"),
+  textBlock("collaborations"),
+]);
+const bio = full ? portrait.bio : portrait.bio.slice(0, 1);
+---
+
+<div class={full ? "wrap front" : "wrap front front--solo"}>
+  <div class={full ? "lead" : "lead lead--duotone"}>
+    {!full &&
+      (portrait.coverPhoto ? (
+        <img class="lead-media" src={portrait.coverPhoto.src} alt="" aria-hidden="true" />
+      ) : (
+        <div class="lead-media" aria-hidden="true"></div>
+      ))}
+    <div class="lead-content">
+      {full ? (
+        <div class="portrait-header">
+          {portrait.photo && (
+            <img
+              class="portrait-photo"
+              src={portrait.photo.src}
+              alt={inLang(portrait.photo.alt, lang)}
+            />
+          )}
+          <div class="portrait-heading">
+            <span class="label">{t(lang, "portrait.heading")}</span>
+            <h2>{inLang(portrait.heading, lang)}</h2>
+          </div>
+        </div>
+      ) : (
+        <>
+          <span class="label">{t(lang, "portrait.heading")}</span>
+          <h2>{inLang(portrait.heading, lang)}</h2>
+        </>
+      )}
+      {bio.map((paragraph) => (
+        <p class="stand">{inLang(paragraph, lang)}</p>
+      ))}
+      {full ? (
+        <p class="by">{inLang(portrait.byline, lang)}</p>
+      ) : (
+        <a class="more" href={`/${lang}/about/`}>
+          {t(lang, "readMore")}
+          <span class="visually-hidden"> ({sectionName(lang, "about")})</span>
+          <svg
+            class="arrow"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h15M14 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
+  {full && (
+    <aside aria-labelledby="collaborations-heading">
+      <h2 id="collaborations-heading">{t(lang, "collaborations.heading")}</h2>
+      <ul>
+        {collaborations.items.map((item) => (
+          <li>
+            <span class="outlet">{item.outlet}</span>
+            <span class="role">
+              {inLang(item.role, lang)}
+              {item.years && `, ${item.years}`}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ContactLinks lang={lang} />
+    </aside>
+  )}
+</div>
