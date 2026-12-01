@@ -12,13 +12,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { builtPages, ROOT } from "../support/pages";
 
-/** Above this width the gutter is the doodles' home; at or below it they are
- *  the drawn design of the phone layout and overlap the text on purpose. */
-const PHONE_WIDTH = 700;
-
 /** The width the bug was reported at (a MacBook) first, then the reference
- *  the composition was drawn for, then down to the edge of the phone
- *  layout: 821px is the first width that is not it. */
+ *  the composition was drawn for, then down to 821px — the narrowest width
+ *  that is not the phone layout, which ends at 700px and is exempt (see the
+ *  last test). */
 const WIDTHS = [1512, 1920, 1440, 1280, 1024, 821];
 
 const DOODLES = ".bg-corner, .bg-band-bottom > div, .bg-pattern-tile";
