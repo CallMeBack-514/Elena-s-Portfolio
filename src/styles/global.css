@@ -1,20 +1,18 @@
 /* Elena's design, ported from her mockup: a broadsheet front page with a
    dateline strip, a centred masthead, a ruled Section nav, then Sections
-   opened by heavy rules. Light tokens on :root; dark tokens apply when the
-   device prefers dark (unless overridden to light) or when overridden to
-   dark (spec: site-theme). */
+   opened by heavy rules. Light theme only. */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #faf4e1;
   --paper: #f7f6f2;
-  --ink: #121212;
+  --ink: #4a3f35;
   --muted: #5b5b5b;
   --line: #dcdcdc;
-  --rule: #121212;
-  --accent: #1f66badb;
+  --rule: #4a3f35;
+  --accent: #d2735ddb;
   /* The pill behind the home icon and the current nav link; accent text on
      it stays above 4.5:1 (4.98 light, 5.55 dark). */
-  --accent-soft: #e8f0fa;
+  --accent-soft: #f5e5d1;
   /* Duotone photo tint (spec: main-page). Deliberately its own token, not
      --accent: the link color must pale down in dark mode to read on black,
      but that same pale value reused as a duotone comes out washed rather
@@ -28,40 +26,13 @@
      --icon-audio-lines (fill: none, stroke carries the shape the mask
      reads). */
   --icon-radio-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 16.1C1 12.2 1 5.8 4.9 1.9'/%3E%3Cpath d='M7.8 4.7a6.14 6.14 0 0 0-.8 7.5'/%3E%3Ccircle cx='12' cy='9' r='2'/%3E%3Cpath d='M16.2 4.8c2 2 2.26 5.11.8 7.47'/%3E%3Cpath d='M19.1 1.9a9.96 9.96 0 0 1 0 14.1'/%3E%3Cpath d='M9.5 18h5'/%3E%3Cpath d='m8 22 4-11 4 11'/%3E%3C/svg%3E");
+  /* Télé: Lucide's monitor icon, same stroke-icon treatment as the other
+     section icons. */
+  --icon-monitor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='3' rx='2'/%3E%3Cline x1='8' x2='16' y1='21' y2='21'/%3E%3Cline x1='12' x2='12' y1='17' y2='21'/%3E%3C/svg%3E");
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --display: var(--font-display);
   --mast: var(--serif);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #121212;
-    --paper: #1a1a19;
-    --ink: #eceae4;
-    --muted: #a3a19b;
-    --line: #34332f;
-    --rule: #eceae4;
-    --accent: #6ba3e8;
-    --accent-soft: #1d2a3b;
-    --accent-media: #2a5a9e;
-    --tile: #21201e;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121212;
-  --paper: #1a1a19;
-  --ink: #eceae4;
-  --muted: #a3a19b;
-  --line: #34332f;
-  --rule: #eceae4;
-  --accent: #6ba3e8;
-  --accent-soft: #1d2a3b;
-  --accent-media: #2a5a9e;
-  --tile: #21201e;
 }
 
 *,
@@ -75,12 +46,148 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 18px;
   line-height: 1.55;
+}
+
+/* Pushes the footer to the bottom of the viewport on short pages instead of
+   leaving it floating right under a short Main block (spec: main-page). */
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex: none;
+}
+
+/* Page-transition fade (src/lib/transitions.ts): the leaving page fades out
+   to the body's --bg first, then the next one fades in — sequential, not
+   Astro's default simultaneous crossfade, so there is a deliberate beat on
+   the background colour instead of a flash where both pages overlap.
+   `mix-blend-mode: normal` overrides the View Transitions spec's default
+   plus-lighter blend, which is meant for overlapping crossfades and washes
+   out light backgrounds like this one when both pages are visible at once. */
+@keyframes section-fade-out {
+  from {
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+  to {
+    opacity: 0;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes section-fade-in {
+  from {
+    opacity: 0;
+    mix-blend-mode: normal;
+  }
+  to {
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+}
+
+.bg-corner {
+  position: absolute;
+  z-index: -1;
+  width: 298px;
+  height: 298px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.bg-corner-tl {
+  top: 0;
+  left: 0;
+  background-image: url("/images/bg/corner-top-left.jpg");
+}
+
+.bg-corner-tr {
+  top: 0;
+  right: 0;
+  transform: translateY(35%);
+  background-image: url("/images/bg/corner-top-right.jpg");
+}
+
+.bg-band-bottom {
+  position: absolute;
+  top: 100vh;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 298px;
+  display: flex;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.bg-band-bottom > div {
+  flex: 1 1 50%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 298px 298px;
+  background-position: center;
+}
+
+.bg-band-bottom .bg-corner-bl {
+  background-position: left center;
+  transform: translateY(-150%);
+  background-image: url("/images/bg/corner-bottom-left.jpg");
+}
+
+.bg-band-bottom .bg-corner-br {
+  background-position: right center;
+  transform: translateY(-100%);
+  background-image: url("/images/bg/corner-bottom-right.jpg");
+}
+
+@media (max-width: 700px) {
+  .bg-corner {
+    width: 162px;
+    height: 162px;
+  }
+
+  .bg-band-bottom {
+    height: 162px;
+  }
+
+  .bg-band-bottom > div {
+    background-size: 162px 162px;
+  }
+}
+
+/* Repeated pattern tiles below the fold (spec: main-page), generated by
+   bg-pattern.ts. Plain top/left/right placement, no transform: the
+   bg-band-bottom pair above uses translateY offsets tuned for one fixed
+   spot, which overlap badly once tiled at a shorter, repeating interval. */
+.bg-pattern-tile {
+  position: absolute;
+  z-index: -1;
+  width: 298px;
+  height: 298px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .bg-pattern-tile {
+    width: 162px;
+    height: 162px;
+  }
 }
 
 a {
@@ -170,29 +277,10 @@ img {
   font-weight: 600;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.theme-toggle svg {
-  width: 14px;
-  height: 14px;
-}
-
 /* Masthead */
 .mast {
   text-align: center;
-    padding-block: 20px 35px;
+  padding-block: 20px 35px;
 }
 
 .mast h1,
@@ -203,20 +291,20 @@ img {
   line-height: 1;
   letter-spacing: -0.025em;
   margin: 0;
-  padding-bottom : 3px;
+  padding-bottom: 3px;
 }
 
 .mast .motto {
   font-style: italic;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.5rem;
   margin: 4px 0 0;
 }
 
 /* Section nav */
 .nav {
   z-index: 5;
-  background: var(--bg);
+  background: none;
 }
 
 .nav .wrap > div {
@@ -447,11 +535,50 @@ img {
   text-wrap: balance;
 }
 
+/* About (spec: section-pages): the photo as a round bubble beside the
+   label and heading, instead of a big rectangle stacked above the bio. */
+/* About page: the photo sits to the left of the heading, with the bio
+   paragraphs running full width underneath. */
+.front .portrait-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.front .portrait-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.front .portrait-header h2 {
+  margin: 6px 0 0;
+}
+
 .front .portrait-photo {
-  display: block;
-  height: auto;
-  margin-bottom: 16px;
-  border-radius: var(--radius-media);
+  flex: none;
+  width: 178px;
+  height: 178px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+@media (max-width: 600px) {
+  .front .portrait-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .front .portrait-photo {
+    width: 131px;
+    height: 131px;
+  }
 }
 
 .front .stand {
@@ -461,10 +588,20 @@ img {
   max-width: 56ch;
 }
 
+/* About page: the bio runs the full width of its column, with even edges.
+   Scoped off .front--solo so the Main page's hero preview keeps its narrow,
+   right-aligned measure. */
+.front:not(.front--solo) .stand {
+  max-width: none;
+  text-align: justify;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
 .front .by {
   font-family: var(--sans);
   font-size: 12.5px;
-  margin-top: 16px;
+  margin-top: 32px;
   color: var(--muted);
 }
 
@@ -535,25 +672,25 @@ img {
 }
 
 .front .lead--duotone .label {
-  color: #fff;
+  color: var(--bg);
 }
 
 .front .lead--duotone .label::before {
-  background: #fff;
+  background: var(--bg);
 }
 
 .front .lead--duotone h2 {
-  color: #fff;
+  color: var(--bg);
   font-size: clamp(1.5rem, 2.6vw, 2rem);
 }
 
 .front .lead--duotone .stand {
-  color: rgba(255, 255, 255, 0.85);
+  color: color-mix(in srgb, var(--bg) 85%, transparent);
   font-size: 1.05rem;
 }
 
 .front .lead--duotone .more {
-  color: #fff;
+  color: var(--bg);
 }
 
 /* The whole photo is the link's hit area: an oversized ::after, clipped
@@ -584,6 +721,9 @@ img {
 
 .front aside {
   padding-left: 28px;
+  /* Aligns "Collaborations" with the "À propos" label, which sits lower
+     than the grid top since it's vertically centered beside the photo. */
+  margin-top: 33px;
 }
 
 .front aside h2 {
@@ -641,6 +781,7 @@ img {
   .front aside {
     padding-left: 0;
     padding-top: 18px;
+    margin-top: 0;
   }
 }
 
@@ -658,6 +799,25 @@ img {
   border-radius: 25%;
   background: var(--accent);
   vertical-align: 0.12em;
+}
+
+/* Balados: the block square is a waveform icon instead, on the Main page
+   block and the Section page's own heading. */
+#balados .seghead h2::before,
+.section-page--balados .seghead h1::before {
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.3em;
+  border-radius: 0;
+  -webkit-mask-image: var(--icon-audio-lines);
+  mask-image: var(--icon-audio-lines);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  vertical-align: -0.08em;
 }
 
 /* Radio: the same treatment, a broadcast-wave icon instead of the square,
@@ -679,10 +839,37 @@ img {
   vertical-align: -0.08em;
 }
 
+/* Télé: the same treatment, a monitor icon instead of the square, at the
+   identical scale as Balados' and Radio's icons. */
+#tele .seghead h2::before,
+.section-page--tele .seghead h1::before {
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.3em;
+  border-radius: 0;
+  -webkit-mask-image: var(--icon-monitor);
+  mask-image: var(--icon-monitor);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  vertical-align: -0.08em;
+}
+
 /* Section heads */
 section {
   padding-block: 12px 15px;
   scroll-margin-top: 56px;
+}
+
+/* Main page preview blocks (spec: main-page): double the gap on either
+   side of Télé specifically — Radio→Télé and Télé→Balados — leaving the
+   other Section-to-Section gaps unchanged. */
+#tele,
+#balados {
+  margin-top: 27px;
 }
 
 .seghead {
@@ -727,7 +914,7 @@ section {
   letter-spacing: -0.022em;
   margin: 0;
   line-height: 1.05;
-  padding : 6px 0 6px 0;
+  padding: 6px 0 6px 0;
 }
 
 /* About: the Portrait grid sits inside the Section page's own wrap. */
@@ -779,6 +966,13 @@ section {
   transform: translateX(3px);
 }
 
+.thesis-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
 .thesis-preview blockquote {
   margin: 0;
   max-width: 34ch;
@@ -786,6 +980,44 @@ section {
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.2;
   text-wrap: balance;
+}
+
+.thesis-title-link {
+  text-decoration: none;
+}
+
+/* Same gradient-underline hover as Card titles (.card-title-text above),
+   reused here since the Thèse title links to the Thèse page too. */
+.thesis-title-link:hover .card-title-text,
+.thesis-title-link:focus-visible .card-title-text {
+  background-size: 100% 2px;
+}
+
+/* The Main page's Thèse block reuses the real waveform player markup
+   (src/pages/[lang]/these.astro) so the preview looks identical to the real
+   one — it just isn't playable there: a transparent link covers the whole
+   player and leads to the Thèse page, where the audio actually plays. */
+.player-preview {
+  position: relative;
+  flex: 1 1 480px;
+  max-width: 630px;
+}
+
+@media (max-width: 720px) {
+  .thesis-preview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .player-preview {
+    max-width: none;
+  }
+}
+
+.player-preview-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 /* Outlet filter (spec: articles-section): a miniature of the Section nav
@@ -809,8 +1041,75 @@ section {
   border-bottom: 1px solid var(--line);
 }
 
-/* Modèle vivant: a Pinterest-style masonry grid, via CSS columns — no JS,
-   no fixed row heights, handles photos of any aspect ratio. */
+/* Modèle vivant: hidden by default behind a native <details> disclosure —
+   the eye icon in its summary is the only way to reveal the photo grid,
+   no JS required. The heading row and the intro Description both live in
+   the summary too, so they stay visible even while the grid is collapsed. */
+.photo-reveal summary {
+  display: block;
+  list-style: none;
+  margin: 0 0 20px;
+  cursor: pointer;
+}
+
+.photo-reveal summary::-webkit-details-marker {
+  display: none;
+}
+
+.photo-reveal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.photo-reveal-row h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.photo-reveal-desc {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.photo-reveal .eye-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: opacity 150ms ease-out;
+}
+
+.photo-reveal summary:hover .eye-icon,
+.photo-reveal summary:focus-visible .eye-icon {
+  opacity: 0.7;
+}
+
+.photo-reveal[open] .eye-closed-path {
+  display: none;
+}
+
+.photo-reveal > *:not(summary) {
+  margin-top: 20px;
+}
+
+/* Modèle vivant: a Pinterest-style masonry grid, no fixed row heights,
+   handles photos of any aspect ratio.
+   Base rule (no JS, or before photo-grid.ts runs) is CSS columns, which
+   balance by height but can leave one column noticeably taller than the
+   others (break points are chosen from a height guess, not real content),
+   stranding the last item in that column well below its neighbours —
+   it reads as "centred" since it's the only thing left at that depth.
+   The whole grid sits behind a closed <details> (spec: art), so there's no
+   flash of the unbalanced layout: photo-grid.ts rebuilds it into explicit,
+   evenly-packed `.photo-grid-col` columns (bin-packed by real aspect ratio)
+   well before a visitor ever opens the disclosure to see it. */
 .photo-grid {
   column-count: 2;
   column-gap: 16px;
@@ -839,6 +1138,25 @@ section {
   .photo-grid {
     column-count: 1;
   }
+}
+
+.photo-grid.photo-grid--js {
+  column-count: initial;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.photo-grid-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.photo-grid--js .photo-grid-item {
+  margin-bottom: 0;
 }
 
 .filter ul {
@@ -889,6 +1207,34 @@ section {
 
 .filter a[aria-current="page"] {
   color: var(--ink);
+}
+
+/* Télé: Directs — self-hosted live hits. Same Card look as a Clip (cover,
+   circular play button, hover animation), but played inline on click
+   instead of linking out. */
+.direct-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.direct-player {
+  margin-bottom: 6px;
+}
+
+.direct-player video-player {
+  display: block;
+  width: 100%;
+}
+
+.direct-card.is-playing .card-media {
+  display: none;
 }
 
 .seghead .tc {
@@ -979,6 +1325,16 @@ section {
   transition: transform 220ms ease-out;
 }
 
+/* Zine covers (Art › Collaborations): shown whole, not cropped to 16:10 —
+   the box matches the cover's own portrait ratio so there's no blank space. */
+.media-contain {
+  aspect-ratio: 1036 / 1601;
+}
+
+.media-contain img {
+  object-fit: cover;
+}
+
 /* Video cover (spec: télé, future): a semi-transparent play button over a
    still cover image, so a Visitor can tell it plays video before clicking.
    Add the `.video-cover` class alongside `.card-media` (or any image
@@ -1008,16 +1364,14 @@ section {
   margin-left: 7px;
   border-style: solid;
   border-width: 16px 0 16px 27px;
-  border-color: transparent transparent transparent #ffffff;
+  border-color: transparent transparent transparent var(--bg);
 }
 
-.video-cover:hover img,
-.video-cover:focus-within img {
-  transform: scale(1.04);
-}
-
-.video-cover:hover .play-button,
-.video-cover:focus-within .play-button {
+/* Keyed off .card, not .video-cover: the Card's stretched hit-area link
+   (.card-title a::after) paints above .card-media in DOM order, so it is
+   what actually receives :hover/:focus-within, not .video-cover itself. */
+.card:hover .play-button,
+.card:focus-within .play-button {
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -1164,24 +1518,286 @@ section {
   border-bottom: none;
 }
 
-/* Web Posts: Instagram's own embed widget, 2 per row on desktop. */
+/* Web Posts: a regular grid, every Card's image cropped to the same
+   portrait size (not Instagram's embed widget — its iframe has a fixed
+   326px minimum width). `--compact` matches previewOf's 3-item slice on
+   Main. */
 .web-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  justify-items: center;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 16px;
+}
+
+.web-grid--compact {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* On the Main page, the Instagram portrait crop (4/5) makes this preview
+   taller than Articles' 3-card row; match Articles' 16/10 landscape crop
+   here instead so the Section stays no taller. */
+.web-grid--compact .web-card-media {
+  aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 820px) {
+  .web-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.web-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.web-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--paper);
+}
+
+.web-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease-out;
+}
+
+.web-card:hover .web-card-media img,
+.web-card:focus-within .web-card-media img {
+  transform: scale(1.04);
+}
+
+.web-card:hover .play-button,
+.web-card:focus-within .play-button {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.web-card:hover .card-title-text,
+.web-card:focus-within .card-title-text {
+  background-size: 100% 2px;
+}
+
+.web-card:hover .card-arrow,
+.web-card:focus-within .card-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-card-media img {
+    transition: none;
+  }
+}
+
+/* Radio preview on the Main page (spec: radio-section): 3 Stations side
+   by side as a round logo with the name below, linking to the Radio
+   Section page instead of the full StationBlock + Appearances list. */
+.station-preview-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.station-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  outline: none;
+}
+
+.station-preview:focus-visible .station-preview-media {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.station-preview-media {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  margin: 32px 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.station-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 220ms ease-out;
+}
+
+.station-preview:hover .station-preview-media img,
+.station-preview:focus-visible .station-preview-media img {
+  transform: scale(1.04);
+}
+
+.station-preview-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--muted);
+  -webkit-mask-image: var(--icon-radio-waves);
+  mask-image: var(--icon-radio-waves);
+  -webkit-mask-size: 40%;
+  mask-size: 40%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.station-preview-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0;
+  color: var(--ink);
+  transition: transform 220ms ease-out;
+}
+
+.station-preview:hover .station-preview-name,
+.station-preview:focus-visible .station-preview-name {
+  transform: scale(1.04);
 }
 
 @media (max-width: 620px) {
-  .web-grid {
-    grid-template-columns: 1fr;
+  .station-preview-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .station-preview-media {
+    max-width: 140px;
+    margin: 16px 0;
+  }
+
+  .station-preview-name {
+    font-size: 0.85rem;
+  }
+}
+
+/* Balados preview on the Main page (spec: balados-section): the 2 Shows'
+   covers side by side, flush against each other and left-aligned (not
+   spread across the full row like a 2-column grid would), at the same size
+   as Radio's Station preview — same square shape, just scaled down to
+   match. */
+.show-preview-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.show-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.show-preview-media {
+  display: block;
+  width: 220px;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.show-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease-out;
+}
+
+.show-preview:hover .show-preview-media img,
+.show-preview:focus-visible .show-preview-media img {
+  transform: scale(1.04);
+}
+
+.show-preview-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--muted);
+  -webkit-mask-image: var(--icon-audio-lines);
+  mask-image: var(--icon-audio-lines);
+  -webkit-mask-size: 40%;
+  mask-size: 40%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.show-preview-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: 0;
+  color: var(--ink);
+  transition: transform 220ms ease-out;
+}
+
+.show-preview:hover .show-preview-name,
+.show-preview:focus-visible .show-preview-name {
+  transform: scale(1.04);
+}
+
+@media (max-width: 620px) {
+  .show-preview-media {
+    width: 160px;
+    max-width: 160px;
+  }
+
+  .show-preview-name {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-preview-media img,
+  .station-preview-name {
+    transition: none;
+  }
+
+  .station-preview:hover .station-preview-media img,
+  .station-preview:focus-visible .station-preview-media img,
+  .station-preview:hover .station-preview-name,
+  .station-preview:focus-visible .station-preview-name {
+    transform: none;
   }
 }
 
 .show-media {
+  display: block;
   flex: 0 0 240px;
   aspect-ratio: 1 / 1;
   margin-bottom: 0;
@@ -1197,6 +1813,12 @@ section {
 .show-media:hover img,
 .show-media:focus-within img {
   transform: scale(1.04);
+}
+
+/* A Station's cover links to its own site; a Show's cover (Balados) does
+   not, so only the anchor case gets a pointer cursor. */
+a.show-media {
+  cursor: pointer;
 }
 
 .show-content {
@@ -1216,12 +1838,39 @@ section {
 }
 
 .show-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--display);
   font-weight: 600;
   font-size: clamp(1.3rem, 2.6vw, 1.8rem);
   letter-spacing: -0.015em;
   line-height: 1.15;
   margin: 0;
+}
+
+.show-title-icon,
+.station-title-icon {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  background-color: var(--accent);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.show-title-icon {
+  -webkit-mask-image: var(--icon-audio-lines);
+  mask-image: var(--icon-audio-lines);
+}
+
+.station-title-icon {
+  -webkit-mask-image: var(--icon-radio-waves);
+  mask-image: var(--icon-radio-waves);
 }
 
 .show-languages {
@@ -1261,6 +1910,16 @@ section {
   align-items: baseline;
   gap: 12px;
   padding: 10px 0;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  transition: background-size 700ms ease-out;
+}
+
+.episode summary:hover,
+.episode summary:focus-visible {
+  background-size: 100% 100%;
 }
 
 .episode summary::-webkit-details-marker {
@@ -1320,30 +1979,64 @@ section {
 }
 
 /* Radio Appearances (spec: radio-section): a link-only Appearance (no
-   embed exists for it, e.g. Radio-Canada) renders as a plain row, same
-   shape as an embedded Appearance's summary, opening in a new tab. */
-.appearance-link {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+   embed exists for it, e.g. Radio-Canada) reveals this button instead of
+   an embed when opened, same dérouable row as an embedded Appearance. */
+.listen-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 12px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  color: inherit;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
 }
 
-.appearance-link:hover .episode-title,
-.appearance-link:focus-visible .episode-title {
-  color: var(--accent);
+.listen-button-arrow {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.listen-button:hover,
+.listen-button:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.listen-button:hover .listen-button-arrow,
+.listen-button:focus-visible .listen-button-arrow {
+  transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .episode summary::after {
+  .episode summary::after,
+  .episode summary {
     transition: none;
   }
 
   .show-media {
     transition: none;
+  }
+
+  .listen-button,
+  .listen-button-arrow {
+    transition: none;
+  }
+
+  .listen-button:hover .listen-button-arrow,
+  .listen-button:focus-visible .listen-button-arrow {
+    transform: none;
   }
 }
 
@@ -1359,84 +2052,207 @@ section {
 }
 
 /* Thèse */
-.thesis {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 44px;
-}
-
-.thesis blockquote {
+.thesis-title {
   margin: 0;
-  padding: 18px 0;
+  padding: 24px 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   font-style: italic;
-  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-  line-height: 1.18;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-.thesis blockquote p {
+.thesis-title p {
   margin: 0;
 }
 
-.thesis .lede {
-  margin-top: 20px;
-  max-width: 60ch;
-}
-
-dl.facts {
-  margin: 0;
+.thesis-split {
   display: grid;
-  grid-template-columns: auto 1fr;
-  font-size: 0.98rem;
-  align-self: start;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 28px;
 }
 
-dl.facts dt,
-dl.facts dd {
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line);
-  margin: 0;
+.thesis-split .lede {
+  font-weight: 700;
 }
 
-dl.facts dt {
-  font-family: var(--sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-right: 20px;
-  padding-top: 14px;
+.thesis-split .player {
+  border-left: 1px solid var(--line);
+  padding-left: 40px;
 }
 
-@media (max-width: 760px) {
-  .thesis {
-    grid-template-columns: 1fr;
+/* Audio player: @arraypress/waveform-player (mirror bars, SoundCloud-style:
+   symmetrical about a centre line), themed via its --wfp-* and
+   --waveform-*-gap custom properties to match the site's tokens instead of
+   its compact default spacing (spec: these). The ±15s skip buttons beside
+   the speed control are custom: the library only supports drag-seek and
+   arrow-key ±5s/±10s on its own seek slider, nothing further out, so a
+   script inserts them into its (rebuilt-on-every-load) controls row and
+   drives the instance directly via its public seekTo() API
+   (src/pages/[lang]/these.astro). */
+.player {
+  --wfp-accent: var(--accent);
+  --wfp-button-color: var(--ink);
+  --wfp-text-color: var(--ink);
+  --wfp-text-secondary-color: var(--muted);
+  --waveform-body-gap: 18px;
+  --waveform-track-gap: 20px;
+  --wfp-btn-size: 54px;
+}
+
+@media (max-width: 480px) {
+  .player {
+    --wfp-btn-size: 48px;
   }
 }
 
+.player-kicker {
+  margin: 0 0 18px;
+  color: var(--accent);
+}
+
+.player .waveform-icon-volume svg,
+.player .waveform-icon-muted svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* No title/artist row: the kicker above already names this (and the library
+   falls back to deriving one from the file name when omitted, which is
+   worse than nothing — "Panique Morale Montreal Rave" from the URL slug). */
+.player .waveform-text {
+  display: none;
+}
+
+.player .waveform-meta {
+  gap: 16px !important;
+}
+
+.player-skip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.player-skip:hover {
+  opacity: 0.6;
+}
+
+.player-skip svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.player-skip span {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.player .speed-btn {
+  font-size: 15px;
+  min-width: 52px;
+  padding: 6px 10px;
+}
+
+@media (max-width: 480px) {
+  .player .waveform-meta {
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .thesis-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .thesis-split .player {
+    border-left: none;
+    padding-left: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.thesis-note {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.thesis-note p {
+  margin: 0 0 1em;
+  color: var(--muted);
+}
+
+.thesis-note p:last-child {
+  margin-bottom: 0;
+}
+
 /* Contact */
-.contact p {
+/* Contact block: its content (the email line and the link list) breathes
+   more than other Sections', since the footer rule sits right below it.
+   Extra margin-top on top of that: the Main page's last block above it
+   (Art, ending in Substack cover images) needs more room than the
+   generic section gap gives it before Contact's own heading. */
+.contact {
+  margin-top: 40px;
+}
+
+.contact .seghead {
+  margin-bottom: 44px;
+}
+
+/* ContactLinks (the email line and the social links): shared by the Main
+   page's Contact section above and the Collaborations aside on About. */
+.contact-links p {
   margin: 0 0 12px;
 }
 
-.contact .email {
+.contact-links .email {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.contact ul {
+/* The link list reads as more lines of the same paragraph as the email
+   above it, so it inherits the body serif and size rather than setting
+   its own. */
+.contact-links ul {
   list-style: none;
-  margin: 0;
+  margin: 0 0 52px;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 26px;
-  font-family: var(--sans);
-  font-size: 14px;
+}
+
+.contact-links li a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* On About, ContactLinks sits under the Collaborations list in the same
+   aside, not in its own Contact section, so it is set off from that list
+   by a rule (the generic .front aside ul rule below already zeroes out the
+   list's bottom margin, tuned for the footer rule on the Main page
+   instead). */
+.front aside .contact-links {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
 }
 
 /* Footer */

@@ -1,9 +1,10 @@
 ---
 // The footer every Visitor-facing page ends with (spec: main-page).
+import { pageFade } from "../lib/transitions";
 import { NAME } from "../config/site";
 ---
 
-<footer>
+<footer transition:name="footer" transition:animate={pageFade}>
   <div class="wrap">
     <div>
       <p>

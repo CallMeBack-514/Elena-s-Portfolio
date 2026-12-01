@@ -1,30 +1,58 @@
 ---
 // The Web Section's Posts (GLOSSARY: Post): Elena's Instagram posts and
-// reels, shown as Instagram's own embed widget in a 2-column grid. Instagram
-// fetches and renders the real image and caption itself — we store only
-// the address (spec: tele-section's sibling approach, no embed we build
-// ourselves, per ADR-0009's allowed-third-party-embeds decision).
+// reels, each shown as a Card with its own thumbnail, cropped to the same
+// size (spec: ADR-0010's stored-not-hotlinked pattern) — not Instagram's
+// embed widget, whose iframe has a fixed 326px minimum width. Every Card
+// shows the play button: a Post opens on Instagram either way, so nothing
+// here tells reels and still posts apart.
+import { Picture } from "astro:assets";
 import type { Post } from "../lib/content";
+import { inLang } from "../lib/content";
+import type { Language } from "../lib/languages";
+import { externalSiteText } from "../lib/cards";
 
 interface Props {
   posts: Post[];
+  lang: Language;
+  /** 3 columns to match `previewOf`'s slice, instead of 4 (Main page preview). */
+  compact?: boolean;
 }
 
-const { posts } = Astro.props;
+const { posts, lang, compact = false } = Astro.props;
 ---
 
-<ul class="web-grid">
+<ul class:list={["web-grid", { "web-grid--compact": compact }]}>
   {posts.map((post) => (
-    <li>
-      <blockquote
-        class="instagram-media"
-        data-instgrm-permalink={post.url}
-        data-instgrm-version="14"
-      >
-        <a href={post.url} target="_blank" rel="noopener">{post.url}</a>
-      </blockquote>
+    <li class="web-card">
+      <div class="web-card-media video-cover">
+        {post.image ? (
+          <Picture src={post.image} formats={["avif", "webp"]} widths={[300, 600]} sizes="(max-width: 480px) 50vw, (max-width: 820px) 33vw, 25vw" alt="" />
+        ) : (
+          <div class="card-placeholder" aria-hidden="true">
+            <span>Instagram</span>
+          </div>
+        )}
+        <div class="play-button" aria-hidden="true"></div>
+      </div>
+      <p class="card-title">
+        <a href={post.url} target="_blank" rel="noopener">
+          <span class="card-title-text">{post.workTitle}</span>{" "}
+          <svg
+            class="card-arrow"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18L18 6M9 6h9v9"></path>
+          </svg>
+          <span class="visually-hidden">{externalSiteText(lang, "Instagram")}</span>
+        </a>
+      </p>
+      <p class="card-desc">{inLang(post.description, lang)}</p>
     </li>
   ))}
 </ul>
-
-<script is:inline src="https://www.instagram.com/embed.js" async></script>

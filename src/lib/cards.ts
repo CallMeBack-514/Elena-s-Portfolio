@@ -3,7 +3,7 @@
 // 2b-2 adds a builder per Entry type (Clip, Show…) without touching it.
 import type { ImageMetadata } from "astro";
 import type { Language, Section } from "./languages";
-import type { Article, Clip, SubstackPost } from "./content";
+import type { Article, Clip, Collaboration, SubstackPost } from "./content";
 import { inLang } from "./content";
 import { formatDate } from "./format";
 import { sectionName, t } from "../i18n/ui";
@@ -29,6 +29,8 @@ export interface CardView {
   duration?: { minutes: number; text: string };
   /** Shows a play-button overlay on the cover, signalling video content. */
   video?: boolean;
+  /** Shows the cover image in full, uncropped (zine covers: cropping loses the design). */
+  contain?: boolean;
 }
 
 const ARTICLES_SECTION: Section = "articles";
@@ -84,6 +86,23 @@ export function substackPostCard(post: SubstackPost, lang: Language): CardView {
     date: { iso: post.date, text: formatDate(post.date, lang) },
     image: post.image,
     placeholder: "Substack",
+  };
+}
+
+/** A Collaboration Card (Art › Collaborations): an outside project Elena contributed to. */
+export function collaborationCard(collaboration: Collaboration, lang: Language): CardView {
+  return {
+    href: collaboration.url,
+    newTab: true,
+    kicker: t(lang, "art.collaborations"),
+    title: collaboration.workTitle,
+    titleLang: "fr",
+    description: collaboration.description ? inLang(collaboration.description, lang) : "",
+    outlet: t(lang, "art.zine"),
+    date: { iso: collaboration.date, text: formatDate(collaboration.date, lang) },
+    image: collaboration.image,
+    placeholder: t(lang, "art.collaborations"),
+    contain: true,
   };
 }
 

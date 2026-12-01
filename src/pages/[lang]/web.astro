@@ -14,5 +14,5 @@ const posts = await publishedPosts();
 ---
 
 <SectionPage lang={lang} section="web" path="web/">
-  {posts.length > 0 ? <WebBlock posts={posts} /> : <p class="soon">{t(lang, "comingSoon")}</p>}
+  {posts.length > 0 ? <WebBlock posts={posts} lang={lang} /> : <p class="soon">{t(lang, "comingSoon")}</p>}
 </SectionPage>

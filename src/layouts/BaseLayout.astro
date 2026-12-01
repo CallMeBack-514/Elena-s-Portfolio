@@ -4,14 +4,14 @@
 // Language switcher and theme toggle, masthead, Section nav and footer.
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import ThemeInit from "../components/ThemeInit.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
+import { ClientRouter } from "astro:transitions";
 import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { LAUNCHED, NAME, SITE_ORIGIN } from "../config/site";
 import { LANGUAGES, type Language, type PageId } from "../lib/languages";
 import { inLang, textBlock } from "../lib/content";
+import { pageFade } from "../lib/transitions";
 
 interface Props {
   lang: Language;
@@ -48,7 +48,7 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
 <!doctype html>
 <html lang={lang}>
   <head>
-    <ThemeInit />
+    <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!LAUNCHED && <meta name="robots" content="noindex, nofollow" />}
@@ -78,13 +78,27 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
     <Font cssVariable="--font-display" preload={[{ weight: "600", style: "normal" }]} />
   </head>
   <body>
-    <header>
+    <div class="bg-corner bg-corner-tl" aria-hidden="true" transition:persist transition:animate="none"></div>
+    <div class="bg-corner bg-corner-tr" aria-hidden="true" transition:persist transition:animate="none"></div>
+    <div class="bg-band-bottom" aria-hidden="true" transition:persist transition:animate="none">
+      <div class="bg-corner-bl"></div>
+      <div class="bg-corner-br"></div>
+    </div>
+    <script>
+      import { initBgPattern } from "../scripts/bg-pattern";
+      import { syncMasthead, syncLanguageLinks } from "../scripts/header-sync";
+      initBgPattern();
+      document.addEventListener("astro:page-load", () => {
+        syncMasthead();
+        syncLanguageLinks();
+      });
+    </script>
+    <header transition:persist transition:name={`header-${lang}`} transition:animate="none">
       <div class="strip">
         <div class="wrap">
           <span>{site.location.value}</span>
           <div class="strip-tools">
             <LanguageSwitcher lang={lang} path={path} />
-            <ThemeToggle lang={lang} />
           </div>
         </div>
       </div>
@@ -95,12 +109,8 @@ const OG_LOCALE: Record<Language, string> = { fr: "fr_CA", en: "en_CA", it: "it_
         </div>
       </div>
     </header>
-    <SiteNav
-      lang={lang}
-      current={isMain ? undefined : section}
-      currentKind={isMain ? "page" : sectionCurrent}
-    />
-    <main>
+    <SiteNav lang={lang} current={isMain ? "home" : section} currentKind={isMain ? "page" : sectionCurrent} />
+    <main transition:name="content" transition:animate={pageFade}>
       <slot />
     </main>
     <SiteFooter />

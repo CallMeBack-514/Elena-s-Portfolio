@@ -17,16 +17,24 @@ test("the Radio page lists every Published Station in Elena's Order", async ({ p
   await expect(titles).toHaveText(publishedStations().map((s) => s.title));
 });
 
-test("Radio-Canada's link-only Appearance opens in a new tab, with no embed", async ({ page }) => {
+test("Radio-Canada's link-only Appearance shows the émission, the subject, and a Listen-here button that opens a new tab", async ({
+  page,
+}) => {
   await page.goto("/fr/radio/");
   const radioCanada = publishedStations().find((s) => s.id === "radio-canada")!;
   const appearance = radioCanada.appearances[0]!;
   const block = page.locator(".show-block").first();
-  const link = block.locator(`a.appearance-link[href="${appearance.url}"]`);
+  const details = block.locator(".episode").first();
 
-  await expect(link).toHaveAttribute("target", "_blank");
-  await expect(link).toHaveAttribute("rel", "noopener");
-  await expect(link.locator(".episode-title")).toHaveText(appearance.title);
+  await expect(details.locator(".episode-title")).toHaveText(appearance.title);
+  await expect(details.locator(".episode-meta")).toContainText(appearance.show);
+  await details.locator("summary").click();
+  await expect(details.locator(".episode-desc")).toHaveText(appearance.description.fr.value);
+
+  const button = details.locator("a.listen-button");
+  await expect(button).toHaveAttribute("href", appearance.url!);
+  await expect(button).toHaveAttribute("target", "_blank");
+  await expect(button).toHaveAttribute("rel", "noopener");
   await expect(page.locator("iframe")).toHaveCount(0);
 });
 

@@ -1,9 +1,9 @@
 {
   "block": "site",
   "tagline": {
-    "fr": { "value": "Journalisme multiplateforme, audio et recherche" },
-    "en": { "value": "Multiplatform journalism, audio and research", "reviewed": false },
-    "it": { "value": "Giornalismo multipiattaforma, audio e ricerca", "reviewed": false }
+    "fr": { "value": "Journaliste multiplateforme" },
+    "en": { "value": "Multiplatform journalist", "reviewed": false },
+    "it": { "value": "Giornalista multipiattaforma", "reviewed": false }
   },
   "description": {
     "fr": {

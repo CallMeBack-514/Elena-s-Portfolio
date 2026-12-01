@@ -20,7 +20,7 @@ const Heading = `h${level}` as const;
 ---
 
 <article class="card">
-  <div class:list={["card-media", { "video-cover": card.video }]}>
+  <div class:list={["card-media", { "video-cover": card.video, "media-contain": card.contain }]}>
     {card.image ? (
       <Picture
         src={card.image}
@@ -67,7 +67,7 @@ const Heading = `h${level}` as const;
       )}
     </a>
   </Heading>
-  <p class="card-desc">{card.description}</p>
+  {card.description && <p class="card-desc">{card.description}</p>}
   <p class="card-meta">
     <span>{card.outlet}</span>
     <span aria-hidden="true">·</span>

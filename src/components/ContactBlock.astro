@@ -1,0 +1,22 @@
+---
+// The Main page's Contact section (spec: main-page): heading plus
+// ContactLinks, which also appears under About's Collaborations.
+import type { Language } from "../lib/languages";
+import ContactLinks from "./ContactLinks.astro";
+import { t } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-heading">
+  <div class="wrap">
+    <div class="seghead">
+      <h2 id="contact-heading">{t(lang, "contact.heading")}</h2>
+    </div>
+    <ContactLinks lang={lang} />
+  </div>
+</section>

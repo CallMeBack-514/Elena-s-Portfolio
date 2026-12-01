@@ -33,6 +33,7 @@ const portrait = z.object({
   heading: localized,
   bio: z.array(localized).min(1),
   byline: localized,
+  coverPhoto: z.object({ src: text, alt: localized }).optional(),
   photo: z.object({ src: text, alt: localized }).optional(),
 });
 
@@ -61,6 +62,7 @@ const these = z.object({
   cadre: localized,
   livrable: localized,
   soutenance: localized,
+  note: z.array(localized).min(1),
 });
 
 const contact = z.object({
@@ -69,12 +71,18 @@ const contact = z.object({
   links: z.array(z.object({ label: localized, url: z.url() })),
 });
 
+const art = z.object({
+  block: z.literal("art"),
+  modeleVivantDescription: localized,
+});
+
 export const textBlockSchema = z.discriminatedUnion("block", [
   site,
   portrait,
   collaborations,
   these,
   contact,
+  art,
 ]);
 export type TextBlock = z.infer<typeof textBlockSchema>;
 export type TextBlockOf<B extends TextBlock["block"]> = Extract<TextBlock, { block: B }>;

@@ -1,0 +1,43 @@
+---
+// A self-hosted Direct, played inline through @videojs/html (video.js 10):
+// Web Components, not the old videojs(el) API (ADR note skipped by request,
+// but this reverses ADR-0007/0009 for Directs specifically — see
+// src/lib/entries.ts's directSchema comment). No CDN: the player and its
+// skin are bundled from our own origin, like every other self-hosted
+// resource on the site.
+//
+// <media-i18n> resolves the control-bar language from its `lang` attribute
+// and supplies translations to every descendant, including the default
+// skin's buttons — it needs the matching locale's /register entry imported
+// first (client script below) or it falls back to English.
+import type { Language } from "../lib/languages";
+
+interface Props {
+  lang: Language;
+  src: string;
+  poster?: string;
+  width: number;
+  height: number;
+}
+
+const { lang, src, poster, width, height } = Astro.props;
+---
+
+<media-i18n lang={lang}>
+  <video-player poster={poster}>
+    <video-skin style={`display: block; width: 100%; aspect-ratio: ${width} / ${height};`}>
+      <video src={src} playsinline>
+        <a href="https://videojs.org/help">Video player not working?</a>
+      </video>
+    </video-skin>
+  </video-player>
+</media-i18n>
+
+<script>
+  import "@videojs/html/i18n";
+  import "@videojs/html/i18n/locales/fr/register";
+  import "@videojs/html/i18n/locales/it/register";
+  import "@videojs/html/i18n/locales/en/register";
+  import "@videojs/html/video/player";
+  import "@videojs/html/video/skin";
+</script>

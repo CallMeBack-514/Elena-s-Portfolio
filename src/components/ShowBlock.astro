@@ -4,6 +4,10 @@
 // Episodes as a dérouable list — each row opens to reveal that Episode's
 // own Description and Spotify player, inserted only on first open (never
 // on load: tests/invariants).
+// In `compact` mode (Main page preview), renders as a cover image with the
+// Show's title below it, linking to the Balados section page instead —
+// same shape as Radio's Station preview, so the Section stays no taller
+// than Articles'.
 import { Picture } from "astro:assets";
 import type { Language } from "../lib/languages";
 import { inLang, type Show } from "../lib/content";
@@ -15,14 +19,39 @@ interface Props {
   lang: Language;
   /** The title's heading level: 2 under a Section page's h1, 3 under a Main page block's h2. */
   level: 2 | 3;
+  /** Cover image + name only, linking to the Balados section page (Main page preview). */
+  compact?: boolean;
 }
 
-const { show, lang, level } = Astro.props;
+const { show, lang, level, compact = false } = Astro.props;
 const Heading = `h${level}` as const;
 ---
 
+{compact ? (
+  <a class="show-preview" href={`/${lang}/balados/`}>
+    <span class="show-preview-media">
+      {show.image ? (
+        <Picture
+          src={show.image}
+          formats={["avif", "webp"]}
+          widths={[300, 600]}
+          sizes="(max-width: 620px) 50vw, 320px"
+          alt=""
+        />
+      ) : (
+        <span class="show-preview-icon" aria-hidden="true"></span>
+      )}
+    </span>
+    <Heading class="show-preview-name">{show.title}</Heading>
+  </a>
+) : (
 <article class="show-block">
-  <div class="show-media card-media">
+  <a
+    class="show-media card-media"
+    href={`https://open.spotify.com/show/${show.spotifyShowId}`}
+    target="_blank"
+    rel="noopener"
+  >
     {show.image ? (
       <Picture
         src={show.image}
@@ -36,10 +65,13 @@ const Heading = `h${level}` as const;
         <span>{t(lang, "section.balados")}</span>
       </div>
     )}
-  </div>
+  </a>
   <div class="show-content">
     <div class="show-header">
-      <Heading class="show-title">{show.title}</Heading>
+      <Heading class="show-title">
+        <span class="show-title-icon" aria-hidden="true"></span>
+        {show.title}
+      </Heading>
       <p class="show-languages">{inLang(show.languages, lang)}</p>
     </div>
     <p class="show-desc">{inLang(show.description, lang)}</p>
@@ -61,8 +93,9 @@ const Heading = `h${level}` as const;
     </ul>
   </div>
 </article>
+)}
 
 <script>
   import { initSpotifyEmbeds } from "../scripts/spotify-embed";
-  initSpotifyEmbeds();
+  document.addEventListener("astro:page-load", initSpotifyEmbeds);
 </script>

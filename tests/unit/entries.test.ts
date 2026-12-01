@@ -7,6 +7,7 @@ import {
   clipSchema,
   outletSlug,
   previewOf,
+  publishedByDate,
   publishedInOrder,
   showSchema,
   stationSchema,
@@ -226,14 +227,18 @@ describe("showSchema", () => {
 });
 
 const linkAppearance = {
-  title: "Meta et ban de comptes LGBTQ : Elena Meyer",
-  date: "2026-11-05",
+  title: "Meta et le ban des comptes LGBTQ+ : Elena Meyer",
+  show: "Phare Ouest",
+  date: "2026-10-30",
+  description: { fr: tr("Un segment radio."), en: tr("A radio segment."), it: tr("Un segmento radio.") },
   url: "https://ici.radio-canada.ca/ohdio/premiere/emissions/phare-ouest/segments/rattrapage/2517056/meta-et-ban-comptes-lgbtq-elena-meyer",
 };
 
 const embedAppearance = {
   title: "On air with CIBL",
+  show: "Morning Brew",
   date: "2026-10-01",
+  description: { fr: tr("Un segment radio."), en: tr("A radio segment."), it: tr("Un segmento radio.") },
   spotifyEpisodeId: "35ruSaqU18xLtJopMmjQh1",
 };
 
@@ -247,6 +252,7 @@ const station = {
     en: tr("A radio appearance."),
     it: tr("Un'apparizione radio."),
   },
+  url: "https://ici.radio-canada.ca/ohdio",
   languages: { fr: tr("Français"), en: tr("French"), it: tr("Francese") },
   appearances: [linkAppearance],
 };
@@ -317,6 +323,13 @@ describe("stationSchema", () => {
     expect(paths).toContain("description.en");
     expect(paths).toContain("description.it");
   });
+
+  it.each(["http://example.com", "javascript:alert(1)", "/relative"])(
+    "rejects a Station whose url is %s",
+    (url) => {
+      expect(stationIssuePaths({ ...station, url })).toContain("url");
+    },
+  );
 
   it("rejects an Order that is not a positive integer", () => {
     expect(stationIssuePaths({ ...station, order: 0 })).toContain("order");
@@ -395,5 +408,19 @@ describe("publishedInOrder and previewOf", () => {
   it("previews at most the first three", () => {
     expect(previewOf(publishedInOrder(entries)).map((e) => e.id)).toEqual(["a", "c", "e"]);
     expect(previewOf([{ id: "x" }])).toEqual([{ id: "x" }]);
+  });
+});
+
+describe("publishedByDate", () => {
+  const entries = [
+    { id: "c", status: "published", date: "2026-03-01" },
+    { id: "draft", status: "draft", date: "2026-05-01" },
+    { id: "a", status: "published", date: "2026-01-15" },
+    { id: "d", status: "published", date: "2026-11-20" },
+    { id: "e", status: "published", date: "2026-11-20" },
+  ] as const;
+
+  it("drops Drafts and sorts by Date, newest first", () => {
+    expect(publishedByDate(entries).map((e) => e.id)).toEqual(["d", "e", "c", "a"]);
   });
 });

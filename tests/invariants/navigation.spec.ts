@@ -67,18 +67,16 @@ test.describe("on a phone", () => {
     await expect(page.locator("main")).toHaveJSProperty("inert", false);
   });
 
-  for (const colorScheme of ["light", "dark"] as const) {
-    test(`the open menu has no accessibility violations (${colorScheme})`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport: PHONE, colorScheme });
-      const page = await context.newPage();
-      await page.goto("/fr/");
-      await menuButton(page).click();
-      await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
-      const results = await new AxeBuilder({ page }).analyze();
-      expect(results.violations).toEqual([]);
-      await context.close();
-    });
-  }
+  test("the open menu has no accessibility violations", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: PHONE });
+    const page = await context.newPage();
+    await page.goto("/fr/");
+    await menuButton(page).click();
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
+    await context.close();
+  });
 });
 
 test.describe("on a phone without JavaScript", () => {

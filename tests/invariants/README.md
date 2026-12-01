@@ -78,7 +78,7 @@ covered with no list to update.
 - `navigation.spec.ts`: every nav link on every Language's Main page
   (the home icon, the Section pages and About) reaches its page. On a phone, the menu keeps keyboard focus,
   makes the page inert, closes on Escape with focus back on its button,
-  and passes axe when open, in both themes. Without JavaScript the nav is
+  and passes axe when open. Without JavaScript the nav is
   fully visible (spec: site-navigation). Added by `sections-and-articles`.
 - `articles.spec.ts`: an Article has no detail page. The only pages under
   `/{lang}/articles/` are the Section page and one page per Outlet

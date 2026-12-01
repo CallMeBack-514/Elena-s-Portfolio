@@ -24,7 +24,7 @@ test("the portrait is a Preview: first paragraph, no byline, no image, Read more
     }),
   ).toBeVisible();
   await expect(portrait.locator(".stand")).toHaveCount(1);
-  await expect(portrait.getByText(/^À Radio-Canada depuis 2024\./)).toBeVisible();
+  await expect(portrait.getByText(/^Passionnée par la vie des idées/)).toBeVisible();
   await expect(page.getByText("Par Elena Meyer · Toronto")).toHaveCount(0);
   const more = portrait.getByRole("link", { name: /^Lire la suite/ });
   await expect(more).toHaveAttribute("href", "/fr/about/");
@@ -151,6 +151,5 @@ test.describe("on a phone", () => {
     expect(width).toBeLessThanOrEqual(360);
     await expect(page.getByRole("navigation", { name: "Sections" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Language" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /theme/ })).toBeVisible();
   });
 });

@@ -8,6 +8,7 @@ import {
   assertDistinctOutletSlugs,
   assertUniqueOrder,
   previewOf,
+  publishedByDate,
   publishedInOrder,
   type EntryLocalized,
 } from "./entries";
@@ -37,12 +38,12 @@ async function articles() {
 }
 
 /**
- * A Section's Published Entries in Elena's Order. Sections without Entries
- * yet (Télé, Balados, Art until 2b-2; Thèse always) have none.
+ * A Section's Published Entries, newest Date first. Sections without
+ * Entries yet (Télé, Balados, Art until 2b-2; Thèse always) have none.
  */
 export async function publishedEntries(section: Section): Promise<Article[]> {
   if (section !== "articles") return [];
-  return publishedInOrder(await articles());
+  return publishedByDate(await articles());
 }
 
 /** A Section's Preview on the Main page (GLOSSARY: Preview). */
@@ -100,9 +101,27 @@ async function clips() {
   return all;
 }
 
-/** Every Published Clip, in Elena's Order (spec: tele-section). */
+/** Every Published Clip, newest Date first (spec: tele-section). */
 export async function publishedClips(): Promise<Clip[]> {
-  return publishedInOrder(await clips());
+  return publishedByDate(await clips());
+}
+
+export type Direct = Awaited<ReturnType<typeof directs>>[number];
+
+async function directs() {
+  const all = (await getCollection("teleDirects")).map((entry) => ({
+    ...entry.data,
+    id: entry.id,
+  }));
+  // Checked across the whole Section, Drafts included, so a clash fails the
+  // build even before it would be visible.
+  assertUniqueOrder(all);
+  return all;
+}
+
+/** Every Published Direct, newest Date first (Télé › Directs). */
+export async function publishedDirects(): Promise<Direct[]> {
+  return publishedByDate(await directs());
 }
 
 export type Post = Awaited<ReturnType<typeof posts>>[number];
@@ -129,9 +148,9 @@ async function substackPosts() {
   return all;
 }
 
-/** Every Published Substack Post, in Elena's Order (Art › Substack). */
+/** Every Published Substack Post, newest Date first (Art › Substack). */
 export async function publishedSubstackPosts(): Promise<SubstackPost[]> {
-  return publishedInOrder(await substackPosts());
+  return publishedByDate(await substackPosts());
 }
 
 export type Photo = Awaited<ReturnType<typeof photos>>[number];
@@ -148,4 +167,20 @@ async function photos() {
 /** Every Published Photo, in Elena's Order (Art › Modèle vivant). */
 export async function publishedPhotos(): Promise<Photo[]> {
   return publishedInOrder(await photos());
+}
+
+export type Collaboration = Awaited<ReturnType<typeof collaborations>>[number];
+
+async function collaborations() {
+  const all = (await getCollection("artCollaborations")).map((entry) => ({
+    ...entry.data,
+    id: entry.id,
+  }));
+  assertUniqueOrder(all);
+  return all;
+}
+
+/** Every Published Collaboration, newest Date first (Art › Collaborations). */
+export async function publishedCollaborations(): Promise<Collaboration[]> {
+  return publishedByDate(await collaborations());
 }

@@ -13,15 +13,20 @@ export interface RawArticle {
   date: string;
   description: Record<"fr" | "en" | "it", { value: string }>;
   image?: string;
+  kicker?: Record<"fr" | "en" | "it", { value: string }>;
 }
 
 export function articles(file = "src/data/entries/articles.json"): RawArticle[] {
   return JSON.parse(readFileSync(file, "utf8")) as RawArticle[];
 }
 
-/** Published Articles in Elena's Order, as every list shows them. */
+/**
+ * Published Articles, newest Date first, as every list shows them. Ties
+ * break by id (astro:content's own collection order), matching the real
+ * Section pages exactly.
+ */
 export function publishedArticles(file?: string): RawArticle[] {
   return articles(file)
     .filter((a) => a.status === "published")
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1));
 }

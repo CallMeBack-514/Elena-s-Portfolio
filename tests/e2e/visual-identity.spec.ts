@@ -3,7 +3,7 @@
 // computed styles, so a token renamed or a rule dropped fails here.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-const ACCENT = { light: "rgb(31, 102, 186)", dark: "rgb(107, 163, 232)" } as const;
+const ACCENT = "rgb(31, 102, 186)";
 
 const css = (locator: Locator, property: string, pseudo?: string) =>
   locator.evaluate(
@@ -21,21 +21,13 @@ const familyName = (family: string) =>
 const firstFamily = async (locator: Locator) =>
   familyName((await css(locator, "font-family")).split(",")[0]!);
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test.describe(`${colorScheme} theme`, () => {
-    test.use({ colorScheme });
-
-    test("nav links, block labels and kickers use the accent", async ({ page }) => {
-      await page.goto("/fr/");
-      const nav = page.getByRole("navigation", { name: "Sections" });
-      expect(await css(nav.getByRole("link", { name: "Articles" }), "color")).toBe(
-        ACCENT[colorScheme],
-      );
-      expect(await css(page.locator(".front .lead .label"), "color")).toBe(ACCENT[colorScheme]);
-      expect(await css(page.locator(".kicker").first(), "color")).toBe(ACCENT[colorScheme]);
-    });
-  });
-}
+test("nav links, block labels and kickers use the accent", async ({ page }) => {
+  await page.goto("/fr/");
+  const nav = page.getByRole("navigation", { name: "Sections" });
+  expect(await css(nav.getByRole("link", { name: "Articles" }), "color")).toBe(ACCENT);
+  expect(await css(page.locator(".front .lead .label"), "color")).toBe(ACCENT);
+  expect(await css(page.locator(".kicker").first(), "color")).toBe(ACCENT);
+});
 
 test("titles use Work Sans, body and masthead Newsreader, the interface Libre Franklin", async ({
   page,
@@ -110,9 +102,9 @@ test("block headings and labels carry the accent square; kickers and nav links d
 }) => {
   await page.goto("/it/");
   const square = (locator: Locator) => css(locator, "background-color", "::before");
-  expect(await square(page.locator("#articles .seghead h2"))).toBe(ACCENT.light);
-  expect(await square(page.locator(".front aside h2"))).toBe(ACCENT.light);
-  expect(await square(page.locator(".front .lead .label"))).toBe(ACCENT.light);
+  expect(await square(page.locator("#articles .seghead h2"))).toBe(ACCENT);
+  expect(await square(page.locator(".front aside h2"))).toBe(ACCENT);
+  expect(await square(page.locator(".front .lead .label"))).toBe(ACCENT);
   // The square is decorative: the heading's accessible name is its text alone.
   await expect(page.getByRole("heading", { name: "Articoli", exact: true })).toBeVisible();
 

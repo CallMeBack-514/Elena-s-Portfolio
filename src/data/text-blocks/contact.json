@@ -1,22 +1,22 @@
 {
   "block": "contact",
-  "email": { "value": "contact@example.com", "placeholder": true },
+  "email": { "value": "elenameyer03@gmail.com" },
   "links": [
     {
       "label": {
-        "fr": { "value": "Profil Radio-Canada" },
-        "en": { "value": "Radio-Canada profile", "reviewed": false },
-        "it": { "value": "Profilo Radio-Canada", "reviewed": false }
+        "fr": { "value": "Instagram" },
+        "en": { "value": "Instagram", "reviewed": false },
+        "it": { "value": "Instagram", "reviewed": false }
       },
-      "url": "https://ici.radio-canada.ca/profil/elena-meyer"
+      "url": "https://www.instagram.com/elenameyr/"
     },
     {
       "label": {
-        "fr": { "value": "Page auteure Le Devoir" },
-        "en": { "value": "Le Devoir author page", "reviewed": false },
-        "it": { "value": "Pagina autrice Le Devoir", "reviewed": false }
+        "fr": { "value": "LinkedIn" },
+        "en": { "value": "LinkedIn", "reviewed": false },
+        "it": { "value": "LinkedIn", "reviewed": false }
       },
-      "url": "https://www.ledevoir.com/auteur/elena-meyer"
+      "url": "https://www.linkedin.com/in/elena-meyer/"
     }
   ]
 }

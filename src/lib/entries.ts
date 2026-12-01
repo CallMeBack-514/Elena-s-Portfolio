@@ -67,6 +67,45 @@ export function clipSchema<I extends z.ZodType>(image: I) {
   });
 }
 
+/**
+ * A Direct (GLOSSARY: Direct): one of Elena's live TV hits, self-hosted and
+ * played inline through video.js (reverses ADR-0007/0009 for this one Entry
+ * kind — no platform hosts these, so there is nothing to embed or link out
+ * to). Structurally close to a Clip, but with no `url` (nothing to link
+ * out to) and no `durationMinutes` (video.js already shows the real
+ * duration; rounding it to a whole minute would just duplicate that, off by
+ * a few seconds). `image` is passed in so the content config can use
+ * Astro's `image()` helper while tests use a plain string.
+ */
+export function directSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    workTitle: text,
+    outlet: text,
+    date: z.iso.date(),
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+    // Radio-Canada's own category (e.g. "Société"), recorded per Direct so
+    // the Card shows it instead of the Section name.
+    kicker: entryLocalized.optional(),
+    // The poster frame shown before playback.
+    image: image.optional(),
+    // Root-relative path to the self-hosted file (public/videos/…), never a
+    // full address: it must always resolve on our own origin.
+    video: z
+      .string()
+      .regex(/^\/videos\/directs\/[a-z0-9-]+\.mp4$/, "must be /videos/directs/<slug>.mp4"),
+    // The encoded file's real pixel size, so the player reserves the right
+    // aspect ratio before playback (a vertical phone recording and a
+    // landscape one need different boxes) instead of jumping once its
+    // metadata loads.
+    videoWidth: z.number().int().positive(),
+    videoHeight: z.number().int().positive(),
+  });
+}
+
 // 22 base62 characters: the shape of a real Spotify id, e.g. in
 // https://open.spotify.com/show/7Dx5Ohw7KHnhgQGWOVKqP7. Validating the shape
 // and building the embed address from it ourselves (spec: balados-section)
@@ -183,17 +222,26 @@ export function stationSchema<I extends z.ZodType>(image: I) {
 
 /**
  * A Post (GLOSSARY: Post): one of Elena's Instagram posts or reels, shown
- * in the Web Section. Instagram's own embed widget fetches and renders the
- * real image and caption at runtime, so a Post stores only its address —
- * no caption or image of our own to keep in sync.
+ * in the Web Section. Unlike the embed-widget first pass, a Post stores its
+ * own thumbnail (like a Photo), shown at its own aspect ratio, uncropped.
+ * `image` is passed in so the content config can use Astro's `image()`
+ * helper while tests use a plain string.
  */
-export const postSchema = z.object({
-  status: z.enum(["published", "draft"]),
-  order: z.number().int().positive(),
-  // https only, and restricted to Instagram: the embed widget only knows
-  // how to render a Post from instagram.com.
-  url: z.url({ protocol: /^https$/, hostname: /^(www\.)?instagram\.com$/ }),
-});
+export function postSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    // https only, and restricted to Instagram: where the Post links out to.
+    url: z.url({ protocol: /^https$/, hostname: /^(www\.)?instagram\.com$/ }),
+    // The caption as Elena posted it, kept in its Original language
+    // (spec: ADR-0006) rather than translated.
+    workTitle: text,
+    image: image.optional(),
+    // An absent Description becomes {} so each missing Language is
+    // reported under its own path, not as one "description" error.
+    description: z.preprocess((value) => value ?? {}, entryLocalized),
+  });
+}
 
 interface Ordered {
   id: string;
@@ -252,6 +300,20 @@ export function publishedInOrder<E extends { status: string; order: number }>(
   return entries.filter((e) => e.status === "published").sort((a, b) => a.order - b.order);
 }
 
+/**
+ * Published Entries only, newest Date first. For Entry kinds with a Date of
+ * their own (Articles, Clips, Substack posts) — unlike `publishedInOrder`,
+ * which Entry kinds without one (Shows, Stations, Posts, Photos) still use.
+ * ISO dates (YYYY-MM-DD) sort correctly as plain strings.
+ */
+export function publishedByDate<E extends { status: string; date: string }>(
+  entries: readonly E[],
+): E[] {
+  return entries
+    .filter((e) => e.status === "published")
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
 /** A Section's Preview on the Main page (GLOSSARY: Preview). */
 export function previewOf<E>(entries: readonly E[]): E[] {
   return entries.slice(0, 3);
@@ -272,6 +334,27 @@ export function substackPostSchema<I extends z.ZodType>(image: I) {
     url: z.url({ protocol: /^https$/, hostname: /(^|\.)substack\.com$/ }),
     date: z.iso.date(),
     description: z.preprocess((value) => value ?? {}, entryLocalized),
+    image: image.optional(),
+  });
+}
+
+/**
+ * A Collaboration (GLOSSARY: Subsection "Collaborations", under Art): an
+ * outside project Elena contributed to (a zine, an exhibition…), shown as a
+ * Card like an Article. Its own schema, not a reuse of substackPostSchema,
+ * since the url here is not restricted to one domain — it may point at a
+ * copy hosted on this site, as it does for a zine with no site of its own.
+ * Description is optional, unlike an Article's: the work speaks for itself
+ * on its own cover, with no Elena-drafted blurb required.
+ */
+export function collaborationSchema<I extends z.ZodType>(image: I) {
+  return z.object({
+    status: z.enum(["published", "draft"]),
+    order: z.number().int().positive(),
+    workTitle: text,
+    url: z.url({ protocol: /^https$/, hostname: z.regexes.domain }),
+    date: z.iso.date(),
+    description: entryLocalized.optional(),
     image: image.optional(),
   });
 }

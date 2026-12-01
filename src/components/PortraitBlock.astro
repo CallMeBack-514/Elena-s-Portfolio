@@ -4,6 +4,7 @@
 // shows its Preview (spec: main-page): the first bio paragraph, no byline,
 // and a "Read more →" link to About. One component, so the two cannot drift.
 import type { Language } from "../lib/languages";
+import ContactLinks from "./ContactLinks.astro";
 import { inLang, textBlock } from "../lib/content";
 import { sectionName, t } from "../i18n/ui";
 
@@ -24,16 +25,31 @@ const bio = full ? portrait.bio : portrait.bio.slice(0, 1);
 <div class={full ? "wrap front" : "wrap front front--solo"}>
   <div class={full ? "lead" : "lead lead--duotone"}>
     {!full &&
-      (portrait.photo ? (
-        <img class="lead-media" src={portrait.photo.src} alt="" aria-hidden="true" />
+      (portrait.coverPhoto ? (
+        <img class="lead-media" src={portrait.coverPhoto.src} alt="" aria-hidden="true" />
       ) : (
         <div class="lead-media" aria-hidden="true"></div>
       ))}
     <div class="lead-content">
-      <span class="label">{t(lang, "portrait.heading")}</span>
-      <h2>{inLang(portrait.heading, lang)}</h2>
-      {full && portrait.photo && (
-        <img class="portrait-photo" src={portrait.photo.src} alt={inLang(portrait.photo.alt, lang)} />
+      {full ? (
+        <div class="portrait-header">
+          {portrait.photo && (
+            <img
+              class="portrait-photo"
+              src={portrait.photo.src}
+              alt={inLang(portrait.photo.alt, lang)}
+            />
+          )}
+          <div class="portrait-heading">
+            <span class="label">{t(lang, "portrait.heading")}</span>
+            <h2>{inLang(portrait.heading, lang)}</h2>
+          </div>
+        </div>
+      ) : (
+        <>
+          <span class="label">{t(lang, "portrait.heading")}</span>
+          <h2>{inLang(portrait.heading, lang)}</h2>
+        </>
       )}
       {bio.map((paragraph) => (
         <p class="stand">{inLang(paragraph, lang)}</p>
@@ -74,6 +90,7 @@ const bio = full ? portrait.bio : portrait.bio.slice(0, 1);
           </li>
         ))}
       </ul>
+      <ContactLinks lang={lang} />
     </aside>
   )}
 </div>

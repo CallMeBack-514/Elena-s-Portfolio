@@ -2,16 +2,16 @@
 // Appearance's own Spotify player only once a Visitor opens it (never on
 // load — tests/invariants/*-lazy-embed.spec.ts), built once per element.
 // Both components call this on the same page (the Main page shows both
-// blocks); the module-level flag keeps the listeners from being attached
-// twice.
-let initialized = false;
-
+// blocks) and again after every client-side navigation (the ClientRouter
+// swaps <main> without reloading); the per-element flag keeps a given
+// <details> from getting a second listener, whichever call reaches it
+// first, without needing a module-level "done forever" flag that would
+// also block the fresh <details> a later navigation swaps in.
 export function initSpotifyEmbeds(): void {
-  if (initialized) return;
-  initialized = true;
   for (const details of document.querySelectorAll<HTMLDetailsElement>(
-    "[data-spotify-episode-id]",
+    "[data-spotify-episode-id]:not([data-spotify-ready])",
   )) {
+    details.dataset.spotifyReady = "true";
     details.addEventListener("toggle", () => {
       if (!details.open) return;
       const embed = details.querySelector<HTMLDivElement>(".episode-embed");

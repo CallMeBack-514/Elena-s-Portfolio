@@ -1,0 +1,95 @@
+[
+  {
+    "id": "toronto-weekend-fds",
+    "status": "published",
+    "order": 1,
+    "workTitle": "Les événements de la fin de semaine à Toronto",
+    "outlet": "Radio-Canada",
+    "date": "2026-07-17",
+    "video": "/videos/directs/toronto-weekend-fds.mp4",
+    "videoWidth": 416,
+    "videoHeight": 902,
+    "image": "../../assets/entries/tele-directs/toronto-weekend-fds.jpg",
+    "kicker": {
+      "fr": { "value": "Société", "reviewed": false },
+      "en": { "value": "Society", "reviewed": false },
+      "it": { "value": "Società", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "En direct du centre-ville de Toronto, un tour d'horizon des événements de la fin de semaine : le FIFA Fan Festival, Big on Bloor, un festival indonésien et la présence policière accrue après une fusillade.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "Live from downtown Toronto, a look at the weekend's events: the FIFA Fan Festival, Big on Bloor, an Indonesian festival, and increased police presence after a shooting.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "In diretta dal centro di Toronto, una rassegna degli eventi del fine settimana: il FIFA Fan Festival, Big on Bloor, un festival indonesiano e la maggiore presenza della polizia dopo una sparatoria.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "aeroport-pearson",
+    "status": "published",
+    "order": 2,
+    "workTitle": "En direct de l'aéroport Pearson",
+    "outlet": "Radio-Canada",
+    "date": "2026-11-14",
+    "video": "/videos/directs/aeroport-pearson.mp4",
+    "videoWidth": 640,
+    "videoHeight": 360,
+    "image": "../../assets/entries/tele-directs/aeroport-pearson.jpg",
+    "kicker": {
+      "fr": { "value": "Transport", "reviewed": false },
+      "en": { "value": "Transportation", "reviewed": false },
+      "it": { "value": "Trasporti", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Un direct depuis l'aéroport Pearson, au milieu des voyageurs, pour suivre l'actualité du transport aérien à Toronto.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A live report from Pearson Airport, among the crowds of travellers, following the day's air travel story in Toronto.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un servizio in diretta dall'aeroporto Pearson, tra i viaggiatori, sulla giornata del trasporto aereo a Toronto.",
+        "reviewed": false
+      }
+    }
+  },
+  {
+    "id": "hamilton-havoc",
+    "status": "published",
+    "order": 3,
+    "workTitle": "Dans les coulisses du Hamilton Havoc",
+    "outlet": "Radio-Canada",
+    "date": "2026-11-23",
+    "video": "/videos/directs/hamilton-havoc.mp4",
+    "videoWidth": 640,
+    "videoHeight": 350,
+    "image": "../../assets/entries/tele-directs/hamilton-havoc.jpg",
+    "kicker": {
+      "fr": { "value": "Sports", "reviewed": false },
+      "en": { "value": "Sports", "reviewed": false },
+      "it": { "value": "Sport", "reviewed": false }
+    },
+    "description": {
+      "fr": {
+        "value": "Un reportage à l'entraînement du Hamilton Havoc, avec l'entraîneur-chef Kris Sparre.",
+        "reviewed": false
+      },
+      "en": {
+        "value": "A report from a Hamilton Havoc practice, with head coach Kris Sparre.",
+        "reviewed": false
+      },
+      "it": {
+        "value": "Un servizio dall'allenamento degli Hamilton Havoc, con l'allenatore capo Kris Sparre.",
+        "reviewed": false
+      }
+    }
+  }
+]

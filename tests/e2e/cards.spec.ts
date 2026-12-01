@@ -12,7 +12,7 @@ test("a Card shows image area, kicker, title, Description, Outlet and date, in t
   await page.goto("/fr/articles/");
   const card = page.locator(".card").first();
   await expect(card.locator(".card-media")).toBeVisible();
-  await expect(card.locator(".kicker")).toHaveText("Articles");
+  await expect(card.locator(".kicker")).toHaveText(first.kicker?.fr.value ?? "Articles");
   await expect(card.locator(".card-title-text")).toHaveText(first.workTitle);
   await expect(card.locator(".card-desc")).toHaveText(first.description.fr.value);
   await expect(card.locator(".card-meta")).toContainText(first.outlet);

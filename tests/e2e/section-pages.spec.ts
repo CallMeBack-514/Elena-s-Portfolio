@@ -56,8 +56,7 @@ test("the About page shows the whole Portrait and the Collaborations", async ({ 
   await expect(main.getByText("Par Elena Meyer · Toronto")).toBeVisible();
   await expect(main.getByRole("complementary").locator(".outlet").last()).toHaveText("CIBL");
   await expect(main.getByRole("link", { name: /Lire la suite/ })).toHaveCount(0);
-  // No photo is recorded yet: no broken or empty image.
-  await expect(main.locator("img")).toHaveCount(0);
+  await expect(main.locator(".portrait-photo")).toHaveAttribute("alt", "Portrait d'Elena Meyer");
 });
 
 test("the Thèse page shows the question, the summary and four labelled fields", async ({

@@ -4,11 +4,16 @@
 // Cards with "Tout voir →", the Thèse question, or "coming soon". Contact
 // closes the page.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
 import EntryCard from "../../components/EntryCard.astro";
 import PortraitBlock from "../../components/PortraitBlock.astro";
 import ShowBlock from "../../components/ShowBlock.astro";
 import StationBlock from "../../components/StationBlock.astro";
 import WebBlock from "../../components/WebBlock.astro";
+import "@arraypress/waveform-player/dist/waveform-player.css";
+import wfpScriptUrl from "@arraypress/waveform-player/dist/waveform-player.min.js?url";
+import WaveformPlayer from "@arraypress/waveform-astro/player";
+import thesePeaks from "../../data/audio-peaks/panique-morale-montreal-rave.json";
 import { LANGUAGES, SECTIONS, type Language } from "../../lib/languages";
 import {
   inLang,
@@ -17,9 +22,10 @@ import {
   publishedPosts,
   publishedShows,
   publishedStations,
+  publishedSubstackPosts,
   textBlock,
 } from "../../lib/content";
-import { articleCard, clipCard } from "../../lib/cards";
+import { articleCard, clipCard, substackPostCard } from "../../lib/cards";
 import { previewOf } from "../../lib/entries";
 import { sectionName, t } from "../../i18n/ui";
 
@@ -28,15 +34,17 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Language;
-const [these, contact, shows, stations, clips, posts] = await Promise.all([
+const [these, shows, stations, clips, posts, substackPosts] = await Promise.all([
   textBlock("these"),
-  textBlock("contact"),
   publishedShows(),
   publishedStations(),
   publishedClips(),
   publishedPosts(),
+  publishedSubstackPosts(),
 ]);
 const clipCards = previewOf(clips).map((clip) => clipCard(clip, lang));
+const artCards = previewOf(substackPosts).map((post) => substackPostCard(post, lang));
+const THESE_AUDIO_DURATION_SECONDS = 1955;
 
 const blocks = await Promise.all(
   SECTIONS.map(async (section) => ({
@@ -56,7 +64,7 @@ const blocks = await Promise.all(
       <div class="wrap">
         <div class="seghead">
           <h2 id={`${section}-heading`}>{name}</h2>
-          <a class="more" href={href}>
+          <a class="more" href={href} data-astro-reload={section === "these" ? true : undefined}>
             {t(lang, section === "these" ? "readMore" : "seeAll")}
             <span class="visually-hidden"> ({name})</span>
             <svg
@@ -75,12 +83,47 @@ const blocks = await Promise.all(
         </div>
         {section === "these" ? (
           <div class="thesis-preview">
-            <blockquote>{inLang(these.question, lang)}</blockquote>
+            <blockquote>
+              <a
+                class="thesis-title-link"
+                href={href}
+                data-astro-reload
+              >
+                <span class="card-title-text">{inLang(these.question, lang)}</span>
+              </a>
+            </blockquote>
+            <div class="player player-preview">
+              <p class="label player-kicker">{t(lang, "player.kicker")}</p>
+              <WaveformPlayer
+                id="these-preview-player"
+                url="/audio/panique-morale-montreal-rave.mp3"
+                preload="none"
+                duration={THESE_AUDIO_DURATION_SECONDS}
+                waveform={thesePeaks}
+                waveformStyle="mirror"
+                barWidth={3}
+                barSpacing={1.5}
+                showVolume
+                showPlaybackSpeed
+                seekLabel={t(lang, "these.audio")}
+                playPauseLabel={t(lang, "player.playPause")}
+                volumeLabel={t(lang, "player.volume")}
+                speedLabel={t(lang, "player.speed")}
+              />
+              <script src={wfpScriptUrl} is:inline></script>
+              <a class="player-preview-link" href={href} aria-label={t(lang, "these.audio")}></a>
+            </div>
           </div>
         ) : section === "balados" ? (
           <>
             {shows.length > 0 ? (
-              shows.map((show) => <ShowBlock show={show} lang={lang} level={3} />)
+              <ul class="show-preview-grid">
+                {shows.map((show) => (
+                  <li>
+                    <ShowBlock show={show} lang={lang} level={3} compact />
+                  </li>
+                ))}
+              </ul>
             ) : (
               <p class="soon">{t(lang, "comingSoon")}</p>
             )}
@@ -110,7 +153,21 @@ const blocks = await Promise.all(
         ) : section === "web" ? (
           <>
             {posts.length > 0 ? (
-              <WebBlock posts={previewOf(posts)} />
+              <WebBlock posts={previewOf(posts)} lang={lang} compact />
+            ) : (
+              <p class="soon">{t(lang, "comingSoon")}</p>
+            )}
+          </>
+        ) : section === "art" ? (
+          <>
+            {artCards.length > 0 ? (
+              <ul class="cards">
+                {artCards.map((card) => (
+                  <li>
+                    <EntryCard card={card} lang={lang} level={3} />
+                  </li>
+                ))}
+              </ul>
             ) : (
               <p class="soon">{t(lang, "comingSoon")}</p>
             )}
@@ -134,23 +191,5 @@ const blocks = await Promise.all(
     </section>
   ))}
 
-  <section id="contact" class="contact" aria-labelledby="contact-heading">
-    <div class="wrap">
-      <div class="seghead">
-        <h2 id="contact-heading">{t(lang, "contact.heading")}</h2>
-      </div>
-      <p>
-        {t(lang, "contact.email")} <span class="email">{contact.email.value}</span>
-      </p>
-      <ul>
-        {contact.links.map((link) => (
-          <li>
-            <a href={link.url} target="_blank" rel="noopener">
-              {inLang(link.label, lang)} ↗
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <ContactBlock lang={lang} />
 </BaseLayout>

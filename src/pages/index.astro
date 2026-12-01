@@ -10,7 +10,6 @@
 // (the module failed), the mark comes off after 3 s and the chooser shows.
 import "../styles/global.css";
 import { Font } from "astro:assets";
-import ThemeInit from "../components/ThemeInit.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { LAUNCHED, NAME, SITE_ORIGIN } from "../config/site";
 import { LANGUAGES } from "../lib/languages";
@@ -20,7 +19,6 @@ import { LANGUAGE_NAMES } from "../i18n/ui";
 <!doctype html>
 <html lang="fr">
   <head>
-    <ThemeInit />
     <script is:inline>
       document.documentElement.classList.add("js-loading");
       setTimeout(() => document.documentElement.classList.remove("js-loading"), 3000);

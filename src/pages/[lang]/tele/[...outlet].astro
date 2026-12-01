@@ -38,6 +38,16 @@ const base = `/${lang}/tele/`;
   title={outletName ? `${t(lang, "section.tele")} · ${outletName}` : undefined}
   sectionCurrent={current ? "location" : "page"}
 >
+  <nav class="filter" aria-label={t(lang, "tele.formatFilter")}>
+    <ul>
+      <li>
+        <a href={base} aria-current="page">{t(lang, "tele.topos")}</a>
+      </li>
+      <li>
+        <a href={`${base}directs/`}>{t(lang, "tele.directs")}</a>
+      </li>
+    </ul>
+  </nav>
   {outlets.length >= 2 && (
     <nav class="filter" aria-label={t(lang, "filter.label")}>
       <ul>

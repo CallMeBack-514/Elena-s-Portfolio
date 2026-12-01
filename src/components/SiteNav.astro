@@ -19,7 +19,13 @@ const { lang, current, currentKind = "page" } = Astro.props;
 const mark = (page: PageId | "home") => (page === current ? currentKind : undefined);
 ---
 
-<nav class="nav" aria-label={t(lang, "nav.label")}>
+<nav
+  class="nav"
+  aria-label={t(lang, "nav.label")}
+  transition:persist
+  transition:name={`nav-${lang}`}
+  transition:animate="none"
+>
   <div class="wrap">
     <div>
       <button
@@ -57,7 +63,12 @@ const mark = (page: PageId | "home") => (page === current ? currentKind : undefi
         </li>
         {PAGES.map((page) => (
           <li>
-            <a href={`/${lang}/${page}/`} aria-current={mark(page)} data-page={page}>
+            <a
+              href={`/${lang}/${page}/`}
+              aria-current={mark(page)}
+              data-page={page}
+              data-astro-reload={page === "these" ? true : undefined}
+            >
               {sectionName(lang, page)}
             </a>
           </li>
@@ -68,89 +79,111 @@ const mark = (page: PageId | "home") => (page === current ? currentKind : undefi
 </nav>
 
 <script>
-  const root = document.documentElement;
-  const nav = document.querySelector<HTMLElement>("nav.nav");
-  const button = nav?.querySelector<HTMLButtonElement>(".menu-toggle");
+  // The nav is transition:persist (scoped per Language, see BaseLayout), so
+  // it never blips between pages in the same Language — but that also means
+  // the ClientRouter never re-renders its aria-current, which this
+  // recomputes from the URL instead. This module's top-level code only
+  // ever runs once; everything that needs the current nav/button queries it
+  // fresh inside setup(), rerun on every "astro:page-load" (first load
+  // included), since a Language switch does swap in a fresh, unbound nav.
 
-  if (nav && button) {
-    const wide = window.matchMedia("(min-width: 821px)");
+  function currentNavAndButton() {
+    const nav = document.querySelector<HTMLElement>("nav.nav");
+    const button = nav?.querySelector<HTMLButtonElement>(".menu-toggle");
+    return nav && button ? { nav, button } : undefined;
+  }
+
+  const isOpen = () => document.documentElement.dataset.menu === "open";
+
+  function setOpen(button: HTMLButtonElement, open: boolean, restoreFocus = false) {
+    document.documentElement.dataset.menu = open ? "open" : "closed";
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute(
+      "aria-label",
+      (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
+    );
     // Everything but the nav: made inert while the menu is open, so focus
     // and the accessibility tree stay inside it.
-    const rest = () =>
-      document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer");
-    const isOpen = () => root.dataset.menu === "open";
+    for (const element of document.querySelectorAll<HTMLElement>(
+      "body > header, body > main, body > footer",
+    )) {
+      element.inert = open;
+    }
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open && restoreFocus) button.focus();
+  }
 
-    const setOpen = (open: boolean, restoreFocus = false) => {
-      root.dataset.menu = open ? "open" : "closed";
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute(
-        "aria-label",
-        (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
-      );
-      for (const element of rest()) element.inert = open;
-      document.body.style.overflow = open ? "hidden" : "";
-      if (!open && restoreFocus) button.focus();
-    };
+  const wide = window.matchMedia("(min-width: 821px)");
+  wide.addEventListener("change", () => {
+    const refs = currentNavAndButton();
+    if (refs && wide.matches && isOpen()) setOpen(refs.button, false);
+  });
 
-    button.addEventListener("click", () => setOpen(!isOpen()));
+  // A page restored from the back/forward cache must not come back open.
+  window.addEventListener("pageshow", () => {
+    const refs = currentNavAndButton();
+    if (refs) setOpen(refs.button, false);
+  });
 
+  document.addEventListener("keydown", (event) => {
+    if (!isOpen()) return;
+    const refs = currentNavAndButton();
+    if (!refs) return;
+    const { nav, button } = refs;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(button, false, true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items: HTMLElement[] = [button, ...nav.querySelectorAll<HTMLElement>("a")];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  });
+
+  // Mirrors BaseLayout's current/currentKind props, but read from the live
+  // URL: "/fr/" is home, "/fr/articles/" marks Articles as the current
+  // page, "/fr/articles/le-devoir/" (an Outlet filter page, one segment
+  // deeper) marks it as the current location instead.
+  function syncCurrent(nav: HTMLElement) {
+    const segments = location.pathname.split("/").filter(Boolean);
+    const page = segments[1];
+    const kind: "page" | "location" = segments.length > 2 ? "location" : "page";
+    for (const link of nav.querySelectorAll<HTMLAnchorElement>("a[data-page], .nav-home")) {
+      const isHome = link.classList.contains("nav-home");
+      const matches = isHome ? !page : link.dataset.page === page;
+      if (matches) link.setAttribute("aria-current", kind);
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function setup() {
+    const refs = currentNavAndButton();
+    if (!refs) return;
+    const { nav, button } = refs;
+
+    syncCurrent(nav);
+
+    // A Language switch swaps in a fresh, unbound nav each time; staying in
+    // one Language keeps this same persisted nav (and button) across every
+    // navigation, so binding again here would double them up.
+    if (button.dataset.ready) return;
+    button.dataset.ready = "true";
+
+    button.addEventListener("click", () => setOpen(button, !isOpen()));
     nav.addEventListener("click", (event) => {
-      if (isOpen() && (event.target as Element).closest("a")) setOpen(false);
+      if (isOpen() && (event.target as Element).closest("a")) setOpen(button, false);
     });
-
-    document.addEventListener("keydown", (event) => {
-      if (!isOpen()) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false, true);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const items: HTMLElement[] = [button, ...nav.querySelectorAll<HTMLElement>("a")];
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    });
-
-    wide.addEventListener("change", () => {
-      if (wide.matches && isOpen()) setOpen(false);
-    });
-    // A page restored from the back/forward cache must not come back open.
-    window.addEventListener("pageshow", () => setOpen(false));
-
-    setOpen(false);
+    setOpen(button, false);
     button.hidden = false;
   }
 
-  // The home icon only reads as "current" when you navigated here by
-  // clicking it from elsewhere on the site — not on a direct/first landing.
-  // A sessionStorage flag set at click time (consumed on the next load) is
-  // used instead of document.referrer, which browsers can trim or withhold.
-  const HOME_CLICK_FLAG = "nav:home-clicked";
-  const homeLink = nav?.querySelector<HTMLAnchorElement>(".nav-home");
-  if (homeLink) {
-    homeLink.addEventListener("click", () => {
-      try {
-        sessionStorage.setItem(HOME_CLICK_FLAG, "1");
-      } catch {
-        // Storage unavailable (e.g. private browsing): the icon simply
-        // won't mark itself current, which is the safe default.
-      }
-    });
-    const onHome = location.pathname === new URL(homeLink.href, location.href).pathname;
-    let clickedHome = false;
-    try {
-      clickedHome = sessionStorage.getItem(HOME_CLICK_FLAG) === "1";
-      sessionStorage.removeItem(HOME_CLICK_FLAG);
-    } catch {
-      // Storage unavailable: fall through with clickedHome false.
-    }
-    if (onHome && clickedHome) homeLink.setAttribute("aria-current", "page");
-  }
+  document.addEventListener("astro:page-load", setup);
 </script>

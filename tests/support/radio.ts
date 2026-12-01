@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 
 export interface RawAppearance {
   title: string;
+  show: string;
   date: string;
+  description: Record<"fr" | "en" | "it", { value: string }>;
   spotifyEpisodeId?: string;
   url?: string;
 }
@@ -15,6 +17,7 @@ export interface RawStation {
   order: number;
   title: string;
   description: Record<"fr" | "en" | "it", { value: string }>;
+  url: string;
   appearances: RawAppearance[];
   image?: string;
 }

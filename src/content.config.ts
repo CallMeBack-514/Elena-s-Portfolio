@@ -7,6 +7,8 @@ import { textBlockSchema } from "./lib/text-blocks";
 import {
   articleSchema,
   clipSchema,
+  collaborationSchema,
+  directSchema,
   photoSchema,
   postSchema,
   showSchema,
@@ -43,9 +45,14 @@ const tele = defineCollection({
   schema: ({ image }) => clipSchema(image()),
 });
 
+const teleDirects = defineCollection({
+  loader: file(`${ENTRIES_DIR}/tele-directs.json`),
+  schema: ({ image }) => directSchema(image()),
+});
+
 const web = defineCollection({
   loader: file(`${ENTRIES_DIR}/web.json`),
-  schema: postSchema,
+  schema: ({ image }) => postSchema(image()),
 });
 
 const artSubstack = defineCollection({
@@ -58,13 +65,20 @@ const artModeleVivant = defineCollection({
   schema: ({ image }) => photoSchema(image()),
 });
 
+const artCollaborations = defineCollection({
+  loader: file(`${ENTRIES_DIR}/art-collaborations.json`),
+  schema: ({ image }) => collaborationSchema(image()),
+});
+
 export const collections = {
   textBlocks,
   articles,
   balados,
   radio,
   tele,
+  teleDirects,
   web,
   artSubstack,
   artModeleVivant,
+  artCollaborations,
 };
