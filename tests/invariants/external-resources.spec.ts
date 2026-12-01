@@ -13,6 +13,9 @@ const ALLOWED_ORIGINS: readonly string[] = [];
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`pages load nothing from other origins (${colorScheme})`, async ({ browser, baseURL }) => {
+    // Walks every built page to networkidle; the default 30s stopped being
+    // enough once the Sections filled up with real images and media.
+    test.setTimeout(180_000);
     const own = new URL(baseURL!).origin;
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();

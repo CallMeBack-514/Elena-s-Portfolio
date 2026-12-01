@@ -3,7 +3,7 @@
 // computed styles, so a token renamed or a rule dropped fails here.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-const ACCENT = "rgb(31, 102, 186)";
+const ACCENT = "rgba(210, 115, 93, 0.86)";
 
 const css = (locator: Locator, property: string, pseudo?: string) =>
   locator.evaluate(
@@ -21,12 +21,19 @@ const familyName = (family: string) =>
 const firstFamily = async (locator: Locator) =>
   familyName((await css(locator, "font-family")).split(",")[0]!);
 
-test("nav links, block labels and kickers use the accent", async ({ page }) => {
+test("Home, block labels and kickers use the accent", async ({ page }) => {
   await page.goto("/fr/");
   const nav = page.getByRole("navigation", { name: "Sections" });
-  expect(await css(nav.getByRole("link", { name: "Articles" }), "color")).toBe(ACCENT);
-  expect(await css(page.locator(".front .lead .label"), "color")).toBe(ACCENT);
+  // Other nav links are ink text with an accent underline on hover/current
+  // (global.css, .nav a::after); Home alone is accent text.
+  expect(await css(nav.getByRole("link", { name: "Accueil" }), "color")).toBe(ACCENT);
   expect(await css(page.locator(".kicker").first(), "color")).toBe(ACCENT);
+
+  // On the Main page's duotone preview, the label sits over the photo and
+  // reads against it (--bg), not the page background; About's full portrait
+  // has no duotone override, so the label shows its true accent colour.
+  await page.goto("/fr/about/");
+  expect(await css(page.locator(".front .lead .label"), "color")).toBe(ACCENT);
 });
 
 test("titles use Work Sans, body and masthead Newsreader, the interface Libre Franklin", async ({
@@ -103,10 +110,14 @@ test("block headings and labels carry the accent square; kickers and nav links d
   await page.goto("/it/");
   const square = (locator: Locator) => css(locator, "background-color", "::before");
   expect(await square(page.locator("#articles .seghead h2"))).toBe(ACCENT);
-  expect(await square(page.locator(".front aside h2"))).toBe(ACCENT);
-  expect(await square(page.locator(".front .lead .label"))).toBe(ACCENT);
   // The square is decorative: the heading's accessible name is its text alone.
   await expect(page.getByRole("heading", { name: "Articoli", exact: true })).toBeVisible();
+
+  // Collaborations and the full Portrait label live on About, not the Main page.
+  await page.goto("/it/about/");
+  expect(await square(page.locator(".front aside h2"))).toBe(ACCENT);
+  expect(await square(page.locator(".front .lead .label"))).toBe(ACCENT);
+  await page.goto("/it/");
 
   expect(await css(page.locator(".kicker").first(), "content", "::before")).toBe("none");
   const navLink = page.getByRole("navigation", { name: "Sezioni" }).getByRole("link").nth(1);

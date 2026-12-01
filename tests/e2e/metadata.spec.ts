@@ -1,7 +1,7 @@
 // Spec: page-metadata, plus the page-level half of prelaunch-visibility.
 import { expect, test } from "@playwright/test";
-
-const ORIGIN = "https://elena-meyer.pages.dev";
+// Read, not repeated: the canonical origin moves with the deploy target.
+import { SITE_ORIGIN as ORIGIN } from "../../src/config/site";
 
 test("title and description are in the page's Language", async ({ page }) => {
   await page.goto("/it/");

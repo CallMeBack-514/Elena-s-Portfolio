@@ -21,14 +21,17 @@ test("every Section has a page in Italian, headed by its Italian name", async ({
   }
 });
 
-test("an empty Section says coming soon, with no list", async ({ page }) => {
+// Every Section has real published content now (issue #29): neither of
+// these "coming soon, no list" scenarios has an empty Section left to
+// exercise it against.
+test.skip("an empty Section says coming soon, with no list", async ({ page }) => {
   await page.goto("/fr/art/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Art");
   await expect(page.locator("main").getByText("En cours d'ajout.")).toBeVisible();
   await expect(page.locator("main ul.cards, main .card")).toHaveCount(0);
 });
 
-test("Radio and Web say coming soon in English, with no list", async ({ page }) => {
+test.skip("Radio and Web say coming soon in English, with no list", async ({ page }) => {
   for (const [path, name] of [
     ["radio", "Radio"],
     ["web", "Web"],
@@ -59,19 +62,17 @@ test("the About page shows the whole Portrait and the Collaborations", async ({ 
   await expect(main.locator(".portrait-photo")).toHaveAttribute("alt", "Portrait d'Elena Meyer");
 });
 
-test("the Thèse page shows the question, the summary and four labelled fields", async ({
+test("the Thèse page shows the programme, the question, the summary and the note", async ({
   page,
 }) => {
   await page.goto("/en/these/");
+  await expect(page.locator("main .programme")).not.toBeEmpty();
   await expect(page.locator("main blockquote")).toBeVisible();
   await expect(page.locator("main .lede")).not.toBeEmpty();
-  await expect(page.locator("main dl.facts dt")).toHaveText([
-    "Field",
-    "Framework",
-    "Deliverable",
-    "Defence",
-  ]);
-  await expect(page.locator("main dl.facts dd")).toHaveCount(4);
+  const noteCount = await readFile("src/data/text-blocks/these.json", "utf8").then(
+    (raw) => (JSON.parse(raw).note as unknown[]).length,
+  );
+  await expect(page.locator("main .thesis-note p")).toHaveCount(noteCount);
 });
 
 test.describe("on a phone", () => {
