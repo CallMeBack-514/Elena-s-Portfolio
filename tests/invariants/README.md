@@ -86,6 +86,14 @@ covered with no list to update.
 - `entry-ids.test.ts`: a repeated Entry id fails the build instead of
   silently dropping an Article (`prerenderConflictBehavior: "error"` in
   `astro.config.mjs`). Found in review of PR #17.
+- `doodle-gutter.spec.ts`: above the phone layout, a hand-drawn corner
+  doodle never overlaps the content or the navigation, never reaches into
+  `.wrap`, and is never cropped — on every built page at 1512px, and on
+  four representative pages from 1024px to 1920px. Two guards keep it from
+  passing vacuously: the full-size pair must still be drawn in the gutter
+  at 1920px, and a 360px phone must still draw its smaller pair, which
+  crosses the text by design. Added by `fluid-page-scale`, where the
+  doodles' fixed 298px box turned out to assume a ~1920px window.
 - `new-tab-links.spec.ts`: every link on every built page that opens a new
   tab (`target="_blank"`) carries `rel="noopener"` (spec:
   articles-section). Reads `dist/`; a Playwright spec so the build runs
