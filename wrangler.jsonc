@@ -5,7 +5,9 @@
   //
   // Deploy with `npm run build && npx wrangler deploy`.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "elena-meyer",
+  // Deploys to `<name>.<account subdomain>.workers.dev`, so "www" plus the
+  // `elenameyer` account subdomain reads as www.elenameyer.workers.dev.
+  "name": "www",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

@@ -26,7 +26,7 @@ export default defineConfig({
   integrations: [prelaunch()],
   // The deployed Cloudflare Workers subdomain (wrangler.jsonc); keep in sync
   // with SITE_ORIGIN in src/config/site.ts.
-  site: "https://elena-meyer.alexandre-diaz-rta.workers.dev",
+  site: "https://www.elenameyer.workers.dev",
   // Elena's three fonts (Newsreader, Libre Franklin, Work Sans), committed under src/assets/fonts/ (SIL Open Font
   // License, see the LICENSE-*.txt files there) and served from our own
   // origin (spec: external-resources). They are not downloaded at build time,

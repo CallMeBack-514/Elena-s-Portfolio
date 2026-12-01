@@ -50,7 +50,7 @@ disables scheduled workflows in public repos after 60 days without commits.
 | @astrojs/cloudflare | 14.4.3         | Adapter for the Portal's per-request routes. Peer-requires `astro@^7.4.0` (satisfied) and `wrangler@^4.125.0`. Installed in build step 3, not before. 14.4.3 was chosen as the newest release more than two weeks old on 2026-11-16.                                                                     |
 
 Address: a free `*.workers.dev` subdomain —
-`elena-meyer.alexandre-diaz-rta.workers.dev`, first deployed 2026-12-01. No
+`www.elenameyer.workers.dev`, first deployed 2026-12-01. No
 custom domain.
 
 The static site is served by **Workers static assets** (`wrangler.jsonc`

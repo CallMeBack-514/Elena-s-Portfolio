@@ -65,7 +65,7 @@ npm run build
 npx wrangler deploy
 ```
 
-That publishes to `https://elena-meyer.alexandre-diaz-rta.workers.dev`. If the
+That publishes to `https://www.elenameyer.workers.dev`. If the
 address ever changes (a custom domain, a different account), update `site` in
 `astro.config.mjs` and `SITE_ORIGIN` in `src/config/site.ts` to match — they
 feed every canonical URL, `hreflang` and Open Graph tag, and
@@ -82,7 +82,7 @@ Cloudflare dashboard would deploy each merge to `main` automatically.
   `X-Robots-Tag: noindex, nofollow`.
 
 Check a deployment with
-`curl -sI https://elena-meyer.alexandre-diaz-rta.workers.dev/fr/`. The site is
+`curl -sI https://www.elenameyer.workers.dev/fr/`. The site is
 unlisted, not locked: anyone with the address can open it.
 
 **Launching** happens through `/sdd-release`, after build step 2b, once

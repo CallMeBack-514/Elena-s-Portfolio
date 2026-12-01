@@ -15,7 +15,7 @@ changed. The first deploy went to **Workers static assets**
 directs new static projects to Workers — every reason above (commercial
 use, unlimited bandwidth, Astro support, Cron Triggers) applies equally.
 The address is therefore a free `*.workers.dev` subdomain,
-`elena-meyer.alexandre-diaz-rta.workers.dev`, rather than `*.pages.dev`.
+`www.elenameyer.workers.dev`, rather than `*.pages.dev`.
 One constraint is specific to this path: static assets are capped at
 25 MiB per file, which set the Thèse audio's bitrate (see
 `specs/tech-stack.md`).
