@@ -2169,7 +2169,17 @@ a.show-media {
   display: none;
 }
 
+/* The player's control row (skip back, skip forward, speed, volume, time)
+   is a flex row the library writes inline, and every child in it is
+   `flex: 0 0 auto`: 358px that neither shrink nor wrap. Beside Thèse's
+   two-column split that row is wider than the column it sits in on any
+   window under ~1030px, and it spilled out of the page — the whole
+   document scrolled sideways from 721px (where the split stops collapsing)
+   up to there. Letting it wrap fixes the cause: the row reflows onto a
+   second line in a narrow column instead of running off the page, and the
+   split keeps its two columns wherever they genuinely fit. */
 .player .waveform-meta {
+  flex-wrap: wrap;
   gap: 1rem !important;
 }
 
