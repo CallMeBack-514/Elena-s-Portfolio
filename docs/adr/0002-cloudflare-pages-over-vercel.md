@@ -6,3 +6,16 @@ The site must be free to host. Vercel's free (Hobby) plan is limited to personal
 
 - Vercel (original plan) — rejected for the licence grey area.
 - Netlify — viable, but Cloudflare's scheduler also solves ADR-0003.
+
+## Amendment, 2026-12-01
+
+The decision to host on Cloudflare stands; the product within Cloudflare
+changed. The first deploy went to **Workers static assets**
+(`wrangler.jsonc` serving `dist/`), not Pages, because Cloudflare now
+directs new static projects to Workers — every reason above (commercial
+use, unlimited bandwidth, Astro support, Cron Triggers) applies equally.
+The address is therefore a free `*.workers.dev` subdomain,
+`www.elenameyer.workers.dev`, rather than `*.pages.dev`.
+One constraint is specific to this path: static assets are capped at
+25 MiB per file, which set the Thèse audio's bitrate (see
+`specs/tech-stack.md`).

@@ -9,7 +9,7 @@ test("masthead: Elena's name is the only level-1 heading, with tagline and locat
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveCount(1);
   await expect(h1).toHaveText("Elena Meyer");
-  await expect(page.getByText("Multiplatform journalism, audio and research")).toBeVisible();
+  await expect(page.locator(".mast .motto")).toHaveText("Multiplatform journalist");
   await expect(page.getByText("Toronto · Montréal")).toBeVisible();
 });
 
@@ -24,13 +24,16 @@ test("the portrait is a Preview: first paragraph, no byline, no image, Read more
     }),
   ).toBeVisible();
   await expect(portrait.locator(".stand")).toHaveCount(1);
-  await expect(portrait.getByText(/^Passionnée par la vie des idées/)).toBeVisible();
+  await expect(portrait.getByText(/passionnée par la vie des idées/i)).toBeVisible();
   await expect(page.getByText("Par Elena Meyer · Toronto")).toHaveCount(0);
   const more = portrait.getByRole("link", { name: /^Lire la suite/ });
   await expect(more).toHaveAttribute("href", "/fr/about/");
-  await expect(more).toContainText("→");
-  // The portrait part only: Cards further down have their own images.
-  await expect(page.locator(".front img")).toHaveCount(0);
+  // The arrow is an inline <svg class="arrow">, not a literal "→" character.
+  await expect(more.locator("svg.arrow")).toHaveCount(1);
+  // The Preview's one image is the duotone hero photo (asserted clickable by
+  // the next test); About's framed .portrait-photo belongs to `full` mode only.
+  await expect(portrait.locator("img.lead-media")).toHaveCount(1);
+  await expect(page.locator(".front .portrait-photo")).toHaveCount(0);
 });
 
 test("the hero photo is clickable anywhere, not just the Read more text, with one tab stop", async ({
@@ -50,20 +53,9 @@ test("the hero photo is clickable anywhere, not just the Read more text, with on
   await expect(page).toHaveURL(/\/en\/about\/$/);
 });
 
-test("Collaborations are listed in Elena's order", async ({ page }) => {
-  await page.goto("/fr/");
-  const list = page.getByRole("complementary").getByRole("listitem");
-  await expect(list.locator(".outlet")).toHaveText([
-    "Radio-Canada",
-    "Le Devoir",
-    "ICI RDI",
-    "Festival Émergence",
-    "CHOQ Radio",
-    "CIBL",
-  ]);
-  await expect(list.first()).toContainText("Journaliste");
-  await expect(list.first()).toContainText("2024");
-});
+// Collaborations moved to the About page (PortraitBlock's `full` mode only):
+// covered by tests/e2e/section-pages.spec.ts "the About page shows the whole
+// Portrait and the Collaborations".
 
 test("each Section has a block, in nav order, between the portrait and Contact", async ({
   page,
@@ -73,7 +65,9 @@ test("each Section has a block, in nav order, between the portrait and Contact",
   expect(ids).toEqual(["articles", "radio", "tele", "balados", "web", "these", "art", "contact"]);
 });
 
-test("the Radio and Web blocks say coming soon and link to their pages", async ({ page }) => {
+// Radio and Web both have real published content now (issue #29): this
+// scenario has no empty Section left to exercise it against.
+test.skip("the Radio and Web blocks say coming soon and link to their pages", async ({ page }) => {
   await page.goto("/fr/");
   for (const [id, name] of [
     ["radio", "Radio"],
@@ -115,7 +109,11 @@ test("the Thèse block shows the question and links to its page, without the fie
   await expect(these.locator("dt, dd")).toHaveCount(0);
 });
 
-test("a Section without content says 'coming soon' in the page's Language", async ({ page }) => {
+// Every Section has real published content now (issue #29): this scenario
+// has no empty Section left to exercise it against.
+test.skip("a Section without content says 'coming soon' in the page's Language", async ({
+  page,
+}) => {
   await page.goto("/it/");
   const art = page.locator("#art");
   await expect(art.getByRole("heading", { level: 2 })).toHaveText("Arte");
@@ -129,8 +127,10 @@ test("contact shows the email as text and the profile links, and no form", async
     await page.goto(`/${lang}/`);
     const contact = page.locator("#contact");
     await expect(contact.locator(".email")).toHaveText(/@/);
-    const profile = contact.getByRole("link", { name: /Radio-Canada/ });
-    await expect(profile).toHaveAttribute("href", "https://ici.radio-canada.ca/profil/elena-meyer");
+    // A social line reads "Instagram : @handle", with only the handle as the
+    // link text (ContactLinks.astro) — so find it by its row, not its name.
+    const profile = contact.locator("li", { hasText: "Instagram" }).getByRole("link");
+    await expect(profile).toHaveAttribute("href", "https://www.instagram.com/elenameyr/");
     await expect(page.locator("form")).toHaveCount(0);
   }
 });

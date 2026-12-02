@@ -7,7 +7,9 @@
 export const LAUNCHED = false;
 
 // Canonical origin for absolute URLs (hreflang, Open Graph). Keep in sync
-// with `site` in astro.config.mjs.
-export const SITE_ORIGIN = "https://elena-meyer.pages.dev";
+// with `site` in astro.config.mjs. The site is hosted on Cloudflare Workers
+// static assets (wrangler.jsonc), not Pages; swap this for the custom
+// domain once one is attached.
+export const SITE_ORIGIN = "https://www.elenameyer.workers.dev";
 
 export const NAME = "Elena Meyer";

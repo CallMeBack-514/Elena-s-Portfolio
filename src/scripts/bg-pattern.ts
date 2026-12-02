@@ -14,8 +14,15 @@ const LEFT_BOTTOM_IMAGE = "/images/bg/corner-bottom-left.jpg";
 const RIGHT_TOP_IMAGE = "/images/bg/corner-top-right.jpg";
 const RIGHT_BOTTOM_IMAGE = "/images/bg/corner-bottom-right.jpg";
 
+// Measured, never recomputed: global.css sizes a doodle from the gutter
+// either side of .wrap, so the number depends on the window, the reader's
+// font size and the --doodle-min collapse all at once. Reading the box the
+// browser actually laid out keeps one source of truth in the stylesheet.
+// 0 means the gutter is too narrow to hold one and CSS has collapsed it,
+// which is also the answer to "how many tiles go down the sides": none.
 function boxSize() {
-  return window.matchMedia("(max-width: 700px)").matches ? 162 : 298;
+  const corner = document.querySelector(".bg-corner-tl");
+  return corner ? corner.getBoundingClientRect().width : 0;
 }
 
 function makeTile(side: "left" | "right", image: string, top: number) {
@@ -52,6 +59,8 @@ function buildRows() {
   for (const el of document.querySelectorAll(`.${ROW_CLASS}`)) el.remove();
 
   const box = boxSize();
+  if (box === 0) return;
+
   const bandTop = positionBottomBand(box);
 
   // .bg-corner-tr sits translateY(35%) below the top-left pair, so the

@@ -41,19 +41,23 @@ test("the nav starts with Home, then links to every Section page in order", asyn
   );
 });
 
-test("Home is the only current link on the Main page, and shows the pill", async ({ page }) => {
+// The current page (and hover) mark the link's own stretch of the navbar's
+// bottom rule in accent, rather than a background pill (global.css, .nav
+// a::after).
+test("Home is the only current link on the Main page, and shows the current-page indicator", async ({
+  page,
+}) => {
   await page.goto("/fr/");
   const current = nav(page).locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveAttribute("aria-current", "page");
   await expect(current).toHaveAccessibleName("Accueil");
   await expect(current.locator("svg")).toHaveAttribute("aria-hidden", "true");
-  expect(await current.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
-    "rgba(0, 0, 0, 0)",
-  );
+  const afterWidth = await current.evaluate((el) => getComputedStyle(el, "::after").width);
+  expect(afterWidth).not.toBe("0px");
 });
 
-test("on a Section page its link is the current page, with the pill and no underline", async ({
+test("on a Section page its link is the current page, with the indicator and no underline", async ({
   page,
 }) => {
   await page.goto("/fr/articles/");
@@ -62,17 +66,19 @@ test("on a Section page its link is the current page, with the pill and no under
   await expect(current).toHaveAttribute("aria-current", "page");
   await expect(current).toHaveText("Articles");
   const style = await current.evaluate((el) => {
-    const s = getComputedStyle(el);
-    return { background: s.backgroundColor, line: s.textDecorationLine };
+    const after = getComputedStyle(el, "::after");
+    return { afterWidth: after.width, line: getComputedStyle(el).textDecorationLine };
   });
-  expect(style.background).not.toBe("rgba(0, 0, 0, 0)");
+  expect(style.afterWidth).not.toBe("0px");
   expect(style.line).toBe("none");
 });
 
 test("on an Outlet filter page, only the Articles link is marked, as the location", async ({
   page,
 }) => {
-  await page.goto("/fr/articles/le-devoir/");
+  // Le Devoir is the default Outlet and lives at the bare /articles/
+  // address, with no slug of its own; Radio-Canada does have one.
+  await page.goto("/fr/articles/radio-canada/");
   const current = nav(page).locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveText("Articles");

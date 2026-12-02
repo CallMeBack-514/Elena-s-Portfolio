@@ -11,12 +11,12 @@ Scenarios marked **(invariant)** are promoted to `tests/invariants/` during
 
 ### Requirement: Accent colour
 
-The accent colour SHALL be `#1f66ba` in the light theme and `#6ba3e8` in the dark theme. It is used for kickers, nav links, the Card title underline, block labels and the "Tout voir →" / "Read more →" links.
+The site is light-only (the theme toggle is gone). The accent colour SHALL be `#d2735ddb`, used for the Home nav link, Card kickers, block labels, the Card title underline and the "Tout voir →" / "Read more →" links. Other nav links stay ink-coloured text, picking up the accent only as an underline on hover or when current. `--accent-media` (`#1f66ba`) is a separate token reserved for the Main page's duotone photo tint — not reused as a text or link colour.
 
-#### Scenario: Accent in each theme
+#### Scenario: Accent on kickers and labels
 
-- **WHEN** a Visitor opens `/fr/` in the light theme and then in the dark theme
-- **THEN** the nav links and Card kickers are drawn in `#1f66ba` and then in `#6ba3e8` respectively
+- **WHEN** a Visitor opens `/fr/`
+- **THEN** the Home nav link, Card kickers and block labels are drawn in `#d2735ddb`
 
 #### Scenario: Accent stays readable (invariant)
 
