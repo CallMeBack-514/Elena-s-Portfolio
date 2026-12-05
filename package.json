@@ -22,7 +22,7 @@
   "dependencies": {
     "@arraypress/waveform-astro": "^2.2.0",
     "@arraypress/waveform-player": "^2.1.0",
-    "@videojs/html": "10.4.0",
+    "@videojs/html": "10.7.1",
     "astro": "7.4.12"
   },
   "devDependencies": {
